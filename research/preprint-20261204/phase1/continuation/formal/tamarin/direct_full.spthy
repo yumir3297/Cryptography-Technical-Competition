@@ -1,0 +1,162 @@
+theory DirectFull
+begin
+
+/*
+ * Defensive direct-flow slice.  V is the sole review signer; U authorizes
+ * the exact review reference; H carries that authorization into an issue
+ * request and later commits a challenge proof; G issues a permit; X creates
+ * a fresh challenge; W accepts only the fully linked, typed transcript.
+ *
+ * The two V branches deliberately use distinct authoritative dependency
+ * shapes: required = task+policy, optional = task+policy+evidence.  This is
+ * a transparent symbolic slice: it omits registries, revocation, clocks,
+ * persistence/transactions, and concrete canonical encodings.
+ */
+
+builtins: signing, hashing
+
+rule RegisterHonestRoles:
+  [ Fr(~skV), Fr(~skU), Fr(~skH), Fr(~skG), Fr(~skX) ]
+  --[ ]->
+  [ !RoleKey('V',~skV), !RoleKey('U',~skU), !RoleKey('H',~skH),
+    !RoleKey('G',~skG), !RoleKey('X',~skX),
+    !PublicKey('V',pk(~skV)), !PublicKey('U',pk(~skU)),
+    !PublicKey('H',pk(~skH)), !PublicKey('G',pk(~skG)),
+    !PublicKey('X',pk(~skX)), Out(pk(~skV)), Out(pk(~skU)),
+    Out(pk(~skH)), Out(pk(~skG)), Out(pk(~skX)) ]
+
+rule V_ReviewsRequired:
+  let ctx = <~sid,~action,~profile,~scope,~holder>
+      deps = <'required',<'task',ctx>,<'policy',ctx>>
+      review = <'review','V',ctx,deps>
+      sigV = sign(review,skV)
+  in [ !RoleKey('V',skV), Fr(~sid), Fr(~action), Fr(~profile),
+       Fr(~scope), Fr(~holder) ]
+  --[ VReviewRequired(ctx,deps), VReviewSigner(ctx,review) ]->
+  [ Out(<ctx,deps,review,sigV>) ]
+
+rule V_ReviewsOptional:
+  let ctx = <~sid,~action,~profile,~scope,~holder>
+      deps = <'optional',<'task',ctx>,<'policy',ctx>,<'evidence',ctx>>
+      review = <'review','V',ctx,deps>
+      sigV = sign(review,skV)
+  in [ !RoleKey('V',skV), Fr(~sid), Fr(~action), Fr(~profile),
+       Fr(~scope), Fr(~holder), Fr(~fact) ]
+  --[ VReviewOptional(ctx,deps), VReviewSigner(ctx,review) ]->
+  [ Out(<ctx,deps,review,sigV>) ]
+
+rule U_AuthorizesReview:
+  let auth = <'authorization','U',ctx,review,deps,h(review)>
+      sigU = sign(auth,skU)
+  in [ !RoleKey('U',skU), !PublicKey('V',pkV),
+       In(<ctx,deps,review,sigV>) ]
+  --[ UAuthorized(ctx,review,deps),
+      Eq(verify(sigV,review,pkV),true),
+      Eq(review,<'review','V',ctx,deps>), Eq(auth,<'authorization','U',ctx,review,deps,h(review)>) ]->
+  [ Out(<ctx,deps,review,sigV,auth,sigU>) ]
+
+rule H_IssueRequest:
+  let req = <'issue-request','H',ctx,review,auth,deps,h(review)>
+      sigH = sign(req,skH)
+  in [ !RoleKey('H',skH), !PublicKey('V',pkV), !PublicKey('U',pkU),
+       In(<ctx,deps,review,sigV,auth,sigU>) ]
+  --[ HIssued(ctx,review,deps),
+      Eq(verify(sigV,review,pkV),true), Eq(verify(sigU,auth,pkU),true),
+      Eq(review,<'review','V',ctx,deps>),
+      Eq(auth,<'authorization','U',ctx,review,deps,h(review)>) ]->
+  [ Out(<ctx,deps,review,sigV,auth,sigU,req,sigH>) ]
+
+rule G_Permit:
+  let permit = <'permit','G',ctx,req,review,auth,deps,h(req),h(review)>
+      sigG = sign(permit,skG)
+  in [ !RoleKey('G',skG), !PublicKey('H',pkH),
+       In(<ctx,deps,review,sigV,auth,sigU,req,sigH>) ]
+  --[ GPermitted(ctx,req,review,deps),
+      Eq(verify(sigH,req,pkH),true),
+      Eq(req,<'issue-request','H',ctx,review,auth,deps,h(review)>),
+      Eq(permit,<'permit','G',ctx,req,review,auth,deps,h(req),h(review)>) ]->
+  [ Out(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG>) ]
+
+rule H_ChallengeRequest:
+  let creq = <'challenge-request','H',ctx,permit,req,review,deps,h(permit)>
+      sigH2 = sign(creq,skH)
+  in [ !RoleKey('H',skH), !PublicKey('G',pkG),
+       In(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG>) ]
+  --[ HChallengeRequested(ctx,permit,review,deps),
+      Eq(verify(sigG,permit,pkG),true),
+      Eq(permit,<'permit','G',ctx,req,review,auth,deps,h(req),h(review)>) ]->
+  [ Out(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG,creq,sigH2>) ]
+
+rule X_Challenge:
+  let chal = <'challenge','X',ctx,creq,~nonce,h(creq)>
+      sigX = sign(chal,skX)
+  in [ !RoleKey('X',skX), Fr(~nonce),
+       In(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG,creq,sigH2>) ]
+  --[ XChallenged(ctx,creq,permit,review,deps) ]->
+  [ Out(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG,creq,sigH2,chal,sigX>) ]
+
+rule H_CommitProof:
+  let chal = <'challenge','X',ctx,creq,nonce,h(creq)>
+      proof = <'commit-proof','H',ctx,chal,permit,req,review,deps,h(chal),h(permit)>
+      sigH3 = sign(proof,skH)
+  in [ !RoleKey('H',skH), !PublicKey('X',pkX),
+       In(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG,creq,sigH2,
+           <'challenge','X',ctx,creq,nonce,h(creq)>,sigX>) ]
+  --[ HCommitted(ctx,chal,permit,review,deps),
+      Eq(verify(sigX,chal,pkX),true),
+      Eq(chal,<'challenge','X',ctx,creq,nonce,h(creq)>),
+      Eq(proof,<'commit-proof','H',ctx,chal,permit,req,review,deps,h(chal),h(permit)>) ]->
+  [ Out(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG,creq,sigH2,chal,sigX,proof,sigH3>) ]
+
+rule W_FreshAccept:
+  let chal = <'challenge','X',ctx,creq,nonce,h(creq)>
+      accept = <'accept','W',ctx,review,auth,req,permit,creq,chal,proof,deps,
+                h(review),h(req),h(permit),h(chal)>
+  in [ !PublicKey('V',pkV), !PublicKey('U',pkU), !PublicKey('H',pkH),
+       !PublicKey('G',pkG), !PublicKey('X',pkX),
+       In(<ctx,deps,review,sigV,auth,sigU,req,sigH,permit,sigG,creq,sigH2,
+           <'challenge','X',ctx,creq,nonce,h(creq)>,sigX,proof,sigH3>) ]
+  --[ WFreshAccept(ctx,review,auth,req,permit,creq,chal,proof,deps),
+      Eq(verify(sigV,review,pkV),true), Eq(verify(sigU,auth,pkU),true),
+      Eq(verify(sigH,req,pkH),true), Eq(verify(sigG,permit,pkG),true),
+      Eq(verify(sigH2,creq,pkH),true),
+      Eq(verify(sigX,chal,pkX),true), Eq(verify(sigH3,proof,pkH),true),
+      Eq(review,<'review','V',ctx,deps>),
+      Eq(auth,<'authorization','U',ctx,review,deps,h(review)>),
+      Eq(req,<'issue-request','H',ctx,review,auth,deps,h(review)>),
+      Eq(permit,<'permit','G',ctx,req,review,auth,deps,h(req),h(review)>),
+      Eq(creq,<'challenge-request','H',ctx,permit,req,review,deps,h(permit)>),
+      Eq(chal,<'challenge','X',ctx,creq,nonce,h(creq)>),
+      Eq(proof,<'commit-proof','H',ctx,chal,permit,req,review,deps,h(chal),h(permit)>) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma required_witness:
+  exists-trace
+  "Ex ctx deps review auth req permit creq chal proof #v #i.
+     VReviewRequired(ctx,deps)@v & WFreshAccept(ctx,review,auth,req,permit,creq,chal,proof,deps)@i & #v < #i"
+
+lemma optional_witness:
+  exists-trace
+  "Ex ctx deps review auth req permit creq chal proof #v #i.
+     VReviewOptional(ctx,deps)@v & WFreshAccept(ctx,review,auth,req,permit,creq,chal,proof,deps)@i & #v < #i"
+
+lemma accept_has_prior_signers:
+  "All ctx review auth req permit creq chal proof deps #i.
+     WFreshAccept(ctx,review,auth,req,permit,creq,chal,proof,deps)@i ==>
+       (Ex #v. VReviewSigner(ctx,review)@v & #v < #i) &
+       (Ex #u. UAuthorized(ctx,review,deps)@u & #u < #i) &
+       (Ex #h. HIssued(ctx,review,deps)@h & #h < #i) &
+       (Ex #g. GPermitted(ctx,req,review,deps)@g & #g < #i) &
+       (Ex #x. XChallenged(ctx,creq,permit,review,deps)@x & #x < #i) &
+       (Ex #c. HCommitted(ctx,chal,permit,review,deps)@c & #c < #i)"
+
+lemma accept_exact_authoritative_refs:
+  "All ctx review auth req permit creq chal proof deps #i.
+     WFreshAccept(ctx,review,auth,req,permit,creq,chal,proof,deps)@i ==>
+       (Ex #u. UAuthorized(ctx,review,deps)@u & #u < #i) &
+       (Ex #g. GPermitted(ctx,req,review,deps)@g & #g < #i)"
+
+end
