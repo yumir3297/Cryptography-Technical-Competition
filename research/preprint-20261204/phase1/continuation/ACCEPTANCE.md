@@ -11,7 +11,7 @@ Status is preliminary and evidence-scoped. This file does not certify protocol s
 | G4 Tamarin | Partial | Minimal signing trace and seven finite authority-phase lemmas and twelve availability-verdict lemmas verified. Full signed chain and full S1–S5 remain unresolved. See formal/tamarin/G4_ATTEMPTS.md. |
 | G5 TLC | Partial | Small coverage rerun and bounded Medium search completed. Medium reached 512,424 distinct states. Three named permitted schedules reached and two serialized CommonW authority-publication schedules passed in isolated fixtures. Full lifecycle and non-atomic comparison remain outstanding. |
 | G6 Structural exploration | Partial | Exact Basis projection inventory and authenticated offline direct-versus-root experiment complete. PAY Basis-only replacement is non-equivalent for explicit dependency consent. Full relation search and protocol candidate equivalence remain unresolved. |
-| G7 Implementation and external comparison | Partial | 37 existing regression tests passed under G1. New independent oracle and expanded scenario matrix missing. |
+| G7 Implementation and external comparison | Partial | Twenty positive ROLE order samples, eight additional lifecycle and operational-failure controls, and three external source mappings. Expanded differential matrix and externally executed cases incomplete. |
 | G8 | Partial | Checkpoint packaging begun; remaining evidence and review are outstanding. |
 
 Unknown and pending results remain open. A toy TLC result is only a tool-path smoke check and does not establish any property of the target protocol.

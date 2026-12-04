@@ -1,0 +1,18 @@
+exit_status=1
+status=INVOCATION_ERROR
+test_delayed_final_acceptance_guard_cannot_publish_a_stale_time_sample (competition.tests.test_common_w.SharedWTests.test_delayed_final_acceptance_guard_cannot_publish_a_stale_time_sample) ... ok
+test_unknown_query_preserves_resource_flight_and_creates_no_effect (competition.tests.test_w_recovery.WRecoveryTests.test_unknown_query_preserves_resource_flight_and_creates_no_effect) ... ok
+EventClockTests (unittest.loader._FailedTest.EventClockTests) ... ERROR
+
+======================================================================
+ERROR: EventClockTests (unittest.loader._FailedTest.EventClockTests)
+----------------------------------------------------------------------
+AttributeError: module 'competition.tests.test_event_clock' has no attribute 'EventClockTests'. Did you mean: 'EventClockSafety'?
+
+----------------------------------------------------------------------
+Ran 3 tests in 11.876s
+
+FAILED (errors=1)
+real 11.96
+user 9.38
+sys 0.47

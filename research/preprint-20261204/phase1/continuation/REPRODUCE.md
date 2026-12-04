@@ -116,3 +116,37 @@ python research/preprint-20261204/phase1/continuation/exploration/projection_inv
 ```
 
 Expect agreement on 27 comparable fixture snapshots, UNKNOWN for an unavailable complete-set object, and 62 verified normal signatures in the default inventory. See G6_RELATION_GROUPS.md for scope and byte counts.
+
+For the existing CommonW normal-lifecycle and recovery controls, run these tests from the checkout root with the pinned Python environment.
+
+```bash
+python -m unittest -v \
+  competition.tests.test_common_w.SharedWTests.test_three_profiles_share_real_acceptance_and_pending_outbox_transaction \
+  competition.tests.test_common_w.SharedWTests.test_full_chain_exec_query_and_once_settlement_three_profiles \
+  competition.tests.test_w_recovery.WRecoveryTests.test_three_profiles_lost_ack_query_same_fact_without_new_exec \
+  competition.tests.test_w_recovery.WRecoveryTests.test_actual_w_exit_after_commit_recovers_exact_frozen_acceptance \
+  competition.tests.test_common_receipt.CommonReceiptTests.test_committed_receipt_is_signed_by_actual_other_process
+```
+
+The recorded run had five passing test methods. The fixture tool effects are local simulations and the crash test uses an isolated worker process.
+
+For ordinary availability and time-failure controls, run these existing fixture tests.
+
+```bash
+python -m unittest -v \
+  competition.tests.test_common_w.SharedWTests.test_delayed_final_acceptance_guard_cannot_publish_a_stale_time_sample \
+  competition.tests.test_w_recovery.WRecoveryTests.test_unknown_query_preserves_resource_flight_and_creates_no_effect \
+  competition.tests.test_event_clock.EventClockSafety.test_interval_crossing_expiry_is_unknown_and_expired_lo_is_false
+```
+
+The first invocation named the clock test class incorrectly and exited 1. With the class name corrected, all three tests passed.
+
+Repeat the two serialized ROLE publication schedules ten times from the checkout root.
+
+```bash
+for sample in {1..10}; do
+  python research/preprint-20261204/phase1/continuation/implementation/common_w_positive_schedule.py || exit 1
+done
+```
+
+Expect ten JSON lines with two committed schedules per line. These are serialized positive controls, each with a fresh temporary store.

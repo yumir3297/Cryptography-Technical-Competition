@@ -1,0 +1,34 @@
+# G7 实现对应与覆盖矩阵
+
+冻结实现为 `57ce184544a5e4f721bf6c716ad99826da548012`。W 在 prepare 阶段检查真实签名链及当前提交绑定，在新接受阶段于共享 SQLite 事务中再次核验并冻结 COMMIT。对应关系见[字段与判定点](../GRAPH_PREDICATES.md)及[事务边界](../formal/tla/SOURCE_BOUNDARIES.md)。
+
+## 三条正向历史
+
+| TLC 可达历史 | CommonW 对应 | 证据缺口 |
+| --- | --- | --- |
+| `PolicyThenAccept`：发布、准备、接受 | C 发布当前视图，fixture 重新签发合法链，W prepare/accept 冻结当前依赖。第二个独立 corpus 实际提交，COMMIT 的 21 条依赖与权威当前视图一致。 | 更新为 U 的 ROLE，而模型更新 POLICY。实际历史另有重新签发步骤。 |
+| `AcceptThenPolicy`：准备、接受、发布 | 第一个 corpus 先提交，再由 C 合法发布 U 的 ROLE，revision 由 1 升至 2，既有冻结记录保持完全相等。 | 对应发布/接受时序及冻结边界，POLICY 专属行为仍待验证。 |
+| `TwoAcceptsAcrossPolicy`：同一个依赖在两次接受间更新 | W 各次接受可通过相同机制独立冻结其检查视图。 | 现有夹具分用两个权威库。缺少同一账本、同一 POLICY 键、两个不同操作及两个历史 COMMIT 的联合观测。 |
+
+前两条来自[正向夹具记录](../evidence/g5-common-w-positive-schedules.json)，两次都没有调用工具效果端点。第三条见[抽象见证](../evidence/g5-witness-TwoAcceptsAcrossPolicy.log)。
+
+## 既有回归能力矩阵
+
+| 类别 | 源码判定及已报告回归 | 尚缺证据 |
+| --- | --- | --- |
+| 跨对象关系 | `authorization.py` 核验完整动作、主体、scope、用途及审批/许可/挑战的精确引用；37 项基线含三 Profile 正常链、payload 绑定、主体及 broker/core scope 和用途断言。 | 跨 Task 及同用途有效引用的差分覆盖仍待建立。 |
+| 依赖覆盖 | `authorization.py` 比较签名声明与派生集合；基线有必需依赖及复核完整性断言。 | 额外、冲突和不可用依赖仍需独立的预期及持久化状态证据。 |
+| 动态版本 | `trusted_state.py` 校验权威记录及精确版本/引用；基线含来源修订及角色撤销再授予；正向夹具有 ROLE 更新后新签链成功。 | Task/Policy 版本转换和同 revision 不同 ref 的适用性未穷尽。 |
+| 竞争 | `common_w.py` 将重验、接受和写入放入一个事务；基线有同 intent 一次接受和共享资源竞争。两项另行记录的 renewal 测试检查当前提交替换与接受竞争，以及接受后冻结。 | 当前提交替换与 C 权威发布是两条路径。缺少共享 POLICY 更新前后两种确定排序的实测和重复样本。 |
+| 未知与否决 | `trusted_state.py` 核验否决覆盖；基线有已发布 DENY、缺失覆盖和后续批准场景。 | 权威来源不可用及时间不确定缺少统一的 F/U 与业务状态记录。 |
+| 接受证据 | `common_w.py` 写入冻结 COMMIT，`common_receipt.py` 签署回执；五项专项记录覆盖三 Profile 真实接受和 outbox、模拟执行/结算、丢 ACK 查询、提交后崩溃恢复，以及跨进程回执签名。 | 各拒绝场景的无新增接受、预留、意图和 dispatch/attempt 证据缺少统一快照。 |
+
+现有命令及运行范围见[复验说明](../REPRODUCE.md)、[37 项基线摘要](../evidence/baseline-unittest-summary.txt)、[两项竞争与恢复记录](../evidence/g5-existing-renewal-race.log)及[五项生命周期记录](../evidence/g7/normal-recovery.log)。上述映射复核了既有源码和日志。独立冻结 oracle、逐案差分记录、完整矩阵及外部复验的证据尚缺，G7 保持 `PARTIAL`。
+
+## 普通故障边界复跑
+
+纠正首次调用的测试类名后，三项用例均通过。延迟最终时间检查产生 `CLOCK_UNKNOWN` 且新增接受数为零。恢复查询未得到结果时，资源及占用见证未变，模拟效果数和结算数为零。区间跨越失效时间与已明确过期在时钟层返回不同判定。这些是分属接受、恢复和时钟层的既有断言，尚未汇成完整的逐案差分账本。[初次调用日志](../evidence/g7/operational-unknown-initial.log) · [修正后日志](../evidence/g7/operational-unknown.log)
+
+## 权威发布顺序的重复观测
+
+复用 G5 合法夹具串行运行 10 次，每次建立两个独立临时语料。两个发布顺序各运行 10 次，全部提交，冻结或当前版本断言均通过，工具效果调用为零。每次输出保存在 JSON Lines，发布引用是临时合成记录的摘要。两个顺序由夹具明确依次执行；该记录仍不表明两个事务曾同时竞争，也未覆盖同账本共享 POLICY 的双接受历史。[20 条样本](../evidence/g7/authority-schedule-pairs.jsonl)
