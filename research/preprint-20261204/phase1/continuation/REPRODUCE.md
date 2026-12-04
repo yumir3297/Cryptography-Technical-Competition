@@ -76,3 +76,13 @@ shasum -a 256 -c MANIFEST.sha256
 ```
 
 The first model reports seven verified lemmas for the finite authority phase graph. The second reports twelve verified lemmas for availability and denial verdicts. These are separate models. Full authentication chain, authority lifecycle, and implementation checks require separate evidence.
+
+For G5 Medium, copy `formal/tla/MediumAcceptance.tla` and `formal/tla/Medium.cfg` to a fresh scratch directory. Run there with the pinned absolute `TLA_JAR` path.
+
+```bash
+java -cp "$TLA_JAR" tla2sany.SANY MediumAcceptance.tla
+java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+  -workers 2 -seed 1 -fp 0 -coverage 1 -config Medium.cfg MediumAcceptance
+```
+
+Expect exit 0 with 512,424 distinct states, an empty queue and search depth 6 for the recorded configuration. Adding `-coverage 1` to the original Small command reproduces its action-coverage run.

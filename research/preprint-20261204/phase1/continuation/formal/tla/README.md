@@ -4,7 +4,7 @@
 
 TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 个不同状态、队列剩余 0，完整搜索深度 6。资源参数为 2 workers、4 GiB Java heap、seed 1、fingerprint 0。模型 SHA-256 为 `765dccf2ec9ebb2c6f1ff13b3f4ac6cfec65682e323f86bd80815c73abbbe96e`，配置 SHA-256 为 `fd084780b1bc69fc01ba8197ec34913192591296fb9236fca060540af9b8d630`。
 
-模型只处理固定上下文、发布与接受的序列、可用性和冻结版本见证。版本标签可重复切换，未建模真实记录的单调 revision、ref 和 active。签发、prepare、claim、重试、规则更新、否决覆盖、完整权威事务细节与独立范围覆盖见证仍缺失。结论仅为该抽象和配置的 `VERIFIED_BOUNDED`；G5 保持部分完成。未运行 medium 或非原子对照。
+模型只处理固定上下文、发布与接受的序列、可用性和冻结版本见证。版本标签可重复切换，未建模真实记录的单调 revision、ref 和 active。签发、prepare、claim、重试、规则更新、否决覆盖、完整权威事务细节与独立范围覆盖见证仍缺失。结论仅为该抽象和配置的 `VERIFIED_BOUNDED`；G5 保持部分完成。该原始 Small 运行未包含 medium 或非原子对照。
 
 [检查输出](../../evidence/atomic-tlc-small.log) [SANY 输出](../../evidence/atomic-sany.log) [初次运行错误](../../evidence/atomic-tlc-initial.txt)
 
@@ -15,3 +15,9 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 ## 真实 CommonW 隔离夹具
 
 在冻结比赛源码上复跑 `competition.tests.test_submission_renewal.SubmissionRenewalTests` 的两项既有测试，均通过。第 87–101 行使用屏障启动当前提交的更新与接受，验证唯一胜出且最终只有一条接受记录。第 113–121 行检查已接受提交及其冻结回执在重试后保持一致。这里更新的是提交链的当前指针，源码路径与 C 发布权威依赖不同，不能把该运行当作 C 政策发布与接受的并发实测。屏障控制起跑，测试也没有分别强制两个提交顺序。[运行日志](../../evidence/g5-existing-renewal-race.log)
+
+## Medium 有界执行结果
+
+`MediumAcceptance.tla` 和 `Medium.cfg` 分别使用 SHA-256 `bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350` 和 `4d0a00ffe4c379cea2af66628ede8dae4fe7ad46b2cc23a5ed07ab3dbe02ba62`。SANY 解析和语义检查通过。初稿在依赖变量量词处失败，退出 150。修订后 TLC 2.19 退出 0，生成 **5,630,606** 个状态，**512,424** 个不同状态，队列剩余 0，完整搜索深度 6。运行 40.04 秒，峰值 RSS 1,707,573,248 bytes。Publish、Revoke、Recover、SetReview、Prepare、Accept 均有非零动作覆盖。
+
+历史重放核对了已接受见证的必要依赖版本、可用性和复核条件，仅覆盖 `Len(history) < 6` 下的状态。正式 G5 保持部分完成。多个候选的完整生命周期、独立具名的复合路径见证、非原子对照及 C 发布和接受的实际确定排序仍无完整证据。[Medium 运行日志](../../evidence/g5-medium-tlc.log) · [初稿错误](../../evidence/g5-medium-initial.log) · [模型与源码边界](SOURCE_BOUNDARIES.md)
