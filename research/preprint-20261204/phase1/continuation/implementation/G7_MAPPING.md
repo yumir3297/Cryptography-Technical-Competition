@@ -23,7 +23,7 @@
 | 未知与否决 | `trusted_state.py` 核验否决覆盖；基线有已发布 DENY、缺失覆盖和后续批准场景。 | 权威来源不可用及时间不确定缺少统一的 F/U 与业务状态记录。 |
 | 接受证据 | `common_w.py` 写入冻结 COMMIT，`common_receipt.py` 签署回执；五项专项记录覆盖三 Profile 真实接受和 outbox、模拟执行/结算、丢 ACK 查询、提交后崩溃恢复，以及跨进程回执签名。 | 各拒绝场景的无新增接受、预留、意图和 dispatch/attempt 证据缺少统一快照。 |
 
-现有命令及运行范围见[复验说明](../REPRODUCE.md)、[37 项基线摘要](../evidence/baseline-unittest-summary.txt)、[两项竞争与恢复记录](../evidence/g5-existing-renewal-race.log)及[五项生命周期记录](../evidence/g7/normal-recovery.log)。上述映射复核了既有源码和日志。独立冻结 oracle、逐案差分记录、完整矩阵及外部复验的证据尚缺，G7 保持 `PARTIAL`。
+现有命令及运行范围见[复验说明](../REPRODUCE.md)、[37 项基线摘要](../evidence/baseline-unittest-summary.txt)、[两项竞争与恢复记录](../evidence/g5-existing-renewal-race.log)及[五项生命周期记录](../evidence/g7/normal-recovery.log)。上述映射复核了既有源码和日志。独立冻结实验已在下文补充，覆盖全矩阵的逐案差分及外部复验仍缺证据，G7 保持 `PARTIAL`。
 
 ## 普通故障边界复跑
 
@@ -32,3 +32,9 @@
 ## 权威发布顺序的重复观测
 
 复用 G5 合法夹具串行运行 10 次，每次建立两个独立临时语料。两个发布顺序各运行 10 次，全部提交，冻结或当前版本断言均通过，工具效果调用为零。每次输出保存在 JSON Lines，发布引用是临时合成记录的摘要。两个顺序由夹具明确依次执行；该记录仍不表明两个事务曾同时竞争，也未覆盖同账本共享 POLICY 的双接受历史。[20 条样本](../evidence/g7/authority-schedule-pairs.jsonl)
+
+## 新增正常冻结差分实验
+
+PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 ticket 认证的原请求重试。预期上下文和引用在接受前从签发对象和 Action 构造，冻结结果在之后从权威账本读取。预期部分未调用 CommonGuard，规范哈希与编码函数和应用共用。依赖预期使用种子链声明并对照签名 Permit，因此验证的是接受时冻结与签发内容一致，无法独立验证业务依赖的推导完整性。
+
+三 Profile 的实际 COMMIT 均保留匹配上下文、Action、复核及授权/许可/证明引用和依赖快照（PAY 17 项，IND/MED 各 21 项）。Acceptance 指向原 COMMIT。重试后两对象内容及逻辑状态保持相等，每个 Profile 为一条接受、一条 outbox、零 attempt、零效果。回执签名的独立进程测试另见正常回归日志。该新增实验只有正向样本，完整逐案负例及外部复验仍未验收。[结果 JSON](../evidence/g7/normal-freeze-oracle.json)

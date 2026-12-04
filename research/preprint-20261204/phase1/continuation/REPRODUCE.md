@@ -150,3 +150,11 @@ done
 ```
 
 Expect ten JSON lines with two committed schedules per line. These are serialized positive controls, each with a fresh temporary store.
+
+Run the normal CommonW freeze and retry comparison from the checkout root.
+
+```bash
+python research/preprint-20261204/phase1/continuation/implementation/normal_freeze_oracle.py
+```
+
+Expect exit 0 and `passed: true` for PAY-1, IND-DEMO-1 and MED-DEMO-1. Each profile uses one fresh temporary store with one committed acceptance, one outbox entry and zero attempts or effects.
