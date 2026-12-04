@@ -1,0 +1,20 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 2 workers on 10 cores with 3641MB heap and 64MB offheap memory [pid: 4409] (Mac OS X 26.5.1 aarch64, Amazon.com Inc. 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <smoke-dir>/FalseInvariant.tla
+Parsing file <runtime-temp>/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module FalseInvariant
+Starting... (2026-12-04 20:01:17)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-04 20:01:17.
+Error: Invariant TypeOK is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+x = 0
+
+State 2: <Next line 7, col 9 to line 7, col 18 of module FalseInvariant>
+x = 1
+
+2 states generated, 2 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-04 20:01:17)

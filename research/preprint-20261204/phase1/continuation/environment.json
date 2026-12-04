@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "commit": "57ce184544a5e4f721bf6c716ad99826da548012",
+    "remote_checked": true,
+    "isolated_worktree": true
+  },
+  "platform": {
+    "os": "macOS 26.5.1",
+    "architecture": "arm64",
+    "memory_gib": 16,
+    "cores": 10
+  },
+  "tools": {
+    "python": {"version": "3.13.16", "executable": "/opt/homebrew/bin/python3.13"},
+    "node": {"version": "24.11.0"},
+    "java": {"version": "21.0.12"},
+    "pip_check": {"status": "ok", "detail": "No broken requirements found in the Python 3.13 research venv"},
+    "tlc": {"release": "v1.7.4", "jar_bytes": 2274532, "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88", "official_digest": "not present in inspected release API evidence"},
+    "tamarin": {"status": "unknown"}
+  },
+  "smoke": {
+    "tlc_passing": {"exit_code": 0, "generated_states": 2, "distinct_states": 1},
+    "tlc_false_invariant": {"exit_code": 12, "generated_states": 2, "distinct_states": 2},
+    "initial_sandbox_rmi_failure_exit_code": 255,
+    "rerun_authorization": "authorized local rerun; rerun logs preserved under evidence/smoke"
+  },
+  "baseline_tests": {"count": 37, "exit_code": 0, "elapsed_seconds": 80.712, "log": "evidence/baseline-unittest-summary.txt"}
+}

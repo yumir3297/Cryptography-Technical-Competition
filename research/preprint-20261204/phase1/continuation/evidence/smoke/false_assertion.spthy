@@ -1,0 +1,12 @@
+theory FalseAssertion
+begin
+
+rule Start:
+  [ Fr(~n) ]
+  --[ Started(~n) ]->
+  [ ]
+
+lemma intentionally_false:
+  "All n #i. Started(n)@i ==> n = 'impossible'"
+
+end

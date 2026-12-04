@@ -1,0 +1,13 @@
+theory ExistsTrace
+begin
+
+rule Start:
+  [ Fr(~n) ]
+  --[ Started(~n) ]->
+  [ ]
+
+lemma exists_trace:
+  exists-trace
+  "Ex n #i. Started(n)@i"
+
+end
