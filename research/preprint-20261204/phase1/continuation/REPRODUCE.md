@@ -21,4 +21,13 @@ Expected observed outcomes: passing toy exits 0 with 1 distinct state; false inv
 
 Official tool references specified by the taskbook: [TLA+ releases](https://github.com/tlaplus/tlaplus/releases), [TLA+ command-line use](https://github.com/tlaplus/tlaplus/blob/master/USE.md), and [Tamarin installation manual](https://tamarin-prover.com/manual/master/book/002_installation.html). The recorded local JAR digest is not claimed as a published upstream checksum.
 
-Tamarin smoke execution remains unverified; do not infer success from the source files alone.
+
+With the verified Tamarin and Maude directories on PATH, run from the repository root.
+
+```bash
+smoke=research/preprint-20261204/phase1/continuation/evidence/smoke
+tamarin-prover --prove +RTS -N2 -RTS "$smoke/exists_trace.spthy"
+tamarin-prover --prove +RTS -N2 -RTS "$smoke/false_assertion.spthy"
+```
+
+Require summaries `exists_trace (exists-trace): verified` and `intentionally_false (all-traces): falsified`, respectively. Both return exit 0.

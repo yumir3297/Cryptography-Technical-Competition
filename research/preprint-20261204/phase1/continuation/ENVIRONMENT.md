@@ -13,5 +13,11 @@
 
 ## Unknown or pending
 
-- Tamarin executable/version and the Tamarin smoke outcomes have not been verified in this checkpoint.
+- Graphviz is absent. The command-line proofs and smoke runs used no graph rendering.
 - Do not treat the TLC smoke models as protocol models or as evidence about protocol security.
+
+## Tamarin and Maude
+
+- Tamarin 1.12.0 official arm64 Tahoe bottle SHA-256 `c4174f9f850d31243473d1bc8c04eb20117b28ec5a66276078768b58ef6ee9fd`. The initial transfer was incomplete. The final archive matched the official release API checksum before extraction. [Release](https://github.com/tamarin-prover/tamarin-prover/releases/tag/1.12.0)
+- Maude 3.5.1 official macOS arm64 ZIP SHA-256 `95851274f57b3853aab833674e2b770ed800f38fb1f3d03c97dcac56346c13dc` matched the official release API checksum. Both Maude and Tamarin ran from the project-local tool directory. [Release](https://github.com/maude-lang/Maude/releases/tag/Maude3.5.1)
+- Both smoke runs returned process exit 0 when the measurement wrapper could read system counters. Tamarin reported `verified` for the existential lemma and `falsified - found trace` for the intentionally false lemma. Both logged successful well-formedness checks and peak RSS 41,271,296 bytes. [Smoke evidence](evidence/smoke/)

@@ -1,0 +1,71 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory FalseAssertion] Theory loaded
+[Theory FalseAssertion] Theory translated
+[Theory FalseAssertion] Derivation checks started
+[Theory FalseAssertion] Derivation checks ended
+[Theory FalseAssertion] Theory closed
+theory FalseAssertion
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+rule (modulo E) Start:
+   [ Fr( ~n ) ] --[ Started( ~n ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma intentionally_false:
+  all-traces "∀ n #i. (Started( n ) @ #i) ⇒ (n = 'impossible')"
+/*
+guarded formula characterizing all counter-examples:
+"∃ n #i. (Started( n ) @ #i) ∧ ¬(n = 'impossible')"
+*/
+simplify
+SOLVED // trace found
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: false_assertion.spthy
+
+  processing time: 0.03s
+
+  intentionally_false (all-traces): falsified - found trace (2 steps)
+
+==============================================================================
+        0.06 real         0.02 user         0.00 sys
+            41271296  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4340  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 314  involuntary context switches
+           168217839  instructions retired
+            61322985  cycles elapsed
+            21512648  peak memory footprint

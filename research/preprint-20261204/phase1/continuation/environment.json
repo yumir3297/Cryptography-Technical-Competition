@@ -16,9 +16,12 @@
     "java": {"version": "21.0.12"},
     "pip_check": {"status": "ok", "detail": "No broken requirements found in the Python 3.13 research venv"},
     "tlc": {"release": "v1.7.4", "jar_bytes": 2274532, "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88", "official_digest": "not present in inspected release API evidence"},
-    "tamarin": {"status": "unknown"}
+    "tamarin": {"version": "1.12.0", "sha256": "c4174f9f850d31243473d1bc8c04eb20117b28ec5a66276078768b58ef6ee9fd"},
+    "maude": {"version": "3.5.1", "sha256": "95851274f57b3853aab833674e2b770ed800f38fb1f3d03c97dcac56346c13dc"}
   },
   "smoke": {
+    "tamarin_exists_trace": {"exit_code": 0, "status": "verified", "steps": 2},
+    "tamarin_deliberately_false": {"exit_code": 0, "status": "falsified", "steps": 2},
     "tlc_passing": {"exit_code": 0, "generated_states": 2, "distinct_states": 1},
     "tlc_false_invariant": {"exit_code": 12, "generated_states": 2, "distinct_states": 2},
     "initial_sandbox_rmi_failure_exit_code": 255,
