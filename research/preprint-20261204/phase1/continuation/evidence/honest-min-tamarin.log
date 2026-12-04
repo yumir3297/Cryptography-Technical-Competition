@@ -1,0 +1,467 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory HonestMin] Theory loaded
+[Theory HonestMin] Theory translated
+[Theory HonestMin] Derivation checks started
+[Theory HonestMin] Derivation checks ended
+[Theory HonestMin] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory HonestMin
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) RegisterHonestRoles:
+   [ Fr( ~skC ), Fr( ~skE ), Fr( ~skU ) ]
+  -->
+   [
+   !RoleKey( 'C', ~skC ), !RoleKey( 'E', ~skE ), !RoleKey( 'U', ~skU ),
+   !PublicKey( 'C', pk(~skC) ), !PublicKey( 'E', pk(~skE) ),
+   !PublicKey( 'U', pk(~skU) ), Out( pk(~skC) ), Out( pk(~skE) ),
+   Out( pk(~skU) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_IssuesContext:
+   [
+   !RoleKey( 'C', skC ), Fr( ~sid ), Fr( ~action ), Fr( ~profile ),
+   Fr( ~scope ), Fr( ~holder )
+   ]
+  --[ HonestIssued( <~sid, ~action, ~profile, ~scope, ~holder> ) ]->
+   [
+   Out( <<~sid, ~action, ~profile, ~scope, ~holder>,
+         <'policy', ~sid, ~action, ~profile, ~scope, ~holder>,
+         sign(<'policy', ~sid, ~action, ~profile, ~scope, ~holder>, skC)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) E_AttestsContext:
+   [
+   !RoleKey( 'E', skE ), In( <ctx, policy, sigC> ), Fr( ~fact ),
+   !PublicKey( 'C', pkC )
+   ]
+  --[
+  EAttested( ctx ), Eq( verify(sigC, policy, pkC), true ),
+  Eq( policy, <'policy', ctx> )
+  ]->
+   [
+   Out( <ctx, policy, sigC, <'evidence', ctx, ~fact>,
+         sign(<'evidence', ctx, ~fact>, skE)>
+   )
+   ]
+
+  /*
+  rule (modulo AC) E_AttestsContext:
+     [
+     !RoleKey( 'E', skE ), In( <ctx, policy, sigC> ), Fr( ~fact ),
+     !PublicKey( 'C', pkC )
+     ]
+    --[ EAttested( ctx ), Eq( z, true ), Eq( policy, <'policy', ctx> ) ]->
+     [
+     Out( <ctx, policy, sigC, <'evidence', ctx, ~fact>,
+           sign(<'evidence', ctx, ~fact>, skE)>
+     )
+     ]
+    variants (modulo AC)
+    1. pkC   = pkC.14
+       policy
+             = policy.15
+       sigC  = sigC.16
+       z     = verify(sigC.16, policy.15, pkC.14)
+
+    2. pkC   = pk(x.67)
+       policy
+             = policy.36
+       sigC  = sign(policy.36, x.67)
+       z     = true
+  */
+
+rule (modulo E) U_AuthorizesContext:
+   [
+   !RoleKey( 'U', skU ), !PublicKey( 'C', pkC ), !PublicKey( 'E', pkE ),
+   In( <ctx, policy, sigC, evidence, sigE> )
+   ]
+  --[
+  UAuthorized( ctx ), Eq( verify(sigC, policy, pkC), true ),
+  Eq( verify(sigE, evidence, pkE), true ), Eq( policy, <'policy', ctx> ),
+  Eq( <'permit', ctx, policy, evidence>, <'permit', ctx, policy, evidence>
+  )
+  ]->
+   [
+   Out( <ctx, policy, sigC, evidence, sigE,
+         <'permit', ctx, policy, evidence>,
+         sign(<'permit', ctx, policy, evidence>, skU)>
+   )
+   ]
+
+  /*
+  rule (modulo AC) U_AuthorizesContext:
+     [
+     !RoleKey( 'U', skU ), !PublicKey( 'C', pkC ), !PublicKey( 'E', pkE ),
+     In( <ctx, policy, sigC, evidence, sigE> )
+     ]
+    --[
+    UAuthorized( ctx ), Eq( z, true ), Eq( z.1, true ),
+    Eq( policy, <'policy', ctx> ),
+    Eq( <'permit', ctx, policy, evidence>, <'permit', ctx, policy, evidence>
+    )
+    ]->
+     [
+     Out( <ctx, policy, sigC, evidence, sigE,
+           <'permit', ctx, policy, evidence>,
+           sign(<'permit', ctx, policy, evidence>, skU)>
+     )
+     ]
+    variants (modulo AC)
+    1. evidence
+             = evidence.21
+       pkC   = pkC.22
+       pkE   = pkE.23
+       policy
+             = policy.24
+       sigC  = sigC.25
+       sigE  = sigE.26
+       z     = verify(sigC.25, policy.24, pkC.22)
+       z.1   = verify(sigE.26, evidence.21, pkE.23)
+
+    2. evidence
+             = evidence.72
+       pkC   = pk(x.141)
+       pkE   = pkE.74
+       policy
+             = policy.75
+       sigC  = sign(policy.75, x.141)
+       sigE  = sigE.77
+       z     = true
+       z.1   = verify(sigE.77, evidence.72, pkE.74)
+
+    3. evidence
+             = evidence.74
+       pkC   = pkC.75
+       pkE   = pk(x.145)
+       policy
+             = policy.77
+       sigC  = sigC.78
+       sigE  = sign(evidence.74, x.145)
+       z     = verify(sigC.78, policy.77, pkC.75)
+       z.1   = true
+
+    4. evidence
+             = evidence.74
+       pkC   = pk(x.144)
+       pkE   = pk(x.145)
+       policy
+             = policy.77
+       sigC  = sign(policy.77, x.144)
+       sigE  = sign(evidence.74, x.145)
+       z     = true
+       z.1   = true
+  */
+
+rule (modulo E) W_AcceptsMatchingContext:
+   [
+   !PublicKey( 'C', pkC ), !PublicKey( 'E', pkE ), !PublicKey( 'U', pkU ),
+   In( <ctx, policy, sigC, evidence, sigE, permit, sigU> )
+   ]
+  --[
+  HonestAccepted( ctx ), Eq( verify(sigC, policy, pkC), true ),
+  Eq( verify(sigE, evidence, pkE), true ),
+  Eq( verify(sigU, permit, pkU), true ), Eq( policy, <'policy', ctx> ),
+  Eq( permit, <'permit', ctx, policy, evidence> )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) W_AcceptsMatchingContext:
+     [
+     !PublicKey( 'C', pkC ), !PublicKey( 'E', pkE ), !PublicKey( 'U', pkU ),
+     In( <ctx, policy, sigC, evidence, sigE, permit, sigU> )
+     ]
+    --[
+    HonestAccepted( ctx ), Eq( z, true ), Eq( z.1, true ), Eq( z.2, true ),
+    Eq( policy, <'policy', ctx> ),
+    Eq( permit, <'permit', ctx, policy, evidence> )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. evidence
+             = evidence.26
+       permit
+             = permit.27
+       pkC   = pkC.28
+       pkE   = pkE.29
+       pkU   = pkU.30
+       policy
+             = policy.31
+       sigC  = sigC.32
+       sigE  = sigE.33
+       sigU  = sigU.34
+       z     = verify(sigC.32, policy.31, pkC.28)
+       z.1   = verify(sigE.33, evidence.26, pkE.29)
+       z.2   = verify(sigU.34, permit.27, pkU.30)
+
+    2. evidence
+             = evidence.86
+       permit
+             = permit.87
+       pkC   = pk(x.169)
+       pkE   = pkE.89
+       pkU   = pkU.90
+       policy
+             = policy.91
+       sigC  = sign(policy.91, x.169)
+       sigE  = sigE.93
+       sigU  = sigU.94
+       z     = true
+       z.1   = verify(sigE.93, evidence.86, pkE.89)
+       z.2   = verify(sigU.94, permit.87, pkU.90)
+
+    3. evidence
+             = evidence.89
+       permit
+             = permit.90
+       pkC   = pkC.91
+       pkE   = pkE.92
+       pkU   = pk(x.175)
+       policy
+             = policy.94
+       sigC  = sigC.95
+       sigE  = sigE.96
+       sigU  = sign(permit.90, x.175)
+       z     = verify(sigC.95, policy.94, pkC.91)
+       z.1   = verify(sigE.96, evidence.89, pkE.92)
+       z.2   = true
+
+    4. evidence
+             = evidence.89
+       permit
+             = permit.90
+       pkC   = pkC.91
+       pkE   = pk(x.175)
+       pkU   = pkU.93
+       policy
+             = policy.94
+       sigC  = sigC.95
+       sigE  = sign(evidence.89, x.175)
+       sigU  = sigU.97
+       z     = verify(sigC.95, policy.94, pkC.91)
+       z.1   = true
+       z.2   = verify(sigU.97, permit.90, pkU.93)
+
+    5. evidence
+             = evidence.89
+       permit
+             = permit.90
+       pkC   = pk(x.173)
+       pkE   = pkE.92
+       pkU   = pk(x.175)
+       policy
+             = policy.94
+       sigC  = sign(policy.94, x.173)
+       sigE  = sigE.96
+       sigU  = sign(permit.90, x.175)
+       z     = true
+       z.1   = verify(sigE.96, evidence.89, pkE.92)
+       z.2   = true
+
+    6. evidence
+             = evidence.89
+       permit
+             = permit.90
+       pkC   = pk(x.174)
+       pkE   = pk(x.175)
+       pkU   = pkU.93
+       policy
+             = policy.94
+       sigC  = sign(policy.94, x.174)
+       sigE  = sign(evidence.89, x.175)
+       sigU  = sigU.97
+       z     = true
+       z.1   = true
+       z.2   = verify(sigU.97, permit.90, pkU.93)
+
+    7. evidence
+             = evidence.90
+       permit
+             = permit.91
+       pkC   = pkC.92
+       pkE   = pk(x.176)
+       pkU   = pk(x.177)
+       policy
+             = policy.95
+       sigC  = sigC.96
+       sigE  = sign(evidence.90, x.176)
+       sigU  = sign(permit.91, x.177)
+       z     = verify(sigC.96, policy.95, pkC.92)
+       z.1   = true
+       z.2   = true
+
+    8. evidence
+             = evidence.90
+       permit
+             = permit.91
+       pkC   = pk(x.175)
+       pkE   = pk(x.176)
+       pkU   = pk(x.177)
+       policy
+             = policy.95
+       sigC  = sign(policy.95, x.175)
+       sigE  = sign(evidence.90, x.176)
+       sigU  = sign(permit.91, x.177)
+       z     = true
+       z.1   = true
+       z.2   = true
+  */
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+lemma honest_accept_exists:
+  exists-trace "∃ ctx #i. HonestAccepted( ctx ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ ctx #i. (HonestAccepted( ctx ) @ #i)"
+*/
+simplify
+solve( !PublicKey( 'C', pk(x) ) ▶₀ #i )
+  case RegisterHonestRoles
+  solve( !PublicKey( 'E', pk(x) ) ▶₁ #i )
+    case RegisterHonestRoles
+    solve( !PublicKey( 'U', pk(x) ) ▶₂ #i )
+      case RegisterHonestRoles
+      solve( !KU( sign(<'policy', ctx>, ~skC) ) @ #vk.10 )
+        case C_IssuesContext
+        solve( !KU( sign(evidence, ~skE) ) @ #vk.13 )
+          case E_AttestsContext
+          solve( !KU( sign(<'permit', <~sid, ~action, ~profile, ~scope, ~holder>,
+                            <'policy', ~sid, ~action, ~profile, ~scope, ~holder>, 'evidence', ctx,
+                            ~fact>,
+                           ~skU)
+                 ) @ #vk.14 )
+            case U_AuthorizesContext
+            solve( !KU( sign(<'policy', ctx>, ~skC.1) ) @ #vk.33 )
+              case C_IssuesContext
+              solve( !KU( sign(<'policy', ~sid, ~action, ~profile, ~scope, ~holder>,
+                               ~skC.3)
+                     ) @ #vk.37 )
+                case C_IssuesContext
+                solve( !KU( sign(<'evidence',
+                                  <~sid.1, ~action.1, ~profile.1, ~scope.1, ~holder.1>, ~fact>,
+                                 ~skE.2)
+                       ) @ #vk.37 )
+                  case E_AttestsContext
+                  solve( !KU( ~sid ) @ #vk.25 )
+                    case C_IssuesContext_case_1
+                    solve( !KU( ~action ) @ #vk.27 )
+                      case C_IssuesContext
+                      solve( !KU( ~profile ) @ #vk.29 )
+                        case C_IssuesContext
+                        solve( !KU( ~scope ) @ #vk.31 )
+                          case C_IssuesContext
+                          solve( !KU( ~holder ) @ #vk.32 )
+                            case C_IssuesContext
+                            solve( !KU( ~fact ) @ #vk.36 )
+                              case E_AttestsContext
+                              solve( !KU( ~sid.1 ) @ #vk.37 )
+                                case C_IssuesContext_case_1
+                                solve( !KU( ~action.1 ) @ #vk.39 )
+                                  case C_IssuesContext
+                                  solve( !KU( ~profile.1 ) @ #vk.41 )
+                                    case C_IssuesContext
+                                    solve( !KU( ~scope.1 ) @ #vk.43 )
+                                      case C_IssuesContext
+                                      solve( !KU( ~holder.1 ) @ #vk.44 )
+                                        case C_IssuesContext
+                                        SOLVED // trace found
+                                      qed
+                                    qed
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma acceptance_has_matching_honest_issue:
+  all-traces
+  "∀ ctx #i.
+    (HonestAccepted( ctx ) @ #i) ⇒
+    (∃ #j. (HonestIssued( ctx ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ ctx #i.
+  (HonestAccepted( ctx ) @ #i)
+ ∧
+  ∀ #j. (HonestIssued( ctx ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !PublicKey( 'C', pk(x) ) ▶₀ #i )
+  case RegisterHonestRoles
+  solve( !PublicKey( 'E', pk(x) ) ▶₁ #i )
+    case RegisterHonestRoles
+    solve( !PublicKey( 'U', pk(x) ) ▶₂ #i )
+      case RegisterHonestRoles
+      solve( !KU( sign(<'policy', ctx>, ~skC) ) @ #vk.10 )
+        case C_IssuesContext
+        by contradiction /* from formulas */
+      next
+        case c_sign
+        by solve( !KU( ~skC ) @ #vk.17 )
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal/tamarin/honest_min.spthy
+
+  processing time: 5.35s
+
+  honest_accept_exists (exists-trace): verified (22 steps)
+  acceptance_has_matching_honest_issue (all-traces): verified (7 steps)
+
+==============================================================================

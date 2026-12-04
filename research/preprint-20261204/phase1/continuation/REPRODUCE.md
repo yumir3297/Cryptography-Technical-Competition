@@ -31,3 +31,28 @@ tamarin-prover --prove +RTS -N2 -RTS "$smoke/false_assertion.spthy"
 ```
 
 Require summaries `exists_trace (exists-trace): verified` and `intentionally_false (all-traces): falsified`, respectively. Both return exit 0.
+
+Recreate the original finite enumeration from the frozen checkout.
+
+```bash
+phase1=research/preprint-20261204/phase1
+observed=$(mktemp)
+node "$phase1/relation_model.js" > "$observed"
+python3.13 - "$phase1/results.json" "$observed" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+expected, observed = [json.loads(Path(path).read_text()) for path in sys.argv[1:]]
+assert expected == observed
+print("baseline JSON identical")
+PY
+```
+
+Run the minimal symbolic model from the research continuation directory.
+
+```bash
+tamarin-prover --quit-on-warning --prove +RTS -N2 -RTS formal/tamarin/honest_min.spthy
+```
+
+The expected model-specific lemma results are `honest_accept_exists: verified` and `acceptance_has_matching_honest_issue: verified`. The exact tool output includes a lemma quantifier and step count.

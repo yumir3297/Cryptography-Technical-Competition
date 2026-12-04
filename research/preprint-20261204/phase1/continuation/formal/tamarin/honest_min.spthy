@@ -1,0 +1,82 @@
+theory HonestMin
+begin
+
+builtins: signing
+
+/*
+ * Defensive T0 abstraction: C signs an action context, E signs a fact for the
+ * same context, U signs authorization over both objects, and W accepts only
+ * after checking all three signatures and exact tuple agreement. All role keys
+ * are honestly generated and uncompromised; the attacker controls the network.
+ *
+ * Tuple positions stand for typed protocol objects. The abstraction omits
+ * canonical encoding, key registry and revocation, revisions/ref identities,
+ * dependency closure, state currentness, transaction isolation, clocks,
+ * update/reauthorization, and X receipt binding. No mutant or attack-specific
+ * rule is present. Results apply only to this minimal symbolic model.
+ */
+
+rule RegisterHonestRoles:
+  [ Fr(~skC), Fr(~skE), Fr(~skU) ]
+  --[ ]->
+  [ !RoleKey('C', ~skC), !RoleKey('E', ~skE), !RoleKey('U', ~skU),
+    !PublicKey('C', pk(~skC)),
+    !PublicKey('E', pk(~skE)), !PublicKey('U', pk(~skU)),
+    Out(pk(~skC)), Out(pk(~skE)),
+    Out(pk(~skU)) ]
+
+rule C_IssuesContext:
+  let ctx = <~sid, ~action, ~profile, ~scope, ~holder>
+      policy = <'policy', ctx>
+      sigC = sign(policy, skC)
+  in
+  [ !RoleKey('C', skC), Fr(~sid), Fr(~action), Fr(~profile),
+    Fr(~scope), Fr(~holder) ]
+  --[ HonestIssued(ctx) ]->
+  [ Out(<ctx, policy, sigC>) ]
+
+rule E_AttestsContext:
+  let evidence = <'evidence', ctx, ~fact>
+      sigE = sign(evidence, skE)
+  in
+  [ !RoleKey('E', skE), In(<ctx, policy, sigC>), Fr(~fact),
+    !PublicKey('C', pkC) ]
+  --[ EAttested(ctx), Eq(verify(sigC, policy, pkC), true),
+      Eq(policy, <'policy', ctx>) ]->
+  [ Out(<ctx, policy, sigC, evidence, sigE>) ]
+
+rule U_AuthorizesContext:
+  let permit = <'permit', ctx, policy, evidence>
+      sigU = sign(permit, skU)
+  in
+  [ !RoleKey('U', skU), !PublicKey('C', pkC),
+    !PublicKey('E', pkE), In(<ctx, policy, sigC, evidence, sigE>),
+     ]
+  --[ UAuthorized(ctx), Eq(verify(sigC, policy, pkC), true),
+      Eq(verify(sigE, evidence, pkE), true), Eq(policy, <'policy', ctx>),
+      Eq(permit, <'permit', ctx, policy, evidence>) ]->
+  [ Out(<ctx, policy, sigC, evidence, sigE, permit, sigU>) ]
+
+rule W_AcceptsMatchingContext:
+  [ !PublicKey('C', pkC), !PublicKey('E', pkE), !PublicKey('U', pkU),
+    In(<ctx, policy, sigC, evidence, sigE, permit, sigU>),
+  ]
+  --[ HonestAccepted(ctx),
+      Eq(verify(sigC, policy, pkC), true),
+      Eq(verify(sigE, evidence, pkE), true), Eq(verify(sigU, permit, pkU), true),
+      Eq(policy, <'policy', ctx>),
+      Eq(permit, <'permit', ctx, policy, evidence>) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma honest_accept_exists:
+  exists-trace
+  "Ex ctx #i. HonestAccepted(ctx)@i"
+
+lemma acceptance_has_matching_honest_issue:
+  "All ctx #i. HonestAccepted(ctx)@i
+     ==> (Ex #j. HonestIssued(ctx)@j & #j < #i)"
+
+end

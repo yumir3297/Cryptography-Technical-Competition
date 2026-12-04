@@ -12,9 +12,9 @@ Appendix B 将 onedoor 固定到 `38acd847372067d74fbc9ae99b8cab3843778406`，�
 
 ## AP2 v0.2
 
-核查对象为公开上游 main 的 v0.2 规范及配套授权框架，本轮未记录不可变 Git SHA。Checkout 和 Payment Mandate 关联到具体结账。自主流程由用户签发约束及 agent key 绑定，agent 签发 closed mandate，验证方评估所需约束。商户核对 Checkout JWT 摘要，凭据提供方及适用的网络核验支付许可，收单侧核对支付凭据的结账范围。争议核验包括重算结账摘要及检查回执中的许可摘要。[AP2 Verification](https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md#verification) [Agent Authorization](https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/agent_authorization.md)
+核查对象为公开上游 main 的 v0.2 规范及配套授权框架，固定上游 Git SHA `e1ea56db72a6385bce3e5c1112b3a56ce60acb43`。Checkout 和 Payment Mandate 关联到具体结账。自主流程由用户签发约束及 agent key 绑定，agent 签发 closed mandate，验证方评估所需约束。商户核对 Checkout JWT 摘要，凭据提供方及适用的网络核验支付许可，收单侧核对支付凭据的结账范围。争议核验包括重算结账摘要及检查回执中的许可摘要。[AP2 Verification](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/specification.md#verification) [Agent Authorization](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/agent_authorization.md)
 
-AP2 把检查职责分配给不同主体。应用可扩展或集成可信状态、提交事务及领域约束，矩阵只在增强栏讨论这种组合。AP2-02 和 AP2-07 的论文模型、案例适用版本与上游代码对应关系尚待核实。本轮仅核实 Jiang 等人预印本元数据，未复跑原模型。[AP2 Extension Points](https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md#extension-points) [Jiang 等](https://arxiv.org/abs/2609.00060)
+AP2 把检查职责分配给不同主体。应用可扩展或集成可信状态、提交事务及领域约束，矩阵只在增强栏讨论这种组合。AP2-02 和 AP2-07 的论文模型、案例适用版本与上游代码对应关系尚待核实。本轮仅核实 Jiang 等人预印本元数据，未复跑原模型。[AP2 Extension Points](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/specification.md#extension-points) [Jiang 等](https://arxiv.org/abs/2609.00060)
 
 ## Zanzibar
 
