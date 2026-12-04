@@ -107,3 +107,12 @@ python research/preprint-20261204/phase1/continuation/implementation/common_w_po
 ```
 
 Expect exit 0 and `passed: true`, two committed acceptances across separate seeded runs, and zero tool invocations. Signed record references are generated per run.
+
+From the checkout root with Python 3.13 and the locked research dependencies, run the G6 authenticated fixture comparison and normal-message inventory.
+
+```bash
+python research/preprint-20261204/phase1/continuation/exploration/authenticated_representation_comparison.py
+python research/preprint-20261204/phase1/continuation/exploration/projection_inventory.py
+```
+
+Expect agreement on 27 comparable fixture snapshots, UNKNOWN for an unavailable complete-set object, and 62 verified normal signatures in the default inventory. See G6_RELATION_GROUPS.md for scope and byte counts.
