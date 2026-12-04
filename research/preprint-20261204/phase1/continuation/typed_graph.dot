@@ -1,0 +1,27 @@
+digraph TypedRelations {
+  rankdir=LR;
+  graph [label="Static typed relation map (partial source map)", labelloc=t];
+  node [shape=box, style=rounded];
+  C [label="C: trusted publisher\\nsignature role"];
+  E [label="E: authenticated source fact\\nsignature role"];
+  H [label="H: holder / submitter\\nsignature role"];
+  U [label="U: Authorization signer"];
+  V [label="V: Review signer"];
+  G [label="G: Permit issuer"];
+  X [label="X: Challenge and Acceptance signer"];
+  W [label="W: acceptance authority\\nstate authority"];
+  Commit [label="COMMIT: frozen acceptance record"];
+  Tool [label="Tool / effect endpoint"];
+  Outbox [label="Outbox / intent"];
+  C -> W [label="publishes current state"];
+  C -> E [label="certifies source / credential"];
+  E -> W [label="authenticated fact input"];
+  H -> W [label="submits action / proof"];
+  U -> W [label="authorization signed / checked"];
+  V -> W [label="review / qualification evidence"];
+  G -> W [label="permit issued / checked at acceptance"];
+  W -> Commit [label="freezes checked action / dependencies"];
+  X -> Commit [label="signs receipt referencing frozen COMMIT"];
+  W -> Outbox [label="acceptance transaction write"];
+  Commit -> Tool [label="downstream effect basis"];
+}

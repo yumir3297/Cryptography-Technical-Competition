@@ -1,0 +1,124 @@
+{
+  "title": "Static typed relation map (partial source map)",
+  "source_basis": "SOURCE_MAP.md; baseline 57ce184",
+  "coverage": "Selected relations only; not a complete source or protocol graph.",
+  "nodes": [
+    {
+      "id": "C",
+      "label": "C: trusted publisher",
+      "kind": "signature_role"
+    },
+    {
+      "id": "E",
+      "label": "E: authenticated source fact",
+      "kind": "signature_role"
+    },
+    {
+      "id": "H",
+      "label": "H: holder / submitter",
+      "kind": "signature_role"
+    },
+    {
+      "id": "U",
+      "label": "U: Authorization signer",
+      "kind": "signature_role"
+    },
+    {
+      "id": "V",
+      "label": "V: Review signer",
+      "kind": "signature_role"
+    },
+    {
+      "id": "G",
+      "label": "G: Permit issuer",
+      "kind": "signature_role"
+    },
+    {
+      "id": "X",
+      "label": "X: Challenge and Acceptance signer",
+      "kind": "signature_role"
+    },
+    {
+      "id": "W",
+      "label": "W: acceptance authority",
+      "kind": "state_authority"
+    },
+    {
+      "id": "Commit",
+      "label": "COMMIT: frozen acceptance record",
+      "kind": "frozen_record"
+    },
+    {
+      "id": "Tool",
+      "label": "Tool / effect endpoint",
+      "kind": "external_effect"
+    },
+    {
+      "id": "Outbox",
+      "label": "Outbox / intent",
+      "kind": "transactional_output"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C",
+      "to": "W",
+      "type": "publishes_current_state"
+    },
+    {
+      "from": "C",
+      "to": "E",
+      "type": "certifies_source_or_credential"
+    },
+    {
+      "from": "E",
+      "to": "W",
+      "type": "authenticated_fact_input"
+    },
+    {
+      "from": "H",
+      "to": "W",
+      "type": "submits_action_and_acceptance_proof"
+    },
+    {
+      "from": "U",
+      "to": "W",
+      "type": "authorization_signed_and_checked"
+    },
+    {
+      "from": "V",
+      "to": "W",
+      "type": "review_or_qualification_evidence"
+    },
+    {
+      "from": "G",
+      "to": "W",
+      "type": "permit_issued_then_checked_at_acceptance"
+    },
+    {
+      "from": "W",
+      "to": "Commit",
+      "type": "freezes_checked_action_and_dependencies"
+    },
+    {
+      "from": "X",
+      "to": "Commit",
+      "type": "signs_receipt_referencing_frozen_commit"
+    },
+    {
+      "from": "W",
+      "to": "Outbox",
+      "type": "writes_within_acceptance_transaction"
+    },
+    {
+      "from": "Commit",
+      "to": "Tool",
+      "type": "downstream_effect_basis"
+    }
+  ],
+  "notes": [
+    "Edge labels summarize SOURCE_MAP.md and are not formal semantics.",
+    "W acceptance state and trusted publication state share an assumed authority transaction domain in the mapped implementation.",
+    "Receipt signing may remain pending after acceptance; receipt state is distinct from acceptance state."
+  ]
+}

@@ -56,3 +56,13 @@ tamarin-prover --quit-on-warning --prove +RTS -N2 -RTS formal/tamarin/honest_min
 ```
 
 The expected model-specific lemma results are `honest_accept_exists: verified` and `acceptance_has_matching_honest_issue: verified`. The exact tool output includes a lemma quantifier and step count.
+
+For the finite atomic ordering abstraction, copy `formal/tla/AtomicAcceptance.tla` and `formal/tla/Small.cfg` from this directory to a fresh scratch directory. Run there with `TLA_JAR` set to the verified JAR's absolute path.
+
+```bash
+java -cp "$TLA_JAR" tla2sany.SANY AtomicAcceptance.tla
+java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+  -workers 2 -seed 1 -fp 0 -config Small.cfg AtomicAcceptance
+```
+
+The recorded run exits 0 with 44,409 distinct states, an empty queue and depth 6. See the model README for constraints.

@@ -1,0 +1,40 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 2 workers on 10 cores with 3641MB heap and 64MB offheap memory [pid: 5448] (Mac OS X 26.5.1 aarch64, Amazon.com Inc. 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <runtime-temp>/AtomicAcceptance.tla
+Parsing file <runtime-temp>/Naturals.tla
+Parsing file <runtime-temp>/FiniteSets.tla
+Parsing file <runtime-temp>/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AtomicAcceptance
+Starting... (2026-12-04 20:15:35)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-04 20:15:35.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 8.6E-10
+  based on the actual fingerprints:  val = 1.4E-10
+400593 states generated, 44409 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 9).
+Finished in 01s at (2026-12-04 20:15:36)
+        1.80 real         3.23 user         0.21 sys
+          1208762368  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               76855  page reclaims
+                  11  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  12  messages sent
+                  18  messages received
+                   2  signals received
+                  17  voluntary context switches
+                4677  involuntary context switches
+         61402178850  instructions retired
+         14132481937  cycles elapsed
+          1197737688  peak memory footprint

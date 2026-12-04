@@ -1,0 +1,38 @@
+{
+  "baseline_commit": "57ce184544a5e4f721bf6c716ad99826da548012",
+  "run_id": "phase1-continuation-20261204",
+  "environment_manifest": "environment.json",
+  "research_status": "RESEARCH_PARTIAL",
+  "core_security_status": "CORE_SECURITY_INCONCLUSIVE",
+  "structural_advantage_status": "NOT_ESTABLISHED",
+  "properties": [
+    {"id": "S0", "method": "Tamarin", "threat_mode": "T0", "model_id": "honest_min", "model_sha256": "82775a33ac8ef7ccdd0992f220274c9a612f764292dace032edb73fc4995c49f", "status": "INCONCLUSIVE", "assumptions": ["Honest roles and uncompromised keys"], "evidence_paths": ["evidence/honest-min-tamarin.log"], "limitations": ["Abstract honest acceptance reached; update and required review branches absent"]},
+    {"id": "S1", "method": "Tamarin", "threat_mode": "T0", "model_id": "honest_min", "model_sha256": "82775a33ac8ef7ccdd0992f220274c9a612f764292dace032edb73fc4995c49f", "status": "PROVED_SYMBOLIC", "assumptions": ["Honest roles and uncompromised keys", "Symbolic signing and verifier equality checks"], "evidence_paths": ["evidence/honest-min-tamarin.log"], "limitations": ["Only modeled C issue-context correspondence; full S1 remains INCONCLUSIVE"]},
+    {"id": "S2", "status": "NOT_RUN", "evidence_paths": []},
+    {"id": "S3", "status": "NOT_RUN", "evidence_paths": []},
+    {"id": "S4", "status": "NOT_RUN", "evidence_paths": []},
+    {"id": "S5", "status": "NOT_RUN", "evidence_paths": []},
+    {"id": "S6", "status": "VERIFIED_BOUNDED", "method": "TLC", "model_id": "AtomicAcceptance Small", "model_sha256": "765dccf2ec9ebb2c6f1ff13b3f4ac6cfec65682e323f86bd80815c73abbbe96e", "evidence_paths": ["evidence/atomic-tlc-small.log"], "limitations": ["Bounded atomic abstraction; full S6 remains INCONCLUSIVE"]},
+    {"id": "S7", "status": "NOT_RUN", "evidence_paths": []}
+  ],
+  "hypotheses": [
+    {"id": "H1", "status": "INCONCLUSIVE"},
+    {"id": "H2", "status": "INCONCLUSIVE", "evidence_paths": ["STRUCTURAL_REVIEW.md", "evidence/toy-commitments.txt"]},
+    {"id": "H3", "status": "NOT_ESTABLISHED", "evidence_paths": ["LITERATURE.md", "comparison_matrix.csv"]}
+  ],
+  "gates": [
+    {"id": "G0", "status": "PASS"},
+    {"id": "G1", "status": "PARTIAL"},
+    {"id": "G2", "status": "PARTIAL"},
+    {"id": "G3", "status": "PARTIAL"},
+    {"id": "G4", "status": "PARTIAL"},
+    {"id": "G5", "status": "PARTIAL"},
+    {"id": "G6", "status": "PARTIAL"},
+    {"id": "G7", "status": "PARTIAL"},
+    {"id": "G8", "status": "PARTIAL"}
+  ],
+  "counterexamples": [],
+  "implementation": {"cases": 37, "baseline_only": true, "skipped": 0, "baseline_exit_code": 0, "new_matrix_cases": 0, "evidence_paths": ["evidence/baseline-unittest-summary.txt"]},
+  "external_comparison": [{"status": "SPEC_REVIEW_ONLY", "evidence_paths": ["LITERATURE.md", "comparison_matrix.csv"]}],
+  "open_issues": ["Complete symbolic source correspondence and S2–S5 proofs", "Complete atomic state model and trace coverage", "No same-boundary empirical M1/M2 equivalence or minimum-set result", "No new independent implementation oracle or external case replay"]
+}
