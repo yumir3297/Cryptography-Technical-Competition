@@ -1,0 +1,304 @@
+{
+  "model": "finite-relational-projection-v1",
+  "cases": 55296,
+  "legal": 48,
+  "illegal": 55248,
+  "stats": {
+    "signature_only": {
+      "accepted": 55296,
+      "unsafe_accepts": 55248,
+      "legal_rejects": 0,
+      "first_counterexample": {
+        "candidate": "T0/A0",
+        "permit": {
+          "context": "T0/A0",
+          "approvalRef": "Approval:T0/A0:0",
+          "deps": []
+        },
+        "approval": {
+          "context": "T0/A0",
+          "ref": "Approval:T0/A0:0"
+        },
+        "issued": [
+          1,
+          1,
+          1
+        ],
+        "current": [
+          1,
+          1,
+          1
+        ],
+        "unavailable": false,
+        "expected": [
+          {
+            "key": "TASK",
+            "revision": 1
+          },
+          {
+            "key": "POLICY",
+            "revision": 1
+          }
+        ],
+        "reasons": [
+          "dependency_set_or_version"
+        ]
+      }
+    },
+    "full": {
+      "accepted": 48,
+      "unsafe_accepts": 0,
+      "legal_rejects": 0,
+      "first_counterexample": null
+    },
+    "no_context": {
+      "accepted": 192,
+      "unsafe_accepts": 144,
+      "legal_rejects": 0,
+      "first_counterexample": {
+        "candidate": "T0/A0",
+        "permit": {
+          "context": "T0/A1",
+          "approvalRef": "Approval:T0/A1:0",
+          "deps": [
+            {
+              "key": "TASK",
+              "revision": 1
+            },
+            {
+              "key": "POLICY",
+              "revision": 1
+            }
+          ]
+        },
+        "approval": {
+          "context": "T0/A1",
+          "ref": "Approval:T0/A1:0"
+        },
+        "issued": [
+          1,
+          1,
+          1
+        ],
+        "current": [
+          1,
+          1,
+          1
+        ],
+        "unavailable": false,
+        "expected": [
+          {
+            "key": "TASK",
+            "revision": 1
+          },
+          {
+            "key": "POLICY",
+            "revision": 1
+          }
+        ],
+        "reasons": [
+          "context"
+        ]
+      }
+    },
+    "no_exact_ref": {
+      "accepted": 96,
+      "unsafe_accepts": 48,
+      "legal_rejects": 0,
+      "first_counterexample": {
+        "candidate": "T0/A0",
+        "permit": {
+          "context": "T0/A0",
+          "approvalRef": "Approval:T0/A0:0",
+          "deps": [
+            {
+              "key": "TASK",
+              "revision": 1
+            },
+            {
+              "key": "POLICY",
+              "revision": 1
+            }
+          ]
+        },
+        "approval": {
+          "context": "T0/A0",
+          "ref": "Approval:T0/A0:1"
+        },
+        "issued": [
+          1,
+          1,
+          1
+        ],
+        "current": [
+          1,
+          1,
+          1
+        ],
+        "unavailable": false,
+        "expected": [
+          {
+            "key": "TASK",
+            "revision": 1
+          },
+          {
+            "key": "POLICY",
+            "revision": 1
+          }
+        ],
+        "reasons": [
+          "approval_reference"
+        ]
+      }
+    },
+    "no_coverage": {
+      "accepted": 520,
+      "unsafe_accepts": 472,
+      "legal_rejects": 0,
+      "first_counterexample": {
+        "candidate": "T0/A0",
+        "permit": {
+          "context": "T0/A0",
+          "approvalRef": "Approval:T0/A0:0",
+          "deps": []
+        },
+        "approval": {
+          "context": "T0/A0",
+          "ref": "Approval:T0/A0:0"
+        },
+        "issued": [
+          1,
+          1,
+          1
+        ],
+        "current": [
+          1,
+          1,
+          1
+        ],
+        "unavailable": false,
+        "expected": [
+          {
+            "key": "TASK",
+            "revision": 1
+          },
+          {
+            "key": "POLICY",
+            "revision": 1
+          }
+        ],
+        "reasons": [
+          "dependency_set_or_version"
+        ]
+      }
+    },
+    "no_currentness": {
+      "accepted": 126,
+      "unsafe_accepts": 78,
+      "legal_rejects": 0,
+      "first_counterexample": {
+        "candidate": "T0/A0",
+        "permit": {
+          "context": "T0/A0",
+          "approvalRef": "Approval:T0/A0:0",
+          "deps": [
+            {
+              "key": "TASK",
+              "revision": 1
+            },
+            {
+              "key": "POLICY",
+              "revision": 1
+            }
+          ]
+        },
+        "approval": {
+          "context": "T0/A0",
+          "ref": "Approval:T0/A0:0"
+        },
+        "issued": [
+          1,
+          1,
+          1
+        ],
+        "current": [
+          2,
+          1,
+          1
+        ],
+        "unavailable": false,
+        "expected": [
+          {
+            "key": "TASK",
+            "revision": 2
+          },
+          {
+            "key": "POLICY",
+            "revision": 1
+          }
+        ],
+        "reasons": [
+          "dependency_set_or_version"
+        ]
+      }
+    },
+    "prepare_only": {
+      "accepted": 216,
+      "unsafe_accepts": 168,
+      "legal_rejects": 0,
+      "first_counterexample": {
+        "candidate": "T0/A1",
+        "permit": {
+          "context": "T0/A1",
+          "approvalRef": "Approval:T0/A1:0",
+          "deps": [
+            {
+              "key": "TASK",
+              "revision": 1
+            },
+            {
+              "key": "POLICY",
+              "revision": 1
+            },
+            {
+              "key": "EVIDENCE",
+              "revision": 1
+            }
+          ]
+        },
+        "approval": {
+          "context": "T0/A1",
+          "ref": "Approval:T0/A1:0"
+        },
+        "issued": [
+          1,
+          1,
+          1
+        ],
+        "current": [
+          1,
+          1,
+          1
+        ],
+        "unavailable": true,
+        "expected": [
+          {
+            "key": "TASK",
+            "revision": 1
+          },
+          {
+            "key": "POLICY",
+            "revision": 1
+          },
+          {
+            "key": "EVIDENCE",
+            "revision": 1
+          }
+        ],
+        "reasons": [
+          "required_state_unknown"
+        ]
+      }
+    }
+  }
+}
