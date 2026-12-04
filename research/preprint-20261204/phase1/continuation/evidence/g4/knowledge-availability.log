@@ -1,0 +1,618 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory KnowledgeAvailability] Theory loaded
+[Theory KnowledgeAvailability] Theory translated
+[Theory KnowledgeAvailability] Derivation checks started
+[Theory KnowledgeAvailability] Derivation checks ended
+[Theory KnowledgeAvailability] Theory closed
+searching for attacks at depth: 1
+[Saturating Sources] Done
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+searching for attacks at depth: 5
+searching for attacks at depth: 6
+attack found at depth: 6
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+searching for attacks at depth: 5
+searching for attacks at depth: 6
+attack found at depth: 6
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+attack found at depth: 4
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+attack found at depth: 4
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+attack found at depth: 4
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+attack found at depth: 4
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+searching for attacks at depth: 5
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+searching for attacks at depth: 5
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+searching for attacks at depth: 1
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+searching for attacks at depth: 5
+theory KnowledgeAvailability
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+rule (modulo E) PositiveInputs:
+   [ Fr( ~id ) ]
+  --[
+  SourceRead( ~id, 'known' ), CredentialRead( ~id, 'known' ),
+  EventTimeRead( ~id, 'known' ), DenyCoverageRead( ~id, 'known' ),
+  PositiveCase( ~id )
+  ]->
+   [
+   Request( ~id ), SourceCurrent( ~id ), CredentialQualified( ~id ),
+   TimeValid( ~id ), DenyClear( ~id )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) DefiniteDenyInputs:
+   [ Fr( ~id ) ]
+  --[
+  SourceRead( ~id, 'known' ), CredentialRead( ~id, 'known' ),
+  EventTimeRead( ~id, 'known' ), DenyCoverageRead( ~id, 'known' ),
+  DefiniteDenyCase( ~id )
+  ]->
+   [
+   Request( ~id ), SourceCurrent( ~id ), CredentialQualified( ~id ),
+   TimeValid( ~id ), DenyPresent( ~id )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SourceUnavailableInputs:
+   [ Fr( ~id ) ]
+  --[
+  SourceRead( ~id, 'unavailable' ), CredentialRead( ~id, 'known' ),
+  EventTimeRead( ~id, 'known' ), DenyCoverageRead( ~id, 'known' ),
+  SourceUnavailable( ~id )
+  ]->
+   [
+   Request( ~id ), SourceUnknown( ~id ), CredentialQualified( ~id ),
+   TimeValid( ~id ), DenyClear( ~id )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) CredentialUnavailableInputs:
+   [ Fr( ~id ) ]
+  --[
+  SourceRead( ~id, 'known' ), CredentialRead( ~id, 'unavailable' ),
+  EventTimeRead( ~id, 'known' ), DenyCoverageRead( ~id, 'known' ),
+  CredentialUnavailable( ~id )
+  ]->
+   [
+   Request( ~id ), SourceCurrent( ~id ), CredentialUnknown( ~id ),
+   TimeValid( ~id ), DenyClear( ~id )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) EventTimeUnavailableInputs:
+   [ Fr( ~id ) ]
+  --[
+  SourceRead( ~id, 'known' ), CredentialRead( ~id, 'known' ),
+  EventTimeRead( ~id, 'unavailable' ), DenyCoverageRead( ~id, 'known' ),
+  EventTimeUnavailable( ~id )
+  ]->
+   [
+   Request( ~id ), SourceCurrent( ~id ), CredentialQualified( ~id ),
+   TimeUnknown( ~id ), DenyClear( ~id )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) DenyCoverageUnavailableInputs:
+   [ Fr( ~id ) ]
+  --[
+  SourceRead( ~id, 'known' ), CredentialRead( ~id, 'known' ),
+  EventTimeRead( ~id, 'known' ), DenyCoverageRead( ~id, 'unavailable' ),
+  DenyCoverageUnavailable( ~id )
+  ]->
+   [
+   Request( ~id ), SourceCurrent( ~id ), CredentialQualified( ~id ),
+   TimeValid( ~id ), DenyCoverageUnknown( ~id )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AcceptOnlyWhenKnownAndClear:
+   [
+   Request( id ), SourceCurrent( id ), CredentialQualified( id ),
+   TimeValid( id ), DenyClear( id )
+   ]
+  --[ Accepted( id ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) DefiniteDeny:
+   [
+   Request( id ), SourceCurrent( id ), CredentialQualified( id ),
+   TimeValid( id ), DenyPresent( id )
+   ]
+  --[ Denied( id ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) CloseOnUnknownSource:
+   [ Request( id ), SourceUnknown( id ) ] --[ ClosedUnknown( id ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) CloseOnUnknownCredential:
+   [ Request( id ), CredentialUnknown( id ) ]
+  --[ ClosedUnknown( id ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) CloseOnUnknownTime:
+   [ Request( id ), TimeUnknown( id ) ] --[ ClosedUnknown( id ) ]-> [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) CloseOnUnknownDenyCoverage:
+   [ Request( id ), DenyCoverageUnknown( id ) ]
+  --[ ClosedUnknown( id ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma positive_accept_exists:
+  exists-trace
+  "∃ id #p #a.
+    ((PositiveCase( id ) @ #p) ∧ (Accepted( id ) @ #a)) ∧ (#p < #a)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ id #p #a. (PositiveCase( id ) @ #p) ∧ (Accepted( id ) @ #a) ∧ #p < #a"
+*/
+simplify
+solve( Request( ~id ) ▶₀ #a )
+  case PositiveInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case PositiveInputs
+    solve( CredentialQualified( ~id ) ▶₂ #a )
+      case PositiveInputs
+      solve( TimeValid( ~id ) ▶₃ #a )
+        case PositiveInputs
+        solve( DenyClear( ~id ) ▶₄ #a )
+          case PositiveInputs
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma definite_deny_exists:
+  exists-trace
+  "∃ id #d #r.
+    ((DefiniteDenyCase( id ) @ #d) ∧ (Denied( id ) @ #r)) ∧ (#d < #r)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ id #d #r.
+  (DefiniteDenyCase( id ) @ #d) ∧ (Denied( id ) @ #r) ∧ #d < #r"
+*/
+simplify
+solve( Request( ~id ) ▶₀ #r )
+  case DefiniteDenyInputs
+  solve( SourceCurrent( ~id ) ▶₁ #r )
+    case DefiniteDenyInputs
+    solve( CredentialQualified( ~id ) ▶₂ #r )
+      case DefiniteDenyInputs
+      solve( TimeValid( ~id ) ▶₃ #r )
+        case DefiniteDenyInputs
+        solve( DenyPresent( ~id ) ▶₄ #r )
+          case DefiniteDenyInputs
+          SOLVED // trace found
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma unavailable_source_fails_closed_exists:
+  exists-trace
+  "∃ id #u #c.
+    ((SourceUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c)) ∧
+    (#u < #c)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ id #u #c.
+  (SourceUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c) ∧ #u < #c"
+*/
+simplify
+solve( ClosedUnknown( ~id ) @ #c )
+  case CloseOnUnknownCredential
+  solve( Request( ~id ) ▶₀ #c )
+    case SourceUnavailableInputs
+    by solve( CredentialUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownDenyCoverage
+  solve( Request( ~id ) ▶₀ #c )
+    case SourceUnavailableInputs
+    by solve( DenyCoverageUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownSource
+  solve( Request( ~id ) ▶₀ #c )
+    case SourceUnavailableInputs
+    solve( SourceUnknown( ~id ) ▶₁ #c )
+      case SourceUnavailableInputs
+      SOLVED // trace found
+    qed
+  qed
+next
+  case CloseOnUnknownTime
+  solve( Request( ~id ) ▶₀ #c )
+    case SourceUnavailableInputs
+    by solve( TimeUnknown( ~id ) ▶₁ #c )
+  qed
+qed
+
+lemma unavailable_credential_fails_closed_exists:
+  exists-trace
+  "∃ id #u #c.
+    ((CredentialUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c)) ∧
+    (#u < #c)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ id #u #c.
+  (CredentialUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c)
+ ∧
+  #u < #c"
+*/
+simplify
+solve( ClosedUnknown( ~id ) @ #c )
+  case CloseOnUnknownCredential
+  solve( Request( ~id ) ▶₀ #c )
+    case CredentialUnavailableInputs
+    solve( CredentialUnknown( ~id ) ▶₁ #c )
+      case CredentialUnavailableInputs
+      SOLVED // trace found
+    qed
+  qed
+next
+  case CloseOnUnknownDenyCoverage
+  solve( Request( ~id ) ▶₀ #c )
+    case CredentialUnavailableInputs
+    by solve( DenyCoverageUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownSource
+  solve( Request( ~id ) ▶₀ #c )
+    case CredentialUnavailableInputs
+    by solve( SourceUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownTime
+  solve( Request( ~id ) ▶₀ #c )
+    case CredentialUnavailableInputs
+    by solve( TimeUnknown( ~id ) ▶₁ #c )
+  qed
+qed
+
+lemma unavailable_event_time_fails_closed_exists:
+  exists-trace
+  "∃ id #u #c.
+    ((EventTimeUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c)) ∧
+    (#u < #c)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ id #u #c.
+  (EventTimeUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c) ∧ #u < #c"
+*/
+simplify
+solve( ClosedUnknown( ~id ) @ #c )
+  case CloseOnUnknownCredential
+  solve( Request( ~id ) ▶₀ #c )
+    case EventTimeUnavailableInputs
+    by solve( CredentialUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownDenyCoverage
+  solve( Request( ~id ) ▶₀ #c )
+    case EventTimeUnavailableInputs
+    by solve( DenyCoverageUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownSource
+  solve( Request( ~id ) ▶₀ #c )
+    case EventTimeUnavailableInputs
+    by solve( SourceUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownTime
+  solve( Request( ~id ) ▶₀ #c )
+    case EventTimeUnavailableInputs
+    solve( TimeUnknown( ~id ) ▶₁ #c )
+      case EventTimeUnavailableInputs
+      SOLVED // trace found
+    qed
+  qed
+qed
+
+lemma unavailable_deny_coverage_fails_closed_exists:
+  exists-trace
+  "∃ id #u #c.
+    ((DenyCoverageUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c)) ∧
+    (#u < #c)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ id #u #c.
+  (DenyCoverageUnavailable( id ) @ #u) ∧ (ClosedUnknown( id ) @ #c)
+ ∧
+  #u < #c"
+*/
+simplify
+solve( ClosedUnknown( ~id ) @ #c )
+  case CloseOnUnknownCredential
+  solve( Request( ~id ) ▶₀ #c )
+    case DenyCoverageUnavailableInputs
+    by solve( CredentialUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownDenyCoverage
+  solve( Request( ~id ) ▶₀ #c )
+    case DenyCoverageUnavailableInputs
+    solve( DenyCoverageUnknown( ~id ) ▶₁ #c )
+      case DenyCoverageUnavailableInputs
+      SOLVED // trace found
+    qed
+  qed
+next
+  case CloseOnUnknownSource
+  solve( Request( ~id ) ▶₀ #c )
+    case DenyCoverageUnavailableInputs
+    by solve( SourceUnknown( ~id ) ▶₁ #c )
+  qed
+next
+  case CloseOnUnknownTime
+  solve( Request( ~id ) ▶₀ #c )
+    case DenyCoverageUnavailableInputs
+    by solve( TimeUnknown( ~id ) ▶₁ #c )
+  qed
+qed
+
+lemma accepted_has_all_independently_logged_known_inputs:
+  all-traces
+  "∀ id #a.
+    (Accepted( id ) @ #a) ⇒
+    (∃ #s #c #t #d.
+      (((((((SourceRead( id, 'known' ) @ #s) ∧
+            (CredentialRead( id, 'known' ) @ #c)) ∧
+           (EventTimeRead( id, 'known' ) @ #t)) ∧
+          (DenyCoverageRead( id, 'known' ) @ #d)) ∧
+         (#s < #a)) ∧
+        (#c < #a)) ∧
+       (#t < #a)) ∧
+      (#d < #a))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ id #a.
+  (Accepted( id ) @ #a)
+ ∧
+  ∀ #s #c #t #d.
+   (SourceRead( id, 'known' ) @ #s) ∧
+   (CredentialRead( id, 'known' ) @ #c) ∧
+   (EventTimeRead( id, 'known' ) @ #t) ∧
+   (DenyCoverageRead( id, 'known' ) @ #d)
+  ⇒
+   ((¬(#s < #a)) ∨ (¬(#c < #a)) ∨ (¬(#t < #a)) ∨ (¬(#d < #a)))"
+*/
+simplify
+solve( Request( id ) ▶₀ #a )
+  case CredentialUnavailableInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case CredentialUnavailableInputs
+    by solve( CredentialQualified( ~id ) ▶₂ #a )
+  qed
+next
+  case DefiniteDenyInputs
+  by contradiction /* from formulas */
+next
+  case DenyCoverageUnavailableInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case DenyCoverageUnavailableInputs
+    solve( CredentialQualified( ~id ) ▶₂ #a )
+      case DenyCoverageUnavailableInputs
+      solve( TimeValid( ~id ) ▶₃ #a )
+        case DenyCoverageUnavailableInputs
+        by solve( DenyClear( ~id ) ▶₄ #a )
+      qed
+    qed
+  qed
+next
+  case EventTimeUnavailableInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case EventTimeUnavailableInputs
+    solve( CredentialQualified( ~id ) ▶₂ #a )
+      case EventTimeUnavailableInputs
+      by solve( TimeValid( ~id ) ▶₃ #a )
+    qed
+  qed
+next
+  case PositiveInputs
+  by contradiction /* from formulas */
+next
+  case SourceUnavailableInputs
+  by solve( SourceCurrent( ~id ) ▶₁ #a )
+qed
+
+lemma no_accept_when_definite_deny:
+  all-traces
+  "∀ id #d. (DefiniteDenyCase( id ) @ #d) ⇒ (¬(∃ #a. Accepted( id ) @ #a))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ id #d. (DefiniteDenyCase( id ) @ #d) ∧ ∃ #a. (Accepted( id ) @ #a)"
+*/
+simplify
+solve( Request( ~id ) ▶₀ #a )
+  case DefiniteDenyInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case DefiniteDenyInputs
+    solve( CredentialQualified( ~id ) ▶₂ #a )
+      case DefiniteDenyInputs
+      solve( TimeValid( ~id ) ▶₃ #a )
+        case DefiniteDenyInputs
+        by solve( DenyClear( ~id ) ▶₄ #a )
+      qed
+    qed
+  qed
+qed
+
+lemma no_accept_when_source_unavailable:
+  all-traces
+  "∀ id #u.
+    (SourceUnavailable( id ) @ #u) ⇒ (¬(∃ #a. Accepted( id ) @ #a))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ id #u. (SourceUnavailable( id ) @ #u) ∧ ∃ #a. (Accepted( id ) @ #a)"
+*/
+simplify
+solve( Request( ~id ) ▶₀ #a )
+  case SourceUnavailableInputs
+  by solve( SourceCurrent( ~id ) ▶₁ #a )
+qed
+
+lemma no_accept_when_credential_unavailable:
+  all-traces
+  "∀ id #u.
+    (CredentialUnavailable( id ) @ #u) ⇒ (¬(∃ #a. Accepted( id ) @ #a))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ id #u.
+  (CredentialUnavailable( id ) @ #u) ∧ ∃ #a. (Accepted( id ) @ #a)"
+*/
+simplify
+solve( Request( ~id ) ▶₀ #a )
+  case CredentialUnavailableInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case CredentialUnavailableInputs
+    by solve( CredentialQualified( ~id ) ▶₂ #a )
+  qed
+qed
+
+lemma no_accept_when_event_time_unavailable:
+  all-traces
+  "∀ id #u.
+    (EventTimeUnavailable( id ) @ #u) ⇒ (¬(∃ #a. Accepted( id ) @ #a))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ id #u.
+  (EventTimeUnavailable( id ) @ #u) ∧ ∃ #a. (Accepted( id ) @ #a)"
+*/
+simplify
+solve( Request( ~id ) ▶₀ #a )
+  case EventTimeUnavailableInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case EventTimeUnavailableInputs
+    solve( CredentialQualified( ~id ) ▶₂ #a )
+      case EventTimeUnavailableInputs
+      by solve( TimeValid( ~id ) ▶₃ #a )
+    qed
+  qed
+qed
+
+lemma no_accept_when_deny_coverage_unavailable:
+  all-traces
+  "∀ id #u.
+    (DenyCoverageUnavailable( id ) @ #u) ⇒ (¬(∃ #a. Accepted( id ) @ #a))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ id #u.
+  (DenyCoverageUnavailable( id ) @ #u) ∧ ∃ #a. (Accepted( id ) @ #a)"
+*/
+simplify
+solve( Request( ~id ) ▶₀ #a )
+  case DenyCoverageUnavailableInputs
+  solve( SourceCurrent( ~id ) ▶₁ #a )
+    case DenyCoverageUnavailableInputs
+    solve( CredentialQualified( ~id ) ▶₂ #a )
+      case DenyCoverageUnavailableInputs
+      solve( TimeValid( ~id ) ▶₃ #a )
+        case DenyCoverageUnavailableInputs
+        by solve( DenyClear( ~id ) ▶₄ #a )
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal/tamarin/knowledge_availability.spthy
+
+  processing time: 0.30s
+
+  positive_accept_exists (exists-trace): verified (7 steps)
+  definite_deny_exists (exists-trace): verified (7 steps)
+  unavailable_source_fails_closed_exists (exists-trace): verified (11 steps)
+  unavailable_credential_fails_closed_exists (exists-trace): verified (11 steps)
+  unavailable_event_time_fails_closed_exists (exists-trace): verified (11 steps)
+  unavailable_deny_coverage_fails_closed_exists (exists-trace): verified (11 steps)
+  accepted_has_all_independently_logged_known_inputs (all-traces): verified (14 steps)
+  no_accept_when_definite_deny (all-traces): verified (6 steps)
+  no_accept_when_source_unavailable (all-traces): verified (3 steps)
+  no_accept_when_credential_unavailable (all-traces): verified (4 steps)
+  no_accept_when_event_time_unavailable (all-traces): verified (5 steps)
+  no_accept_when_deny_coverage_unavailable (all-traces): verified (6 steps)
+
+==============================================================================

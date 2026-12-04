@@ -1,0 +1,136 @@
+theory KnowledgeAvailability
+begin
+
+/*
+ * Finite defensive abstraction of S5 (unknown fails closed). Each setup rule
+ * represents one scenario and independently logs source-state, credential,
+ * event-time, and deny-coverage reads for a fresh request id. The positive
+ * case has four known/acceptable inputs; the definite-deny case has all reads
+ * known plus an explicit deny; each unavailable case has exactly one unknown
+ * input and the other three known. Acceptance requires all four positive
+ * facts. This models verdict logic, not SQL, wire parsing, signatures, clocks,
+ * database snapshots, or the target implementation.
+ */
+
+rule PositiveInputs:
+  [ Fr(~id) ]
+  --[ SourceRead(~id,'known'), CredentialRead(~id,'known'),
+      EventTimeRead(~id,'known'), DenyCoverageRead(~id,'known'),
+      PositiveCase(~id) ]->
+  [ Request(~id), SourceCurrent(~id), CredentialQualified(~id),
+    TimeValid(~id), DenyClear(~id) ]
+
+rule DefiniteDenyInputs:
+  [ Fr(~id) ]
+  --[ SourceRead(~id,'known'), CredentialRead(~id,'known'),
+      EventTimeRead(~id,'known'), DenyCoverageRead(~id,'known'),
+      DefiniteDenyCase(~id) ]->
+  [ Request(~id), SourceCurrent(~id), CredentialQualified(~id),
+    TimeValid(~id), DenyPresent(~id) ]
+
+rule SourceUnavailableInputs:
+  [ Fr(~id) ]
+  --[ SourceRead(~id,'unavailable'), CredentialRead(~id,'known'),
+      EventTimeRead(~id,'known'), DenyCoverageRead(~id,'known'),
+      SourceUnavailable(~id) ]->
+  [ Request(~id), SourceUnknown(~id), CredentialQualified(~id),
+    TimeValid(~id), DenyClear(~id) ]
+
+rule CredentialUnavailableInputs:
+  [ Fr(~id) ]
+  --[ SourceRead(~id,'known'), CredentialRead(~id,'unavailable'),
+      EventTimeRead(~id,'known'), DenyCoverageRead(~id,'known'),
+      CredentialUnavailable(~id) ]->
+  [ Request(~id), SourceCurrent(~id), CredentialUnknown(~id),
+    TimeValid(~id), DenyClear(~id) ]
+
+rule EventTimeUnavailableInputs:
+  [ Fr(~id) ]
+  --[ SourceRead(~id,'known'), CredentialRead(~id,'known'),
+      EventTimeRead(~id,'unavailable'), DenyCoverageRead(~id,'known'),
+      EventTimeUnavailable(~id) ]->
+  [ Request(~id), SourceCurrent(~id), CredentialQualified(~id),
+    TimeUnknown(~id), DenyClear(~id) ]
+
+rule DenyCoverageUnavailableInputs:
+  [ Fr(~id) ]
+  --[ SourceRead(~id,'known'), CredentialRead(~id,'known'),
+      EventTimeRead(~id,'known'), DenyCoverageRead(~id,'unavailable'),
+      DenyCoverageUnavailable(~id) ]->
+  [ Request(~id), SourceCurrent(~id), CredentialQualified(~id),
+    TimeValid(~id), DenyCoverageUnknown(~id) ]
+
+rule AcceptOnlyWhenKnownAndClear:
+  [ Request(id), SourceCurrent(id), CredentialQualified(id),
+    TimeValid(id), DenyClear(id) ]
+  --[ Accepted(id) ]->
+  [ ]
+
+rule DefiniteDeny:
+  [ Request(id), SourceCurrent(id), CredentialQualified(id),
+    TimeValid(id), DenyPresent(id) ]
+  --[ Denied(id) ]->
+  [ ]
+
+rule CloseOnUnknownSource:
+  [ Request(id), SourceUnknown(id) ]
+  --[ ClosedUnknown(id) ]-> [ ]
+
+rule CloseOnUnknownCredential:
+  [ Request(id), CredentialUnknown(id) ]
+  --[ ClosedUnknown(id) ]-> [ ]
+
+rule CloseOnUnknownTime:
+  [ Request(id), TimeUnknown(id) ]
+  --[ ClosedUnknown(id) ]-> [ ]
+
+rule CloseOnUnknownDenyCoverage:
+  [ Request(id), DenyCoverageUnknown(id) ]
+  --[ ClosedUnknown(id) ]-> [ ]
+
+lemma positive_accept_exists:
+  exists-trace
+  "Ex id #p #a. PositiveCase(id)@p & Accepted(id)@a & #p < #a"
+
+lemma definite_deny_exists:
+  exists-trace
+  "Ex id #d #r. DefiniteDenyCase(id)@d & Denied(id)@r & #d < #r"
+
+lemma unavailable_source_fails_closed_exists:
+  exists-trace
+  "Ex id #u #c. SourceUnavailable(id)@u & ClosedUnknown(id)@c & #u < #c"
+
+lemma unavailable_credential_fails_closed_exists:
+  exists-trace
+  "Ex id #u #c. CredentialUnavailable(id)@u & ClosedUnknown(id)@c & #u < #c"
+
+lemma unavailable_event_time_fails_closed_exists:
+  exists-trace
+  "Ex id #u #c. EventTimeUnavailable(id)@u & ClosedUnknown(id)@c & #u < #c"
+
+lemma unavailable_deny_coverage_fails_closed_exists:
+  exists-trace
+  "Ex id #u #c. DenyCoverageUnavailable(id)@u & ClosedUnknown(id)@c & #u < #c"
+
+lemma accepted_has_all_independently_logged_known_inputs:
+  "All id #a. Accepted(id)@a ==>
+     (Ex #s #c #t #d. SourceRead(id,'known')@s &
+       CredentialRead(id,'known')@c & EventTimeRead(id,'known')@t &
+       DenyCoverageRead(id,'known')@d & #s < #a & #c < #a & #t < #a & #d < #a)"
+
+lemma no_accept_when_definite_deny:
+  "All id #d. DefiniteDenyCase(id)@d ==> not (Ex #a. Accepted(id)@a)"
+
+lemma no_accept_when_source_unavailable:
+  "All id #u. SourceUnavailable(id)@u ==> not (Ex #a. Accepted(id)@a)"
+
+lemma no_accept_when_credential_unavailable:
+  "All id #u. CredentialUnavailable(id)@u ==> not (Ex #a. Accepted(id)@a)"
+
+lemma no_accept_when_event_time_unavailable:
+  "All id #u. EventTimeUnavailable(id)@u ==> not (Ex #a. Accepted(id)@a)"
+
+lemma no_accept_when_deny_coverage_unavailable:
+  "All id #u. DenyCoverageUnavailable(id)@u ==> not (Ex #a. Accepted(id)@a)"
+
+end
