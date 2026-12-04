@@ -86,3 +86,16 @@ java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
 ```
 
 Expect exit 0 with 512,424 distinct states, an empty queue and search depth 6 for the recorded configuration. Adding `-coverage 1` to the original Small command reproduces its action-coverage run.
+
+For the three G5 permitted-schedule witnesses, copy `MediumAcceptance.tla`, `MediumWitness.tla`, and the three named configs to a new scratch directory. With the pinned `TLA_JAR`, run this loop there.
+
+```bash
+for witness in PolicyThenAccept AcceptThenPolicy TwoAcceptsAcrossPolicy; do
+  code=0
+  java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+    -workers 1 -seed 1 -fp 0 -config "$witness.cfg" MediumWitness || code=$?
+  test "$code" = 12 || exit 1
+done
+```
+
+For each run, also match the reported invariant to `No` followed by the config name. The intentional negation tests normal reachability in the existing atomic transition system. Inspect the trace for action order and frozen POLICY versions.

@@ -1,0 +1,178 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 10 cores with 3641MB heap and 64MB offheap memory [pid: 5578] (Mac OS X 26.5.1 aarch64, Amazon.com Inc. 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <runtime-temp>/MediumWitness.tla
+Parsing file <runtime-temp>/MediumAcceptance.tla
+Parsing file <runtime-temp>/Naturals.tla
+Parsing file <runtime-temp>/FiniteSets.tla
+Parsing file <runtime-temp>/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module MediumAcceptance
+Semantic processing of module MediumWitness
+Starting... (2026-12-05 00:39:38)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 00:39:38.
+Error: Invariant NoPolicyThenAccept is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ current = [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>, opC |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = <<>>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 0
+/\ prepared = [opA |-> <<>>, opB |-> <<>>, opC |-> <<>>]
+
+State 2: <Publish line 36, col 3 to line 44, col 27 of module MediumAcceptance>
+/\ current = [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>, opC |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ kind |-> "publish",
+     dep |-> "POLICY",
+     op |-> "opA",
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0, 1>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 1
+/\ prepared = [opA |-> <<>>, opB |-> <<>>, opC |-> <<>>]
+
+State 3: <Prepare line 77, col 3 to line 90, col 27 of module MediumAcceptance>
+/\ current = [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>, opC |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ kind |-> "publish",
+     dep |-> "POLICY",
+     op |-> "opA",
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ kind |-> "prepare",
+     dep |-> "TASK",
+     op |-> "opA",
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 1,
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0, 1>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 2
+/\ prepared = [ opA |->
+      << [ op |-> "opA",
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+           policy |-> 1,
+           reviewRequired |-> FALSE,
+           seq |-> 1,
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>>,
+  opC |-> <<>> ]
+
+State 4: <Accept line 93, col 3 to line 109, col 27 of module MediumAcceptance>
+/\ current = [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [ opA |->
+      << [ op |-> "opA",
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+           policy |-> 1,
+           reviewRequired |-> FALSE,
+           seq |-> 2,
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>>,
+  opC |-> <<>> ]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ kind |-> "publish",
+     dep |-> "POLICY",
+     op |-> "opA",
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ kind |-> "prepare",
+     dep |-> "TASK",
+     op |-> "opA",
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 1,
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ kind |-> "accept",
+     dep |-> "TASK",
+     op |-> "opA",
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 2,
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0, 1>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 3
+/\ prepared = [ opA |->
+      << [ op |-> "opA",
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+           policy |-> 1,
+           reviewRequired |-> FALSE,
+           seq |-> 1,
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>>,
+  opC |-> <<>> ]
+
+635 states generated, 635 distinct states found, 589 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 14 (minimum is 12, the maximum 16 and the 95th percentile is 16).
+Finished in 00s at (2026-12-05 00:39:38)

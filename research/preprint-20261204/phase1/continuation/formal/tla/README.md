@@ -21,3 +21,15 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 `MediumAcceptance.tla` 和 `Medium.cfg` 分别使用 SHA-256 `bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350` 和 `4d0a00ffe4c379cea2af66628ede8dae4fe7ad46b2cc23a5ed07ab3dbe02ba62`。SANY 解析和语义检查通过。初稿在依赖变量量词处失败，退出 150。修订后 TLC 2.19 退出 0，生成 **5,630,606** 个状态，**512,424** 个不同状态，队列剩余 0，完整搜索深度 6。运行 40.04 秒，峰值 RSS 1,707,573,248 bytes。Publish、Revoke、Recover、SetReview、Prepare、Accept 均有非零动作覆盖。
 
 历史重放核对了已接受见证的必要依赖版本、可用性和复核条件，仅覆盖 `Len(history) < 6` 下的状态。正式 G5 保持部分完成。多个候选的完整生命周期、独立具名的复合路径见证、非原子对照及 C 发布和接受的实际确定排序仍无完整证据。[Medium 运行日志](../../evidence/g5-medium-tlc.log) · [初稿错误](../../evidence/g5-medium-initial.log) · [模型与源码边界](SOURCE_BOUNDARIES.md)
+
+## 具名正常调度见证
+
+`MediumWitness.tla` 扩展原 Medium 模型，仅增加历史观察谓词。TLC 对三个配置均报告相应的否定可达谓词被违反并退出 12。这是目标正常状态可达的证据，原 Medium 的安全不变量检查仍是独立运行。搜索在找到首条符合条件的轨迹后停止。
+
+| 见证配置 | 观察到的顺序 | 冻结政策版本 |
+| --- | --- | --- |
+| PolicyThenAccept | 发布，准备 A，接受 A | A 使用 1 |
+| AcceptThenPolicy | 准备 A，接受 A，发布 | A 仍为 0，当前变为 1 |
+| TwoAcceptsAcrossPolicy | 准备并接受 A，发布，准备并接受 B | A 仍为 0，B 使用 1 |
+
+最后一条路径跨两个候选与共享依赖。它未建立同一候选更新后重新签发、重新准备的可达性，也不覆盖三个候选全部接受。 [更新先于接受](../../evidence/g5-witness-PolicyThenAccept.log) · [接受先于更新](../../evidence/g5-witness-AcceptThenPolicy.log) · [两个接受跨发布](../../evidence/g5-witness-TwoAcceptsAcrossPolicy.log)
