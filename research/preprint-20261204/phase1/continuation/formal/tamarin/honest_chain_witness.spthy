@@ -1,0 +1,225 @@
+theory HonestChainWitness
+begin
+
+builtins: signing, hashing
+
+/*
+ * Positive-reachability slice only. It models honest V/U/H/G/H/X/H/W signing
+ * stages and explicit predecessor verification. Two independent paths cover
+ * no review and one required review. Message deps and Basis deps are separate
+ * terms with separate opaque hashes. h(...) abstracts canonical commitment;
+ * it does not model bytes, domain-separated application encoding, or SHA-256.
+ *
+ * Message references are opaque h tags over typed message bodies (not signature
+ * bytes); protected headers are abstracted away. Policy and dependency derivation
+ * are assumed by branch initialization. Signed transcript stages travel through
+ * linear private phase facts, not public attacker-controlled network messages. Thus this is an S0 witness generator,
+ * not a Dolev-Yao adversarial-network S1-S3 proof. It omits C/E publication,
+ * state currentness, SQL/transaction semantics, dynamic credentials, policy
+ * derivation, receipt X, and external effects. No attacks, mutants, or failure
+ * traces are modeled.
+ */
+
+rule RegisterHonestKeys:
+  [ Fr(~skV), Fr(~skU), Fr(~skH), Fr(~skG), Fr(~skX) ]
+  --[ ]->
+  [ !Key('V',~skV), !Key('U',~skU), !Key('H',~skH), !Key('G',~skG),
+    !Key('X',~skX), !Pub('V',pk(~skV)),
+    !Pub('U',pk(~skU)), !Pub('H',pk(~skH)), !Pub('G',pk(~skG)),
+    !Pub('X',pk(~skX)) ]
+
+rule StartNoReview:
+  let ctx = <~sid,~action,~profile,~scope,~holder,~holder_kid,~executor>
+      mh = h(<ctx,~msg_deps>)
+      bh = h(<ctx,~basis_deps>)
+  in
+  [ Fr(~sid), Fr(~action), Fr(~profile), Fr(~scope), Fr(~holder),
+    Fr(~holder_kid), Fr(~executor), Fr(~msg_deps), Fr(~basis_deps) ]
+  --[ StartedNoReview(ctx) ]->
+  [ NoReview(ctx,mh,bh,~msg_deps,~basis_deps) ]
+
+rule U_AuthorizesNoReview:
+  let body = <'Authorization',ctx,mh,bh,<'reviews','none'>>
+      sigU = sign(body,skU)
+  in
+  [ !Key('U',skU), NoReview(ctx,mh,bh,msgDeps,basisDeps) ]
+  --[ UAuthorized(ctx), Eq(mh,h(<ctx,msgDeps>)),
+      Eq(bh,h(<ctx,basisDeps>)) ]->
+  [ NoReviewAuth(ctx,mh,bh,msgDeps,basisDeps,body,sigU) ]
+
+rule H_IssueNoReview:
+  let body = <'IssueRequest',ctx,mh,bh,h(auth)>
+      sigH = sign(body,skH)
+  in
+  [ !Key('H',skH), NoReviewAuth(ctx,mh,bh,msgDeps,basisDeps,auth,sigU),
+    !Pub('U',pkU) ]
+  --[ HIssued(ctx), Eq(verify(sigU,auth,pkU),true) ]->
+  [ NoReviewIssue(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,body,sigH) ]
+
+rule G_PermitsNoReview:
+  let body = <'Permit',ctx,mh,bh,h(auth),h(issue)>
+      sigG = sign(body,skG)
+  in
+  [ !Key('G',skG), NoReviewIssue(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,issue,sigH),
+    !Pub('U',pkU), !Pub('H',pkH) ]
+  --[ GPermitted(ctx), Eq(verify(sigU,auth,pkU),true),
+      Eq(verify(sigH,issue,pkH),true) ]->
+  [ NoReviewPermit(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,issue,sigH,body,sigG) ]
+
+rule H_RequestsChallengeNoReview:
+  let body = <'ChallengeRequest',ctx,mh,bh,h(permit)>
+      sigH2 = sign(body,skH)
+  in
+  [ !Key('H',skH), NoReviewPermit(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,
+      issue,sigH,permit,sigG), !Pub('G',pkG) ]
+  --[ HChallengeRequested(ctx), Eq(verify(sigG,permit,pkG),true) ]->
+  [ NoReviewQR(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,issue,sigH,
+      permit,sigG,body,sigH2) ]
+
+rule X_ChallengesNoReview:
+  let body = <'Challenge',ctx,mh,bh,h(permit),h(qr)>
+      sigX = sign(body,skX)
+  in
+  [ !Key('X',skX), NoReviewQR(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,
+      issue,sigH,permit,sigG,qr,sigH2), !Pub('H',pkH) ]
+  --[ XChallenged(ctx), Eq(verify(sigH2,qr,pkH),true) ]->
+  [ NoReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,issue,sigH,
+      permit,sigG,qr,sigH2,body,sigX) ]
+
+rule H_ProvesNoReview:
+  let body = <'CommitProof',ctx,mh,bh,h(permit),h(challenge)>
+      sigH3 = sign(body,skH)
+  in
+  [ !Key('H',skH), NoReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,
+      issue,sigH,permit,sigG,qr,sigH2,challenge,sigX), !Pub('X',pkX) ]
+  --[ HProved(ctx), Eq(verify(sigX,challenge,pkX),true) ]->
+  [ NoReviewProof(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,issue,sigH,
+      permit,sigG,qr,sigH2,challenge,sigX,body,sigH3) ]
+
+rule W_AcceptsNoReview:
+  [ NoReviewProof(ctx,mh,bh,msgDeps,basisDeps,auth,sigU,
+      issue,sigH,permit,sigG,qr,sigH2,challenge,sigX,proof,sigH3),
+    !Pub('U',pkU), !Pub('H',pkH), !Pub('G',pkG), !Pub('X',pkX) ]
+  --[ AcceptedNoReview(ctx), Eq(verify(sigU,auth,pkU),true),
+      Eq(verify(sigH,issue,pkH),true), Eq(verify(sigG,permit,pkG),true),
+      Eq(verify(sigH2,qr,pkH),true), Eq(verify(sigX,challenge,pkX),true),
+      Eq(verify(sigH3,proof,pkH),true), Eq(mh,h(<ctx,msgDeps>)),
+      Eq(bh,h(<ctx,basisDeps>)),
+      Eq(auth,<'Authorization',ctx,mh,bh,<'reviews','none'>>),
+      Eq(issue,<'IssueRequest',ctx,mh,bh,h(auth)>),
+      Eq(permit,<'Permit',ctx,mh,bh,h(auth),h(issue)>),
+      Eq(qr,<'ChallengeRequest',ctx,mh,bh,h(permit)>),
+      Eq(challenge,<'Challenge',ctx,mh,bh,h(permit),h(qr)>),
+      Eq(proof,<'CommitProof',ctx,mh,bh,h(permit),h(challenge)>) ]->
+  [ ]
+
+rule StartWithReview:
+  let ctx = <~sid,~action,~profile,~scope,~holder,~holder_kid,~executor>
+      mh = h(<ctx,~msg_deps>)
+      bh = h(<ctx,~basis_deps>)
+      review = <'Review',ctx,mh,bh>
+      sigV = sign(review,skV)
+  in
+  [ !Key('V',skV), Fr(~sid), Fr(~action), Fr(~profile), Fr(~scope),
+    Fr(~holder), Fr(~holder_kid), Fr(~executor), Fr(~msg_deps), Fr(~basis_deps) ]
+  --[ StartedWithReview(ctx), VReviewed(ctx), Eq(mh,h(<ctx,~msg_deps>)),
+      Eq(bh,h(<ctx,~basis_deps>)) ]->
+  [ Reviewed(ctx,mh,bh,~msg_deps,~basis_deps,review,sigV) ]
+
+rule U_AuthorizesWithReview:
+  let body = <'Authorization',ctx,mh,bh,<h(review)>>
+      sigU = sign(body,skU)
+  in
+  [ !Key('U',skU), Reviewed(ctx,mh,bh,msgDeps,basisDeps,review,sigV),
+    !Pub('V',pkV) ]
+  --[ UAuthorized(ctx), Eq(verify(sigV,review,pkV),true),
+      Eq(review,<'Review',ctx,mh,bh>) ]->
+  [ ReviewAuth(ctx,mh,bh,msgDeps,basisDeps,review,sigV,body,sigU) ]
+
+rule H_IssuesWithReview:
+  let body = <'IssueRequest',ctx,mh,bh,h(auth),h(review)>
+      sigH = sign(body,skH)
+  in
+  [ !Key('H',skH), ReviewAuth(ctx,mh,bh,msgDeps,basisDeps,review,sigV,auth,sigU),
+    !Pub('U',pkU) ]
+  --[ HIssued(ctx), Eq(verify(sigU,auth,pkU),true) ]->
+  [ ReviewIssue(ctx,mh,bh,msgDeps,basisDeps,review,sigV,auth,sigU,body,sigH) ]
+
+rule G_PermitsWithReview:
+  let body = <'Permit',ctx,mh,bh,h(auth),h(review),h(issue)>
+      sigG = sign(body,skG)
+  in
+  [ !Key('G',skG), ReviewIssue(ctx,mh,bh,msgDeps,basisDeps,review,sigV,
+      auth,sigU,issue,sigH), !Pub('V',pkV), !Pub('U',pkU), !Pub('H',pkH) ]
+  --[ GPermitted(ctx), Eq(verify(sigV,review,pkV),true),
+      Eq(verify(sigU,auth,pkU),true), Eq(verify(sigH,issue,pkH),true) ]->
+  [ ReviewPermit(ctx,mh,bh,msgDeps,basisDeps,review,sigV,auth,sigU,
+      issue,sigH,body,sigG) ]
+
+rule H_RequestsChallengeWithReview:
+  let body = <'ChallengeRequest',ctx,mh,bh,h(permit)>
+      sigH2 = sign(body,skH)
+  in
+  [ !Key('H',skH), ReviewPermit(ctx,mh,bh,msgDeps,basisDeps,review,sigV,
+      auth,sigU,issue,sigH,permit,sigG), !Pub('G',pkG) ]
+  --[ HChallengeRequested(ctx), Eq(verify(sigG,permit,pkG),true) ]->
+  [ ReviewQR(ctx,mh,bh,msgDeps,basisDeps,review,sigV,auth,sigU,issue,sigH,
+      permit,sigG,body,sigH2) ]
+
+rule X_ChallengesWithReview:
+  let body = <'Challenge',ctx,mh,bh,h(permit),h(qr)>
+      sigX = sign(body,skX)
+  in
+  [ !Key('X',skX), ReviewQR(ctx,mh,bh,msgDeps,basisDeps,review,sigV,
+      auth,sigU,issue,sigH,permit,sigG,qr,sigH2), !Pub('H',pkH) ]
+  --[ XChallenged(ctx), Eq(verify(sigH2,qr,pkH),true) ]->
+  [ ReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,review,sigV,auth,sigU,
+      issue,sigH,permit,sigG,qr,sigH2,body,sigX) ]
+
+rule H_ProvesWithReview:
+  let body = <'CommitProof',ctx,mh,bh,h(permit),h(challenge)>
+      sigH3 = sign(body,skH)
+  in
+  [ !Key('H',skH), ReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,review,sigV,
+      auth,sigU,issue,sigH,permit,sigG,qr,sigH2,challenge,sigX), !Pub('X',pkX) ]
+  --[ HProved(ctx), Eq(verify(sigX,challenge,pkX),true) ]->
+  [ ReviewProof(ctx,mh,bh,msgDeps,basisDeps,review,sigV,auth,sigU,issue,sigH,
+      permit,sigG,qr,sigH2,challenge,sigX,body,sigH3) ]
+
+rule W_AcceptsWithReview:
+  [ ReviewProof(ctx,mh,bh,msgDeps,basisDeps,review,sigV,
+      auth,sigU,issue,sigH,permit,sigG,qr,sigH2,challenge,sigX,proof,sigH3),
+    !Pub('V',pkV), !Pub('U',pkU), !Pub('H',pkH), !Pub('G',pkG), !Pub('X',pkX) ]
+  --[ AcceptedWithReview(ctx), Eq(verify(sigV,review,pkV),true),
+      Eq(verify(sigU,auth,pkU),true), Eq(verify(sigH,issue,pkH),true),
+      Eq(verify(sigG,permit,pkG),true), Eq(verify(sigH2,qr,pkH),true),
+      Eq(verify(sigX,challenge,pkX),true), Eq(verify(sigH3,proof,pkH),true),
+      Eq(mh,h(<ctx,msgDeps>)), Eq(bh,h(<ctx,basisDeps>)),
+      Eq(review,<'Review',ctx,mh,bh>),
+      Eq(auth,<'Authorization',ctx,mh,bh,<h(review)>>),
+      Eq(issue,<'IssueRequest',ctx,mh,bh,h(auth),h(review)>),
+      Eq(permit,<'Permit',ctx,mh,bh,h(auth),h(review),h(issue)>),
+      Eq(qr,<'ChallengeRequest',ctx,mh,bh,h(permit)>),
+      Eq(challenge,<'Challenge',ctx,mh,bh,h(permit),h(qr)>),
+      Eq(proof,<'CommitProof',ctx,mh,bh,h(permit),h(challenge)>) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma no_review_accept_exists:
+  exists-trace
+  "Ex ctx #i. AcceptedNoReview(ctx)@i"
+
+lemma required_review_accept_exists:
+  exists-trace
+  "Ex ctx #i. AcceptedWithReview(ctx)@i"
+
+lemma no_review_accept_has_honest_start:
+  "All ctx #i. AcceptedNoReview(ctx)@i ==> (Ex #j. StartedNoReview(ctx)@j & #j < #i)"
+
+lemma review_accept_has_honest_v_review:
+  "All ctx #i. AcceptedWithReview(ctx)@i ==>
+     (Ex #j. StartedWithReview(ctx)@j & VReviewed(ctx)@j & #j < #i)"
+
+end

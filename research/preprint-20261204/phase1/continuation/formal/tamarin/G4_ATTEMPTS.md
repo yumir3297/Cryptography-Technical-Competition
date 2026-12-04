@@ -34,3 +34,9 @@
 图限定每个权威实例至多一次更新或一次不可用恢复，按选定路径串行处理，工单身份与逻辑业务操作身份未同时建模。有限轨迹上的最后一次发布和工单结论不外推至多次更新、多依赖、真实签名认证或 SQLite 实现，也不构成完整 S0、S4 或 S5 验收。
 
 `direct_full_candidate.spthy` 是 V/U/H/G 签名链前缀，区分必要复核和不需复核两条路径。在 W 用独立权威事实校对声明依赖，并验证该前缀的签名和引用。它省略 X/挑战/提交证明与权威状态更新。以 `--quit-on-warning --prove=required_witness --lemma=required_witness +RTS -N1 -RTS` 对 SHA-256 `7025ccf57d4da2a889dd6495d772e60eea836fa69702bda06bb9780d1135836e` 执行，推导检查通过，出现 open-chain 上限提示后饱和完成，在 40 秒外层时限退出 142。此签名前缀不计作全链 S1–S3 结果。[运行日志](../../evidence/g4/direct-prefix-required.log)
+
+## 诚实全链签发路径候选
+
+`honest_chain_witness.spthy` 走 V/U/H/G/H/X/H 到 W，分开必需复核与无需复核。两条路径设置独立的 Basis 和消息依赖占位，并在 W 验证签名及引用。阶段之间由私有线性令牌传递，权威规则选择由起始阶段给定。消息引用用带类型的 body 哈希，省略 protected header，并且候选 Permit 含有 IssueRequest 摘要这一附加约束。该候选只用于诚实路径的可执行性实验；不能替代带公开网络和实际 wire 约束的 S1–S3 验证。
+
+对模型 SHA-256 `ce919852e29ff55a7c14c5426b58f85fa60fa5fc4ba6464849d40b0429daa96d` 执行 `tamarin-prover --quiet --quit-on-warning --prove --stop-on-trace=BFS +RTS -N1 -RTS formal/tamarin/honest_chain_witness.spthy`。默认推导检查超时，退出 1。增大 `--derivcheck-timeout=45` 后完成推导检查并进入 source saturation，80 秒外层时限终止，退出 142。两个复核分支仍无已完成的存在见证，状态 `INCONCLUSIVE`。[默认预算日志](../../evidence/g4/honest-chain-strict-default.log) · [延长预算日志](../../evidence/g4/honest-chain-strict-extended.log)

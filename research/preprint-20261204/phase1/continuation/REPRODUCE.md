@@ -66,3 +66,13 @@ java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
 ```
 
 The recorded run exits 0 with 44,409 distinct states, an empty queue and depth 6. See the model README for constraints.
+
+From the continuation directory, with the pinned Tamarin and Maude on PATH, reproduce the two G4 abstract state results.
+
+```bash
+tamarin-prover --quiet --quit-on-warning --prove +RTS -N1 -RTS formal/tamarin/authority_currentness_finite.spthy
+tamarin-prover --quiet --quit-on-warning --prove --stop-on-trace=BFS +RTS -N1 -RTS formal/tamarin/knowledge_availability.spthy
+shasum -a 256 -c MANIFEST.sha256
+```
+
+The first model reports seven verified lemmas for the finite authority phase graph. The second reports twelve verified lemmas for availability and denial verdicts. These are separate models. Full authentication chain, authority lifecycle, and implementation checks require separate evidence.
