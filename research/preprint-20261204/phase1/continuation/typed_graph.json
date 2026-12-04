@@ -1,7 +1,7 @@
 {
-  "title": "Static typed relation map (partial source map)",
+  "title": "Partial typed source graph for G3 review",
   "source_basis": "SOURCE_MAP.md; baseline 57ce184",
-  "coverage": "Selected relations only; not a complete source or protocol graph.",
+  "coverage": "Selected source intervals only; not complete field-level coverage or formal semantics. Each edge is a review mapping, not proof.",
   "nodes": [
     {
       "id": "C",
@@ -57,68 +57,511 @@
       "id": "Outbox",
       "label": "Outbox / intent",
       "kind": "transactional_output"
+    },
+    {
+      "id": "Envelope",
+      "label": "Signed envelope: protected + body",
+      "kind": "message",
+      "source": "competition/support/wire.py:106–145; competition/core/authorization.py:16–25"
+    },
+    {
+      "id": "Action",
+      "label": "Action object",
+      "kind": "message_body",
+      "source": "competition/core/authorization.py:36–48"
+    },
+    {
+      "id": "CTX",
+      "label": "Reconstructed action context (ctx)",
+      "kind": "context",
+      "source": "competition/core/authorization.py:36–48"
+    },
+    {
+      "id": "Basis",
+      "label": "Record_BASIS value",
+      "kind": "record",
+      "source": "competition/core/authorization.py:16–36"
+    },
+    {
+      "id": "Assessment",
+      "label": "Record_ASSESSMENT value",
+      "kind": "record",
+      "source": "competition/core/authorization.py:16–36"
+    },
+    {
+      "id": "DerivedDeps",
+      "label": "Adapter-derived deps and required_reviews",
+      "kind": "derived_set",
+      "source": "competition/profiles/authorization_pay.py:31,111–119; competition/profiles/authorization_scene.py:73,88,120"
+    },
+    {
+      "id": "Review",
+      "label": "Review envelope(s)",
+      "kind": "message",
+      "source": "competition/core/authorization.py:55–78"
+    },
+    {
+      "id": "Authorization",
+      "label": "Authorization envelope",
+      "kind": "message",
+      "source": "competition/core/authorization.py:55–78"
+    },
+    {
+      "id": "IssueRequest",
+      "label": "IssueRequest envelope",
+      "kind": "message",
+      "source": "competition/core/authorization.py:55–78"
+    },
+    {
+      "id": "Permit",
+      "label": "Permit envelope",
+      "kind": "message",
+      "source": "competition/core/authorization.py:55–78"
+    },
+    {
+      "id": "ChallengeRequest",
+      "label": "ChallengeRequest envelope",
+      "kind": "message",
+      "source": "competition/core/authorization.py:55–78"
+    },
+    {
+      "id": "Challenge",
+      "label": "Challenge envelope",
+      "kind": "message",
+      "source": "competition/core/authorization.py:55–78"
+    },
+    {
+      "id": "CommitProof",
+      "label": "CommitProof envelope",
+      "kind": "message",
+      "source": "competition/core/authorization.py:55–78"
+    },
+    {
+      "id": "Acceptance",
+      "label": "Acceptance envelope",
+      "kind": "message",
+      "source": "competition/core/common_w.py:320–329; competition/core/common_receipt.py:61–72,81–113"
+    },
+    {
+      "id": "CheckedDeps",
+      "label": "COMMIT checked_deps witness",
+      "kind": "frozen_dependency_set",
+      "source": "competition/core/common_w.py:320–329"
+    },
+    {
+      "id": "AuthorityState",
+      "label": "TrustedState and W-owned dynamic state",
+      "kind": "state_authority",
+      "source": "competition/core/trusted_state.py:67–100,164,218–229; competition/core/w_state.py:11,24"
+    },
+    {
+      "id": "Tx",
+      "label": "Shared authoritative transaction / event sequence",
+      "kind": "transaction_boundary",
+      "source": "competition/core/common_w.py:254–284; competition/core/trusted_state.py:164"
+    },
+    {
+      "id": "EventTime",
+      "label": "Event clock and validity window",
+      "kind": "time_witness",
+      "source": "competition/core/event_clock.py:6–56; competition/core/common_w.py:68–87,313–324"
+    },
+    {
+      "id": "Credential",
+      "label": "KEY/ROLE credential and qualification",
+      "kind": "credential",
+      "source": "competition/core/trusted_state.py:172–189"
+    },
+    {
+      "id": "ReceiptState",
+      "label": "Receipt pending or signed after acceptance",
+      "kind": "receipt_state",
+      "source": "competition/core/common_w.py:347–363; competition/core/common_receipt.py:61–72,81–113"
     }
   ],
   "edges": [
     {
       "from": "C",
       "to": "W",
-      "type": "publishes_current_state"
+      "type": "precedes",
+      "source": "competition/core/trusted_state.py:67,95,100,164",
+      "properties": [
+        "S4",
+        "S6"
+      ]
     },
     {
       "from": "C",
       "to": "E",
-      "type": "certifies_source_or_credential"
+      "type": "authenticates",
+      "source": "competition/core/trusted_state.py:67,172",
+      "properties": [
+        "S1",
+        "S2",
+        "S4"
+      ]
     },
     {
       "from": "E",
       "to": "W",
-      "type": "authenticated_fact_input"
+      "type": "authenticates",
+      "source": "competition/profiles/authorization_pay.py:111–119",
+      "properties": [
+        "S1",
+        "S3"
+      ]
     },
     {
       "from": "H",
       "to": "W",
-      "type": "submits_action_and_acceptance_proof"
+      "type": "binds_context",
+      "source": "competition/core/authorization.py:36–48; competition/core/common_w.py:257–275",
+      "properties": [
+        "S0",
+        "S1",
+        "S2"
+      ]
     },
     {
       "from": "U",
       "to": "W",
-      "type": "authorization_signed_and_checked"
+      "type": "authenticates",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S1",
+        "S2"
+      ]
     },
     {
       "from": "V",
       "to": "W",
-      "type": "review_or_qualification_evidence"
+      "type": "requires",
+      "source": "competition/core/authorization.py:55–78; competition/core/trusted_state.py:172–189",
+      "properties": [
+        "S2",
+        "S3",
+        "S5"
+      ]
     },
     {
       "from": "G",
       "to": "W",
-      "type": "permit_issued_then_checked_at_acceptance"
+      "type": "authenticates",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S1",
+        "S2",
+        "S4"
+      ]
     },
     {
       "from": "W",
       "to": "Commit",
-      "type": "freezes_checked_action_and_dependencies"
+      "type": "binds_context",
+      "source": "competition/core/common_w.py:320–329",
+      "properties": [
+        "S3",
+        "S6",
+        "S7"
+      ]
     },
     {
       "from": "X",
       "to": "Commit",
-      "type": "signs_receipt_referencing_frozen_commit"
+      "type": "refers_to",
+      "source": "competition/core/common_w.py:347–363; competition/core/common_receipt.py:61–72,81–113",
+      "properties": [
+        "S2",
+        "S7"
+      ]
     },
     {
       "from": "W",
       "to": "Outbox",
-      "type": "writes_within_acceptance_transaction"
+      "type": "precedes",
+      "source": "competition/core/common_w.py:275–284",
+      "properties": [
+        "S6"
+      ]
     },
     {
       "from": "Commit",
       "to": "Tool",
-      "type": "downstream_effect_basis"
+      "type": "depends_on",
+      "source": "competition/core/common_w.py:395–408",
+      "properties": [
+        "S7"
+      ]
+    },
+    {
+      "from": "Envelope",
+      "to": "Credential",
+      "type": "authenticates",
+      "source": "competition/core/authorization.py:16–25; competition/core/trusted_state.py:172–189",
+      "properties": [
+        "S1",
+        "S2",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "from": "Envelope",
+      "to": "CTX",
+      "type": "binds_context",
+      "source": "competition/core/authorization.py:36–48",
+      "properties": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "from": "Action",
+      "to": "CTX",
+      "type": "binds_context",
+      "source": "competition/core/authorization.py:36–48",
+      "properties": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "from": "DerivedDeps",
+      "to": "Basis",
+      "type": "depends_on",
+      "source": "competition/core/authorization.py:16–36",
+      "properties": [
+        "S3"
+      ]
+    },
+    {
+      "from": "DerivedDeps",
+      "to": "Assessment",
+      "type": "depends_on",
+      "source": "competition/core/authorization.py:16–36",
+      "properties": [
+        "S3"
+      ]
+    },
+    {
+      "from": "DerivedDeps",
+      "to": "Review",
+      "type": "requires",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S3",
+        "S5"
+      ]
+    },
+    {
+      "from": "Review",
+      "to": "Authorization",
+      "type": "refers_to",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "from": "Authorization",
+      "to": "IssueRequest",
+      "type": "refers_to",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S2"
+      ]
+    },
+    {
+      "from": "Authorization",
+      "to": "Permit",
+      "type": "refers_to",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S2"
+      ]
+    },
+    {
+      "from": "Permit",
+      "to": "ChallengeRequest",
+      "type": "refers_to",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S2"
+      ]
+    },
+    {
+      "from": "ChallengeRequest",
+      "to": "Challenge",
+      "type": "refers_to",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S2"
+      ]
+    },
+    {
+      "from": "Challenge",
+      "to": "CommitProof",
+      "type": "refers_to",
+      "source": "competition/core/authorization.py:55–78",
+      "properties": [
+        "S2"
+      ]
+    },
+    {
+      "from": "CommitProof",
+      "to": "W",
+      "type": "requires",
+      "source": "competition/core/common_w.py:254–284",
+      "properties": [
+        "S0",
+        "S2",
+        "S5"
+      ]
+    },
+    {
+      "from": "Action",
+      "to": "DerivedDeps",
+      "type": "depends_on",
+      "source": "competition/profiles/authorization_pay.py:31,111–119; competition/profiles/authorization_scene.py:73,88,120",
+      "properties": [
+        "S3"
+      ]
+    },
+    {
+      "from": "AuthorityState",
+      "to": "DerivedDeps",
+      "type": "depends_on",
+      "source": "competition/profiles/authorization_pay.py:31,111–119; competition/profiles/authorization_scene.py:73,88,120",
+      "properties": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "from": "AuthorityState",
+      "to": "Tx",
+      "type": "precedes",
+      "source": "competition/core/trusted_state.py:95,100,164",
+      "properties": [
+        "S4",
+        "S6"
+      ]
+    },
+    {
+      "from": "W",
+      "to": "Tx",
+      "type": "precedes",
+      "source": "competition/core/common_w.py:275–284",
+      "properties": [
+        "S4",
+        "S6"
+      ]
+    },
+    {
+      "from": "EventTime",
+      "to": "Credential",
+      "type": "requires",
+      "source": "competition/core/event_clock.py:6–56; competition/core/trusted_state.py:172–189",
+      "properties": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "from": "Tx",
+      "to": "Commit",
+      "type": "precedes",
+      "source": "competition/core/common_w.py:275–284,320–329",
+      "properties": [
+        "S6"
+      ]
+    },
+    {
+      "from": "DerivedDeps",
+      "to": "CheckedDeps",
+      "type": "binds_context",
+      "source": "competition/core/common_w.py:320–329",
+      "properties": [
+        "S3",
+        "S7"
+      ]
+    },
+    {
+      "from": "Commit",
+      "to": "CheckedDeps",
+      "type": "binds_context",
+      "source": "competition/core/common_w.py:320–329",
+      "properties": [
+        "S3",
+        "S7"
+      ]
+    },
+    {
+      "from": "Commit",
+      "to": "Acceptance",
+      "type": "binds_context",
+      "source": "competition/core/common_w.py:320–329; competition/core/common_receipt.py:81–113",
+      "properties": [
+        "S7"
+      ]
+    },
+    {
+      "from": "X",
+      "to": "Acceptance",
+      "type": "authenticates",
+      "source": "competition/core/common_w.py:347–363; competition/core/common_receipt.py:81–113",
+      "properties": [
+        "S7"
+      ]
+    },
+    {
+      "from": "Acceptance",
+      "to": "ReceiptState",
+      "type": "precedes",
+      "source": "competition/core/common_w.py:347–363",
+      "properties": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "from": "Commit",
+      "to": "Outbox",
+      "type": "precedes",
+      "source": "competition/core/common_w.py:275–284",
+      "properties": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "from": "Commit",
+      "to": "Tool",
+      "type": "depends_on",
+      "source": "competition/core/common_w.py:395–408",
+      "properties": [
+        "S7"
+      ]
     }
   ],
   "notes": [
     "Edge labels summarize SOURCE_MAP.md and are not formal semantics.",
     "W acceptance state and trusted publication state share an assumed authority transaction domain in the mapped implementation.",
-    "Receipt signing may remain pending after acceptance; receipt state is distinct from acceptance state."
-  ]
+    "Receipt signing may remain pending after acceptance; receipt state is distinct from acceptance state.",
+    "Field names and edge meanings are limited to those named in SOURCE_MAP.md, PROPERTY_SPEC.md, and inspected source intervals.",
+    "Property associations are candidate review coverage links, not verified claims.",
+    "Review the branch-specific schema before treating this map as exhaustive."
+  ],
+  "property_key": {
+    "S0": "Executability",
+    "S1": "Context consistency",
+    "S2": "Exact typed references",
+    "S3": "Dependency completeness",
+    "S4": "Acceptance-point currentness",
+    "S5": "Fail closed on unknown",
+    "S6": "Atomic ordering",
+    "S7": "Evidence binding"
+  }
 }
