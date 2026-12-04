@@ -33,3 +33,12 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 | TwoAcceptsAcrossPolicy | 准备并接受 A，发布，准备并接受 B | A 仍为 0，B 使用 1 |
 
 最后一条路径跨两个候选与共享依赖。它未建立同一候选更新后重新签发、重新准备的可达性，也不覆盖三个候选全部接受。 [更新先于接受](../../evidence/g5-witness-PolicyThenAccept.log) · [接受先于更新](../../evidence/g5-witness-AcceptThenPolicy.log) · [两个接受跨发布](../../evidence/g5-witness-TwoAcceptsAcrossPolicy.log)
+
+## C 发布与真实 CommonW 的两个顺序
+
+使用两个独立的 `IND-DEMO-1` 临时夹具，发布均由真实的受信 C 路径推进 U 的 ROLE 版本，没有修改生产源码。
+
+- 先准备并接受，再发布。U 的 ROLE 当前 revision 从 1 进到 2，已接受 COMMIT 及其 21 项依赖见证保持不变。
+- 先发布，再生成新候选的签发链、准备并接受。COMMIT 的 21 项依赖见证与读取的权威 revision/ref 一致。
+
+两条路径均 `COMMITTED`，无工具执行调用。真实夹具的发布是 ROLE 更新，TLC 具名见证使用 POLICY 更新。对应的是同一类型的顺序及冻结义务，各自的依赖键与事务实现边界不同。两个顺序是独立串行样本；此前既有并发回归的更新对象是提交链。未对 C 发布与接受同时启动并强制选定胜出的次序。[实测 JSON](../../evidence/g5-common-w-positive-schedules.json)

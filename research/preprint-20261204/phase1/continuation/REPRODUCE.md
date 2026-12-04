@@ -99,3 +99,11 @@ done
 ```
 
 For each run, also match the reported invariant to `No` followed by the config name. The intentional negation tests normal reachability in the existing atomic transition system. Inspect the trace for action order and frozen POLICY versions.
+
+From the repository root with the pinned Python dependencies installed, run the two isolated CommonW positive schedules.
+
+```bash
+python research/preprint-20261204/phase1/continuation/implementation/common_w_positive_schedule.py
+```
+
+Expect exit 0 and `passed: true`, two committed acceptances across separate seeded runs, and zero tool invocations. Signed record references are generated per run.
