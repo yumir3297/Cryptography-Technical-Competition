@@ -22,7 +22,7 @@
   ],
   "gates": [
     {"id": "G0", "status": "PASS"},
-    {"id": "G1", "status": "PARTIAL"},
+    {"id": "G1", "status": "PASS"},
     {"id": "G2", "status": "PARTIAL"},
     {"id": "G3", "status": "PARTIAL"},
     {"id": "G4", "status": "PARTIAL"},
@@ -32,7 +32,7 @@
     {"id": "G8", "status": "PARTIAL"}
   ],
   "counterexamples": [],
-  "implementation": {"cases": 37, "baseline_only": true, "skipped": 0, "baseline_exit_code": 0, "new_matrix_cases": 0, "evidence_paths": ["evidence/baseline-unittest-summary.txt"]},
+  "implementation": {"cases": 37, "baseline_only": true, "skipped": 0, "baseline_exit_code": 0, "supplemental_boundary_cases": 19, "supplemental_exit_code": 0, "new_matrix_cases": 0, "evidence_paths": ["evidence/baseline-unittest-summary.txt"]},
   "external_comparison": [{"status": "SPEC_REVIEW_ONLY", "evidence_paths": ["LITERATURE.md", "comparison_matrix.csv"]}],
   "open_issues": ["Complete symbolic source correspondence and S2–S5 proofs", "Complete atomic state model and trace coverage", "No same-boundary empirical M1/M2 equivalence or minimum-set result", "No new independent implementation oracle or external case replay"]
 }

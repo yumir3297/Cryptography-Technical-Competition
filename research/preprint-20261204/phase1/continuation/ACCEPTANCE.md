@@ -5,7 +5,7 @@ Status is preliminary and evidence-scoped. This file does not certify protocol s
 | Gate | Status | Evidence / reason |
 |---|---|---|
 | G0 Environment and tool smoke | PASS | Both TLC and Tamarin executed positive and deliberate-failure smoke models. Version, checksum, and distinct result evidence are in ENVIRONMENT.md and evidence/smoke. |
-| G1 Baseline reproduction | Partial | Focused frozen-baseline suite: 37 tests, exit 0, 80.712 s. Exact four-module invocation is recorded in REPRODUCE.md. Full enumeration JSON matched; source map and specifications remain drafts. |
+| G1 Baseline reproduction | PASS | Byte-identical model result; 37 prescribed tests and 19 additional sign, clock and receipt tests passed. Scope frozen in BASELINE_AUDIT, SOURCE_MAP, THREAT_MODEL and PROPERTY_SPEC. |
 | G2 Literature and fair comparators | Partial | Preliminary AADP, AP2, Zanzibar comparison with equal-boundary counterbaseline. Prior-art coverage and external implementation verification remain incomplete. |
 | G3 Graph and property mapping | Partial | S0–S7 draft, static source map and partial typed graph; independent trace-to-source mapping remains incomplete. |
 | G4 Tamarin | Partial | Minimal honest trace and context correspondence verified. Full model, update and review reachability and S2–S5 remain outstanding. |
