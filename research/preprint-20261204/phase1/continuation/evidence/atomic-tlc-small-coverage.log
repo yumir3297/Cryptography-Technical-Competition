@@ -1,0 +1,284 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 2 workers on 10 cores with 3641MB heap and 64MB offheap memory [pid: 4878] (Mac OS X 26.5.1 aarch64, Amazon.com Inc. 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <runtime-temp>/AtomicAcceptance.tla
+Parsing file <runtime-temp>/Naturals.tla
+Parsing file <runtime-temp>/FiniteSets.tla
+Parsing file <runtime-temp>/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module AtomicAcceptance
+Starting... (2026-12-05 00:26:36)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 00:26:36.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 8.6E-10
+  based on the actual fingerprints:  val = 1.4E-10
+The coverage statistics at 2026-12-05 00:26:38
+<Init line 15, col 1 to line 15, col 4 of module AtomicAcceptance>: 1:1
+  line 15, col 9 to line 19, col 22 of module AtomicAcceptance: 1
+<Publish line 21, col 1 to line 21, col 13 of module AtomicAcceptance>: 15219:133227
+  line 22, col 6 to line 22, col 15 of module AtomicAcceptance: 399681
+  |line 22, col 6 to line 22, col 6 of module AtomicAcceptance: 266454
+  |line 22, col 12 to line 22, col 15 of module AtomicAcceptance: 266454
+  line 22, col 20 to line 22, col 29 of module AtomicAcceptance: 399681
+  |line 22, col 20 to line 22, col 20 of module AtomicAcceptance: 266454
+  |line 22, col 26 to line 22, col 29 of module AtomicAcceptance: 266454
+  line 22, col 34 to line 22, col 47 of module AtomicAcceptance: 399681
+  |line 22, col 34 to line 22, col 43 of module AtomicAcceptance: 266454
+  |line 22, col 47 to line 22, col 47 of module AtomicAcceptance: 266454
+  line 23, col 6 to line 23, col 41 of module AtomicAcceptance: 133227
+  line 24, col 6 to line 25, col 67 of module AtomicAcceptance: 133227
+  line 26, col 6 to line 26, col 27 of module AtomicAcceptance: 133227
+  line 26, col 32 to line 26, col 64 of module AtomicAcceptance: 133227
+<Revoke line 28, col 1 to line 28, col 9 of module AtomicAcceptance>: 9478:74796
+  line 29, col 6 to line 29, col 15 of module AtomicAcceptance: 208023
+  |line 29, col 6 to line 29, col 6 of module AtomicAcceptance: 133227
+  |line 29, col 12 to line 29, col 15 of module AtomicAcceptance: 133227
+  line 29, col 20 to line 29, col 31 of module AtomicAcceptance: 74796
+  |line 29, col 20 to line 29, col 28 of module AtomicAcceptance: 133227
+  |line 29, col 30 to line 29, col 30 of module AtomicAcceptance: 133227
+  line 30, col 6 to line 30, col 49 of module AtomicAcceptance: 74796
+  line 31, col 6 to line 32, col 76 of module AtomicAcceptance: 74796
+  line 33, col 6 to line 33, col 27 of module AtomicAcceptance: 74796
+  line 33, col 32 to line 33, col 62 of module AtomicAcceptance: 74796
+<Recover line 35, col 1 to line 35, col 10 of module AtomicAcceptance>: 5741:58431
+  line 36, col 6 to line 36, col 15 of module AtomicAcceptance: 191658
+  |line 36, col 6 to line 36, col 6 of module AtomicAcceptance: 133227
+  |line 36, col 12 to line 36, col 15 of module AtomicAcceptance: 133227
+  line 36, col 20 to line 36, col 32 of module AtomicAcceptance: 191658
+  |line 36, col 21 to line 36, col 32 of module AtomicAcceptance: 133227
+  line 37, col 6 to line 37, col 48 of module AtomicAcceptance: 58431
+  line 38, col 6 to line 39, col 76 of module AtomicAcceptance: 58431
+  line 40, col 6 to line 40, col 27 of module AtomicAcceptance: 58431
+  line 40, col 32 to line 40, col 62 of module AtomicAcceptance: 58431
+<UnknownRead line 42, col 1 to line 42, col 18 of module AtomicAcceptance>: 11482:116862
+  line 43, col 6 to line 43, col 15 of module AtomicAcceptance: 383316
+  |line 43, col 6 to line 43, col 7 of module AtomicAcceptance: 266454
+  |line 43, col 13 to line 43, col 15 of module AtomicAcceptance: 266454
+  line 43, col 20 to line 43, col 29 of module AtomicAcceptance: 383316
+  |line 43, col 20 to line 43, col 20 of module AtomicAcceptance: 266454
+  |line 43, col 26 to line 43, col 29 of module AtomicAcceptance: 266454
+  line 43, col 34 to line 43, col 46 of module AtomicAcceptance: 383316
+  |line 43, col 35 to line 43, col 46 of module AtomicAcceptance: 266454
+  line 44, col 6 to line 45, col 65 of module AtomicAcceptance: 116862
+  line 46, col 6 to line 46, col 27 of module AtomicAcceptance: 116862
+  line 46, col 32 to line 46, col 73 of module AtomicAcceptance: 116862
+<Accept line 48, col 1 to line 48, col 10 of module AtomicAcceptance>: 2488:17276
+  line 49, col 6 to line 49, col 15 of module AtomicAcceptance: 106094
+  |line 49, col 6 to line 49, col 7 of module AtomicAcceptance: 88818
+  |line 49, col 13 to line 49, col 15 of module AtomicAcceptance: 88818
+  line 49, col 20 to line 49, col 38 of module AtomicAcceptance: 106094
+  |line 49, col 20 to line 49, col 31 of module AtomicAcceptance: 88818
+  |line 49, col 35 to line 49, col 38 of module AtomicAcceptance: 88818
+  line 50, col 29 to line 50, col 40 of module AtomicAcceptance: 34552
+  |line 50, col 29 to line 50, col 37 of module AtomicAcceptance: 103539
+  |line 50, col 39 to line 50, col 39 of module AtomicAcceptance: 103539
+  line 50, col 15 to line 50, col 26 of module AtomicAcceptance: 67952
+  |line 9, col 17 to line 9, col 81 of module AtomicAcceptance: 67952
+  ||line 9, col 20 to line 9, col 29 of module AtomicAcceptance: 67952
+  ||line 9, col 36 to line 9, col 53 of module AtomicAcceptance: 33976:101928
+  ||line 9, col 60 to line 9, col 81 of module AtomicAcceptance: 33976:101928
+  |line 50, col 24 to line 50, col 25 of module AtomicAcceptance: 67952
+  line 54, col 12 to line 54, col 54 of module AtomicAcceptance: 17276
+  |line 54, col 24 to line 54, col 54 of module AtomicAcceptance: 17276
+  ||line 54, col 25 to line 54, col 32 of module AtomicAcceptance: 17276
+  ||line 54, col 41 to line 54, col 53 of module AtomicAcceptance: 17276
+  ||line 54, col 49 to line 54, col 53 of module AtomicAcceptance: 17276
+  |||line 54, col 51 to line 54, col 51 of module AtomicAcceptance: 17276
+  ||||line 52, col 15 to line 53, col 50 of module AtomicAcceptance: 17276
+  |||||line 52, col 16 to line 52, col 24 of module AtomicAcceptance: 17276
+  |||||line 52, col 27 to line 52, col 49 of module AtomicAcceptance: 17276
+  |||||line 52, col 61 to line 52, col 72 of module AtomicAcceptance: 17276
+  ||||||line 9, col 17 to line 9, col 81 of module AtomicAcceptance: 17276
+  |||||||line 9, col 20 to line 9, col 29 of module AtomicAcceptance: 17276
+  |||||||line 9, col 36 to line 9, col 53 of module AtomicAcceptance: 8638:72144
+  |||||||line 9, col 60 to line 9, col 81 of module AtomicAcceptance: 8638:86847
+  ||||||line 52, col 70 to line 52, col 71 of module AtomicAcceptance: 17276
+  |||||line 53, col 16 to line 53, col 32 of module AtomicAcceptance: 17276
+  |||||line 53, col 35 to line 53, col 49 of module AtomicAcceptance: 17276
+  line 55, col 12 to line 57, col 49 of module AtomicAcceptance: 17276
+  line 58, col 6 to line 58, col 27 of module AtomicAcceptance: 17276
+  line 58, col 32 to line 58, col 63 of module AtomicAcceptance: 17276
+<Safety line 98, col 1 to line 98, col 6 of module AtomicAcceptance>
+  line 98, col 11 to line 100, col 30 of module AtomicAcceptance: 400593
+  |line 98, col 11 to line 99, col 60 of module AtomicAcceptance: 400593
+  ||line 98, col 11 to line 99, col 38 of module AtomicAcceptance: 400593
+  |||line 98, col 11 to line 98, col 72 of module AtomicAcceptance: 400593
+  ||||line 98, col 11 to line 98, col 40 of module AtomicAcceptance: 400593
+  |||||line 98, col 11 to line 98, col 16 of module AtomicAcceptance: 400593
+  |||||line 98, col 21 to line 98, col 40 of module AtomicAcceptance: 400593
+  ||||||line 89, col 25 to line 89, col 88 of module AtomicAcceptance: 400593
+  |||||||line 89, col 41 to line 89, col 88 of module AtomicAcceptance: 801186
+  ||||||||line 89, col 66 to line 89, col 88 of module AtomicAcceptance: 189906
+  ||||||||line 89, col 50 to line 89, col 62 of module AtomicAcceptance: 801186
+  |||||||||line 72, col 18 to line 72, col 63 of module AtomicAcceptance: 801186:991092
+  ||||||||||line 72, col 19 to line 72, col 33 of module AtomicAcceptance: 189906
+  ||||||||||line 72, col 43 to line 72, col 62 of module AtomicAcceptance: 801186
+  |||||||||line 89, col 60 to line 89, col 61 of module AtomicAcceptance: 801186
+  |||||||line 89, col 35 to line 89, col 37 of module AtomicAcceptance: 400593
+  ||||line 98, col 45 to line 98, col 72 of module AtomicAcceptance: 400593
+  |||||line 90, col 33 to line 90, col 94 of module AtomicAcceptance: 400593
+  ||||||line 90, col 49 to line 90, col 94 of module AtomicAcceptance: 801186
+  |||||||line 90, col 74 to line 90, col 94 of module AtomicAcceptance: 189906
+  ||||||||line 90, col 74 to line 90, col 79 of module AtomicAcceptance: 189906
+  ||||||||line 90, col 83 to line 90, col 94 of module AtomicAcceptance: 189906
+  |||||||||line 9, col 17 to line 9, col 81 of module AtomicAcceptance: 189906
+  ||||||||||line 9, col 20 to line 9, col 29 of module AtomicAcceptance: 189906
+  ||||||||||line 9, col 36 to line 9, col 53 of module AtomicAcceptance: 94953
+  ||||||||||line 9, col 60 to line 9, col 81 of module AtomicAcceptance: 94953
+  |||||||||line 90, col 92 to line 90, col 93 of module AtomicAcceptance: 189906
+  |||||||line 90, col 58 to line 90, col 70 of module AtomicAcceptance: 801186
+  ||||||||line 72, col 18 to line 72, col 63 of module AtomicAcceptance: 801186:991092
+  |||||||||line 72, col 19 to line 72, col 33 of module AtomicAcceptance: 189906
+  |||||||||line 72, col 43 to line 72, col 62 of module AtomicAcceptance: 801186
+  ||||||||line 90, col 68 to line 90, col 69 of module AtomicAcceptance: 801186
+  ||||||line 90, col 43 to line 90, col 45 of module AtomicAcceptance: 400593
+  |||line 99, col 15 to line 99, col 38 of module AtomicAcceptance: 400593
+  ||||line 92, col 3 to line 93, col 90 of module AtomicAcceptance: 400593
+  |||||line 92, col 19 to line 93, col 90 of module AtomicAcceptance: 801186
+  ||||||line 93, col 5 to line 93, col 90 of module AtomicAcceptance: 189906
+  |||||||line 93, col 29 to line 93, col 90 of module AtomicAcceptance: 379812
+  ||||||||line 93, col 29 to line 93, col 51 of module AtomicAcceptance: 379812
+  |||||||||line 82, col 24 to line 83, col 64 of module AtomicAcceptance: 379812
+  ||||||||||line 82, col 27 to line 82, col 42 of module AtomicAcceptance: 379812
+  |||||||||||line 82, col 27 to line 82, col 37 of module AtomicAcceptance: 379812
+  ||||||||||||line 74, col 16 to line 75, col 93 of module AtomicAcceptance: 379812
+  |||||||||||||line 74, col 37 to line 75, col 92 of module AtomicAcceptance: 2231948
+  ||||||||||||||line 74, col 37 to line 74, col 68 of module AtomicAcceptance: 2231948
+  |||||||||||||||line 74, col 37 to line 74, col 50 of module AtomicAcceptance: 2231948
+  |||||||||||||||line 74, col 55 to line 74, col 68 of module AtomicAcceptance: 655131
+  ||||||||||||||line 75, col 43 to line 75, col 91 of module AtomicAcceptance: 155937
+  |||||||||||||||line 75, col 43 to line 75, col 64 of module AtomicAcceptance: 155937
+  |||||||||||||||line 75, col 69 to line 75, col 91 of module AtomicAcceptance: 135663
+  |||||||||||||line 74, col 23 to line 74, col 33 of module AtomicAcceptance: 379812
+  |||||||||||line 82, col 41 to line 82, col 42 of module AtomicAcceptance: 379812
+  ||||||||||line 82, col 49 to line 82, col 52 of module AtomicAcceptance: 359682
+  ||||||||||line 83, col 29 to line 83, col 64 of module AtomicAcceptance: 20130
+  |||||||||||line 83, col 29 to line 83, col 53 of module AtomicAcceptance: 20130
+  ||||||||||||line 83, col 29 to line 83, col 48 of module AtomicAcceptance: 20130
+  |||||||||||||line 83, col 29 to line 83, col 31 of module AtomicAcceptance: 20130
+  |||||||||||||line 83, col 33 to line 83, col 47 of module AtomicAcceptance: 20130
+  ||||||||||||||line 78, col 20 to line 79, col 49 of module AtomicAcceptance: 20130
+  |||||||||||||||line 79, col 3 to line 79, col 49 of module AtomicAcceptance: 40548
+  ||||||||||||||||line 79, col 26 to line 79, col 49 of module AtomicAcceptance: 81816
+  ||||||||||||||||line 79, col 12 to line 79, col 22 of module AtomicAcceptance: 40548
+  |||||||||||||||||line 74, col 16 to line 75, col 93 of module AtomicAcceptance: 40548:122364
+  ||||||||||||||||||line 74, col 37 to line 75, col 92 of module AtomicAcceptance: 240000
+  |||||||||||||||||||line 74, col 37 to line 74, col 68 of module AtomicAcceptance: 240000
+  ||||||||||||||||||||line 74, col 37 to line 74, col 50 of module AtomicAcceptance: 240000
+  ||||||||||||||||||||line 74, col 55 to line 74, col 68 of module AtomicAcceptance: 129482
+  |||||||||||||||||||line 75, col 43 to line 75, col 91 of module AtomicAcceptance: 107406
+  ||||||||||||||||||||line 75, col 43 to line 75, col 64 of module AtomicAcceptance: 107406
+  ||||||||||||||||||||line 75, col 69 to line 75, col 91 of module AtomicAcceptance: 66282
+  ||||||||||||||||||line 74, col 23 to line 74, col 33 of module AtomicAcceptance: 40548
+  |||||||||||||||line 78, col 33 to line 78, col 43 of module AtomicAcceptance: 20130
+  ||||||||||||||||line 74, col 16 to line 75, col 93 of module AtomicAcceptance: 20130:40548
+  |||||||||||||||||line 74, col 37 to line 75, col 92 of module AtomicAcceptance: 119140
+  ||||||||||||||||||line 74, col 37 to line 74, col 68 of module AtomicAcceptance: 119140
+  |||||||||||||||||||line 74, col 37 to line 74, col 50 of module AtomicAcceptance: 119140
+  |||||||||||||||||||line 74, col 55 to line 74, col 68 of module AtomicAcceptance: 64078
+  ||||||||||||||||||line 75, col 43 to line 75, col 91 of module AtomicAcceptance: 53086
+  |||||||||||||||||||line 75, col 43 to line 75, col 64 of module AtomicAcceptance: 53086
+  |||||||||||||||||||line 75, col 69 to line 75, col 91 of module AtomicAcceptance: 32812
+  |||||||||||||||||line 74, col 23 to line 74, col 33 of module AtomicAcceptance: 20130
+  |||||||||line 93, col 43 to line 93, col 43 of module AtomicAcceptance: 379812
+  |||||||||line 93, col 46 to line 93, col 50 of module AtomicAcceptance: 309094
+  ||||||||line 93, col 56 to line 93, col 90 of module AtomicAcceptance: 379812
+  |||||||||line 93, col 56 to line 93, col 68 of module AtomicAcceptance: 379812
+  |||||||||line 93, col 72 to line 93, col 90 of module AtomicAcceptance: 379812
+  ||||||||||line 84, col 20 to line 85, col 50 of module AtomicAcceptance: 379812
+  |||||||||||line 84, col 23 to line 84, col 45 of module AtomicAcceptance: 379812
+  ||||||||||||line 84, col 23 to line 84, col 40 of module AtomicAcceptance: 379812
+  |||||||||||||line 76, col 23 to line 77, col 73 of module AtomicAcceptance: 379812
+  ||||||||||||||line 76, col 44 to line 77, col 72 of module AtomicAcceptance: 2231948
+  |||||||||||||||line 76, col 44 to line 76, col 75 of module AtomicAcceptance: 2231948
+  ||||||||||||||||line 76, col 44 to line 76, col 57 of module AtomicAcceptance: 2231948
+  ||||||||||||||||line 76, col 62 to line 76, col 75 of module AtomicAcceptance: 655131
+  |||||||||||||||line 77, col 50 to line 77, col 72 of module AtomicAcceptance: 155937
+  ||||||||||||||line 76, col 30 to line 76, col 40 of module AtomicAcceptance: 379812
+  ||||||||||||line 84, col 44 to line 84, col 45 of module AtomicAcceptance: 379812
+  |||||||||||line 85, col 25 to line 85, col 50 of module AtomicAcceptance: 82344
+  ||||||||||||line 85, col 25 to line 85, col 46 of module AtomicAcceptance: 82344
+  |||||||||||||line 85, col 25 to line 85, col 27 of module AtomicAcceptance: 82344
+  |||||||||||||line 85, col 29 to line 85, col 45 of module AtomicAcceptance: 82344
+  ||||||||||||||line 80, col 22 to line 81, col 56 of module AtomicAcceptance: 82344
+  |||||||||||||||line 81, col 3 to line 81, col 56 of module AtomicAcceptance: 97756
+  ||||||||||||||||line 81, col 33 to line 81, col 56 of module AtomicAcceptance: 130412
+  ||||||||||||||||line 81, col 12 to line 81, col 29 of module AtomicAcceptance: 97756
+  |||||||||||||||||line 76, col 23 to line 77, col 73 of module AtomicAcceptance: 97756:228168
+  ||||||||||||||||||line 76, col 44 to line 77, col 72 of module AtomicAcceptance: 576044
+  |||||||||||||||||||line 76, col 44 to line 76, col 75 of module AtomicAcceptance: 576044
+  ||||||||||||||||||||line 76, col 44 to line 76, col 57 of module AtomicAcceptance: 576044
+  ||||||||||||||||||||line 76, col 62 to line 76, col 75 of module AtomicAcceptance: 230743
+  |||||||||||||||||||line 77, col 50 to line 77, col 72 of module AtomicAcceptance: 151531
+  ||||||||||||||||||line 76, col 30 to line 76, col 40 of module AtomicAcceptance: 97756
+  |||||||||||||||line 80, col 35 to line 80, col 52 of module AtomicAcceptance: 82344
+  ||||||||||||||||line 76, col 23 to line 77, col 73 of module AtomicAcceptance: 82344:97756
+  |||||||||||||||||line 76, col 44 to line 77, col 72 of module AtomicAcceptance: 484924
+  ||||||||||||||||||line 76, col 44 to line 76, col 75 of module AtomicAcceptance: 484924
+  |||||||||||||||||||line 76, col 44 to line 76, col 57 of module AtomicAcceptance: 484924
+  |||||||||||||||||||line 76, col 62 to line 76, col 75 of module AtomicAcceptance: 184927
+  ||||||||||||||||||line 77, col 50 to line 77, col 72 of module AtomicAcceptance: 114529
+  |||||||||||||||||line 76, col 30 to line 76, col 40 of module AtomicAcceptance: 82344
+  ||||||||||line 93, col 82 to line 93, col 82 of module AtomicAcceptance: 379812
+  ||||||||||line 93, col 85 to line 93, col 89 of module AtomicAcceptance: 309094
+  |||||||line 93, col 14 to line 93, col 25 of module AtomicAcceptance: 189906
+  ||||||||line 9, col 17 to line 9, col 81 of module AtomicAcceptance: 189906
+  |||||||||line 9, col 20 to line 9, col 29 of module AtomicAcceptance: 189906
+  |||||||||line 9, col 36 to line 9, col 53 of module AtomicAcceptance: 94953:284859
+  |||||||||line 9, col 60 to line 9, col 81 of module AtomicAcceptance: 94953:284859
+  ||||||||line 93, col 23 to line 93, col 24 of module AtomicAcceptance: 189906
+  ||||||line 92, col 28 to line 92, col 40 of module AtomicAcceptance: 801186
+  |||||||line 72, col 18 to line 72, col 63 of module AtomicAcceptance: 801186:991092
+  ||||||||line 72, col 19 to line 72, col 33 of module AtomicAcceptance: 189906
+  ||||||||line 72, col 43 to line 72, col 62 of module AtomicAcceptance: 801186
+  |||||||line 92, col 38 to line 92, col 39 of module AtomicAcceptance: 801186
+  |||||line 92, col 13 to line 92, col 15 of module AtomicAcceptance: 400593
+  ||line 99, col 43 to line 99, col 60 of module AtomicAcceptance: 400593
+  |||line 94, col 23 to line 96, col 57 of module AtomicAcceptance: 400593
+  ||||line 94, col 39 to line 96, col 57 of module AtomicAcceptance: 801186
+  |||||line 95, col 3 to line 96, col 57 of module AtomicAcceptance: 189906
+  ||||||line 95, col 26 to line 96, col 57 of module AtomicAcceptance: 492166
+  |||||||line 95, col 26 to line 96, col 25 of module AtomicAcceptance: 492166
+  ||||||||line 95, col 26 to line 95, col 65 of module AtomicAcceptance: 492166
+  |||||||||line 95, col 26 to line 95, col 47 of module AtomicAcceptance: 492166
+  |||||||||line 95, col 52 to line 95, col 65 of module AtomicAcceptance: 215644
+  ||||||||line 96, col 8 to line 96, col 25 of module AtomicAcceptance: 189906
+  |||||||line 96, col 30 to line 96, col 57 of module AtomicAcceptance: 189906
+  ||||||line 95, col 12 to line 95, col 22 of module AtomicAcceptance: 189906
+  |||||line 94, col 48 to line 94, col 60 of module AtomicAcceptance: 801186
+  ||||||line 72, col 18 to line 72, col 63 of module AtomicAcceptance: 801186:991092
+  |||||||line 72, col 19 to line 72, col 33 of module AtomicAcceptance: 189906
+  |||||||line 72, col 43 to line 72, col 62 of module AtomicAcceptance: 801186
+  ||||||line 94, col 58 to line 94, col 59 of module AtomicAcceptance: 801186
+  ||||line 94, col 33 to line 94, col 35 of module AtomicAcceptance: 400593
+  |line 100, col 15 to line 100, col 30 of module AtomicAcceptance: 400593
+  ||line 97, col 21 to line 97, col 58 of module AtomicAcceptance: 400593
+  |||line 97, col 37 to line 97, col 58 of module AtomicAcceptance: 801186
+  |||line 97, col 31 to line 97, col 33 of module AtomicAcceptance: 400593
+End of statistics.
+400593 states generated, 44409 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 9).
+Finished in 02s at (2026-12-05 00:26:38)
+        2.92 real         5.73 user         0.23 sys
+          1248837632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               78055  page reclaims
+                  86  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  12  messages sent
+                  18  messages received
+                   5  signals received
+                 390  voluntary context switches
+               10340  involuntary context switches
+         82519888768  instructions retired
+         24550855179  cycles elapsed
+          1224689368  peak memory footprint
