@@ -24,4 +24,10 @@ AP2 把检查职责分配给不同主体。应用可扩展或集成可信状态�
 
 候选命题限于拥有共享权威状态的接受域。在该域中，如果验证方独立派生必需业务依赖，认证的直接或传递引用完整覆盖这些依赖，且最终检查与接受记录共享线性化点，接受记录即可把动作、依赖覆盖和该时点的当前性绑定起来。还需验证直接重复完整依赖与通过认证根传递承诺的等价条件。现有实验为有限模型。依赖规则的业务完备性属于前提。
 
-强对照可以把 Zanzibar 一致性查询与应用自己的事务化状态和接受记录组合，也可为 AADP status-checked 接入同一权威序列及完整依赖推导。如果强对照在相同信息、信任和故障语义下得到相同保证，本轮差异就收敛为工程组合。Appel 与 Felten 的授权证明验证是另一项先例，本轮仅核实摘要。后续负面检索仍需覆盖 Macaroons、AAE、ACP、授权逻辑、认证数据结构和线性化文献。没有外部实现安全结论。[Proof-Carrying Authentication](https://collaborate.princeton.edu/en/publications/proof-carrying-authentication/)
+强对照可以把 Zanzibar 一致性查询与应用自己的事务化状态和接受记录组合，也可为 AADP status-checked 接入同一权威序列及完整依赖推导。如果强对照在相同信息、信任和故障语义下得到相同保证，本轮差异就收敛为工程组合。下文进一步核对 Macaroons、授权证明和线性化的原始论文。AAE、ACP 与认证数据结构仍待独立追溯。没有外部实现安全结论。[Proof-Carrying Authentication](https://collaborate.princeton.edu/en/publications/proof-carrying-authentication/)
+
+## 经典先例与新颖性边界
+
+- **Macaroons，NDSS 2014。** §III-A 与 §IV 给出链式 MAC、上下文谓词和第三方 discharge。论文明确把短期凭证、新鲜度约束、外部权威状态和即时获取的凭证组合纳入撤销策略。由此可见，多来源证据、递归约束与显式新鲜度已有成熟构造。直接对照还需为 Macaroons 加入应用依赖的独立推导与同一权威事务内的提交判定，并评估这些新增前提的成本。[原论文](https://www.ndss-symposium.org/wp-content/uploads/2017/09/04_3_1.pdf)
+- **Proof-Carrying Authentication，CCS 1999。** §3–§4 与 §8 阐明请求携带可机械检查的授权推导，应用规则及其证明可由接收方验证。它是检验有类型认证关系以及间接授权的强基线。该对照若要评价接受点当前性，还须明确状态断言的可信来源和与提交事件的绑定。[原论文](https://www.cs.princeton.edu/~appel/papers/says.pdf)
+- **Linearizability，TOPLAS 1990。** §2.2 给出与真实调用顺序一致的抽象串行语义。把检查与提交归入同一个原子操作已有明确正确性框架。形式化增量若成立，需要体现在认证关系、独立业务依赖和证据冻结三者的组合，或者在同等保证下的可测成本差异。此判断是基于原论文范围的推论。[原论文](https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf)
