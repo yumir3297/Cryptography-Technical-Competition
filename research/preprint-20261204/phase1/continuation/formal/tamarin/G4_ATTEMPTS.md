@@ -8,3 +8,29 @@
 | `authority_currentness.spthy` | 使用 `--stop-on-trace=BFS`，分别尝试三条 exists-trace 和单条 `fresh_accept_exists`，外层预算 45 秒和 30 秒。 | 通过模型加载和推导检查，完成 sources saturation，在外层时限退出 142，无完整引理摘要。S0、S4 的新候选结果为 `INCONCLUSIVE`。 |
 
 日志位于 [evidence/g4](../../evidence/g4/)。当前性子模型使用权威实例标识、线性版本状态、独立发布事件和分离的签发、prepare、accept 步骤。该抽象省略规范依赖身份、业务派生、认证主体与事务实现。在证实正常接受、更新后再授权、恢复后的可执行性之前，禁止用该候选提升 S0、S4 或 H1 状态。
+
+## 权威状态搜索诊断
+
+在原权威状态模型上单独选取 `fresh_accept_exists`，将 proof-method ranking 改为 `i`（`--heuristic=i --lemma=fresh_accept_exists --prove=fresh_accept_exists`）。40 秒外层时限内只完成加载、推导检查与 sources saturation，退出 142，无已验证引理。模型 SHA-256 为 `b24c9b1921516ad32558fba2f74a059a7e2a9a31db0ab5cd43988272e57efbb4`。[运行日志](../../evidence/g4/authority-injective.log)
+
+独立源码审查发现，签发、再签发、准备和接受四条规则原样返回线性 `Auth` 令牌。即使限制更新与中断次数，逆向搜索仍可多次经过这些状态读规则。恢复也使用 `AuthorityPublished`，使发布事件兼有两个含义。后续模型应把新版本发布与可用性恢复区分开，分别验证版本来源和更新后不可重新成为当前状态。若以线性阶段令牌限定某些可执行性轨迹，必须保留原模型与结论边界。此次审查给出解释搜索开销的候选原因，尚无单一因素的实测归因。[Tamarin 手册](https://tamarin-prover.com/manual/master/tex/tamarin-manual.pdf#page=137)
+
+## 线性阶段模型和签名链前缀
+
+对 `authority_currentness_finite.spthy` 使用 `tamarin-prover --quiet --quit-on-warning --prove +RTS -N1 -RTS formal/tamarin/authority_currentness_finite.spthy`。中间版本虽去掉了 `Current` 的原样返回规则，初次与重签准备复用同一状态事实，仍允许再次更新并构成循环。外层 40 秒后退出 142。保留[原始日志散列和循环片段](../../evidence/g4/authority-phase-cycle-excerpt.log)。
+
+拆开两种准备状态后，工具完成模型检查。首次运行报告准备后更新见证不可达，公式要求重签复用初次工单标识，但签发模型创建新工单。修正见证后，严格运行退出 0，模型 SHA-256 为 `06ab9d0efa34173eae00adfd9d48e91f14c7a1352a08078c38f12ad2daa43826`。[初次结果](../../evidence/g4/authority-phase-acyclic-initial.log) [复跑完整日志](../../evidence/g4/authority-phase-acyclic.log)
+
+| 引理 | 结果 |
+| --- | --- |
+| 首次接受 | 可达，6 步 |
+| 权威更新后重新签发并接受 | 可达，10 步 |
+| 准备后更新，再签发和接受 | 可达，12 步 |
+| 恢复后再签发并接受 | 可达，10 步 |
+| 接受对应最近一次权威发布 | 已验证，18 步 |
+| 失效的准备工单无法以原版本接受 | 已验证，2 步 |
+| 恢复前存在不可用事件 | 已验证，3 步 |
+
+图限定每个权威实例至多一次更新或一次不可用恢复，按选定路径串行处理，工单身份与逻辑业务操作身份未同时建模。有限轨迹上的最后一次发布和工单结论不外推至多次更新、多依赖、真实签名认证或 SQLite 实现，也不构成完整 S0、S4 或 S5 验收。
+
+`direct_full_candidate.spthy` 是 V/U/H/G 签名链前缀，区分必要复核和不需复核两条路径。在 W 用独立权威事实校对声明依赖，并验证该前缀的签名和引用。它省略 X/挑战/提交证明与权威状态更新。以 `--quit-on-warning --prove=required_witness --lemma=required_witness +RTS -N1 -RTS` 对 SHA-256 `7025ccf57d4da2a889dd6495d772e60eea836fa69702bda06bb9780d1135836e` 执行，推导检查通过，出现 open-chain 上限提示后饱和完成，在 40 秒外层时限退出 142。此签名前缀不计作全链 S1–S3 结果。[运行日志](../../evidence/g4/direct-prefix-required.log)

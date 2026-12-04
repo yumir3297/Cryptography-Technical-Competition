@@ -1,0 +1,413 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory AuthorityCurrentnessFinite] Theory loaded
+[Theory AuthorityCurrentnessFinite] Theory translated
+[Theory AuthorityCurrentnessFinite] Derivation checks started
+[Theory AuthorityCurrentnessFinite] Derivation checks ended
+[Theory AuthorityCurrentnessFinite] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory AuthorityCurrentnessFinite
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+rule (modulo E) Initialize:
+   [ Fr( ~aid ), Fr( ~v0 ) ]
+  --[ Published( ~aid, ~v0 ), Initialized( ~aid ) ]->
+   [ Ready( ~aid, ~v0 ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Issue:
+   [ Ready( aid, v ), Fr( ~sid ) ]
+  --[ Issued( aid, ~sid, v ) ]->
+   [ IssuedTicket( aid, ~sid, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Prepare:
+   [ IssuedTicket( aid, sid, v ) ]
+  --[ Prepared( aid, sid, v ) ]->
+   [ PreparedInitial( aid, sid, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Accept:
+   [ PreparedInitial( aid, sid, v ) ]
+  --[ Accepted( aid, sid, v ) ]->
+   [ Finished( aid ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AcceptReissued:
+   [ PreparedReissued( aid, sid, v ) ]
+  --[ Accepted( aid, sid, v ) ]->
+   [ Finished( aid ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) UpdateBeforeIssue:
+   [ Ready( aid, old ), Fr( ~new ) ]
+  --[ Updated( aid, old, ~new ), Published( aid, ~new ) ]->
+   [ UpdatedReady( aid, ~new ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ReissueAfterUpdate:
+   [ UpdatedReady( aid, v ), Fr( ~sid ) ]
+  --[ Reissued( aid, ~sid, v ) ]->
+   [ ReissuedTicket( aid, ~sid, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) PrepareReissue:
+   [ ReissuedTicket( aid, sid, v ) ]
+  --[ Prepared( aid, sid, v ) ]->
+   [ PreparedReissued( aid, sid, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) UpdateAfterPrepare:
+   [ PreparedInitial( aid, sid, old ), Fr( ~new ) ]
+  --[ Updated( aid, old, ~new ), Published( aid, ~new ) ]->
+   [ StaleTicket( aid, sid, old ), UpdatedReady( aid, ~new ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) StateUnavailable:
+   [ Ready( aid, v ) ]
+  --[ Unavailable( aid, v ) ]->
+   [ UnavailableState( aid, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) StateRecover:
+   [ UnavailableState( aid, v ) ]
+  --[ Recovered( aid, v ) ]->
+   [ RecoveredReady( aid, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ReissueAfterRecovery:
+   [ RecoveredReady( aid, v ), Fr( ~sid ) ]
+  --[ Reissued( aid, ~sid, v ) ]->
+   [ ReissuedTicket( aid, ~sid, v ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma fresh_accept_exists:
+  exists-trace
+  "∃ aid sid v #p #a.
+    ((Prepared( aid, sid, v ) @ #p) ∧ (Accepted( aid, sid, v ) @ #a)) ∧
+    (#p < #a)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ aid sid v #p #a.
+  (Prepared( aid, sid, v ) @ #p) ∧ (Accepted( aid, sid, v ) @ #a)
+ ∧
+  #p < #a"
+*/
+simplify
+solve( Prepared( aid, sid, v ) @ #p )
+  case Prepare
+  solve( IssuedTicket( aid, sid, v ) ▶₀ #p )
+    case Issue
+    solve( Accepted( ~aid, ~sid, ~v0 ) @ #a )
+      case Accept
+      solve( PreparedInitial( ~aid, ~sid, ~v0 ) ▶₀ #a )
+        case Prepare
+        SOLVED // trace found
+      qed
+    qed
+  qed
+qed
+
+lemma update_reissue_accept_exists:
+  exists-trace
+  "∃ aid old new sid #u #r #p #a.
+    ((((((Updated( aid, old, new ) @ #u) ∧
+         (Reissued( aid, sid, new ) @ #r)) ∧
+        (Prepared( aid, sid, new ) @ #p)) ∧
+       (Accepted( aid, sid, new ) @ #a)) ∧
+      (#u < #r)) ∧
+     (#r < #p)) ∧
+    (#p < #a)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ aid old new sid #u #r #p #a.
+  (Updated( aid, old, new ) @ #u) ∧
+  (Reissued( aid, sid, new ) @ #r) ∧
+  (Prepared( aid, sid, new ) @ #p) ∧
+  (Accepted( aid, sid, new ) @ #a)
+ ∧
+  (#u < #r) ∧ (#r < #p) ∧ (#p < #a)"
+*/
+simplify
+solve( Updated( aid, old, new ) @ #u )
+  case UpdateAfterPrepare
+  solve( PreparedInitial( aid, sid, old ) ▶₀ #u )
+    case Prepare
+    solve( Reissued( ~aid, sid.2, ~new ) @ #r )
+      case ReissueAfterUpdate
+      solve( UpdatedReady( ~aid, ~new ) ▶₀ #r )
+        case UpdateAfterPrepare
+        solve( Prepared( ~aid, ~sid, ~new ) @ #p )
+          case PrepareReissue
+          solve( ReissuedTicket( ~aid, ~sid, ~new ) ▶₀ #p )
+            case ReissueAfterUpdate
+            solve( Accepted( ~aid, ~sid, ~new ) @ #a )
+              case AcceptReissued
+              solve( PreparedReissued( ~aid, ~sid, ~new ) ▶₀ #a )
+                case PrepareReissue
+                SOLVED // trace found
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma prepare_update_reissue_accept_exists:
+  exists-trace
+  "∃ aid old new oldsid newsid #p #u #r #p2 #a.
+    ((((((((Prepared( aid, oldsid, old ) @ #p) ∧
+           (Updated( aid, old, new ) @ #u)) ∧
+          (Reissued( aid, newsid, new ) @ #r)) ∧
+         (Prepared( aid, newsid, new ) @ #p2)) ∧
+        (Accepted( aid, newsid, new ) @ #a)) ∧
+       (#p < #u)) ∧
+      (#u < #r)) ∧
+     (#r < #p2)) ∧
+    (#p2 < #a)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ aid old new oldsid newsid #p #u #r #p2 #a.
+  (Prepared( aid, oldsid, old ) @ #p) ∧
+  (Updated( aid, old, new ) @ #u) ∧
+  (Reissued( aid, newsid, new ) @ #r) ∧
+  (Prepared( aid, newsid, new ) @ #p2) ∧
+  (Accepted( aid, newsid, new ) @ #a)
+ ∧
+  (#p < #u) ∧ (#u < #r) ∧ (#r < #p2) ∧ (#p2 < #a)"
+*/
+simplify
+solve( Prepared( aid, oldsid, old ) @ #p )
+  case Prepare
+  solve( IssuedTicket( aid, oldsid, old ) ▶₀ #p )
+    case Issue
+    solve( Updated( ~aid, ~v0, new ) @ #u )
+      case UpdateAfterPrepare
+      solve( PreparedInitial( ~aid, sid.1, ~v0 ) ▶₀ #u )
+        case Prepare
+        solve( Reissued( ~aid, newsid, ~new ) @ #r )
+          case ReissueAfterUpdate
+          solve( UpdatedReady( ~aid, ~new ) ▶₀ #r )
+            case UpdateAfterPrepare
+            solve( Prepared( ~aid, ~sid.1, ~new ) @ #p2 )
+              case PrepareReissue
+              solve( ReissuedTicket( ~aid, ~sid.1, ~new ) ▶₀ #p2 )
+                case ReissueAfterUpdate
+                solve( Accepted( ~aid, ~sid.1, ~new ) @ #a )
+                  case AcceptReissued
+                  solve( PreparedReissued( ~aid, ~sid, ~new ) ▶₀ #a )
+                    case PrepareReissue
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma recovery_reissue_accept_exists:
+  exists-trace
+  "∃ aid v sid #d #rec #r #p #a.
+    ((((((((Unavailable( aid, v ) @ #d) ∧ (Recovered( aid, v ) @ #rec)) ∧
+          (Reissued( aid, sid, v ) @ #r)) ∧
+         (Prepared( aid, sid, v ) @ #p)) ∧
+        (Accepted( aid, sid, v ) @ #a)) ∧
+       (#d < #rec)) ∧
+      (#rec < #r)) ∧
+     (#r < #p)) ∧
+    (#p < #a)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ aid v sid #d #rec #r #p #a.
+  (Unavailable( aid, v ) @ #d) ∧
+  (Recovered( aid, v ) @ #rec) ∧
+  (Reissued( aid, sid, v ) @ #r) ∧
+  (Prepared( aid, sid, v ) @ #p) ∧
+  (Accepted( aid, sid, v ) @ #a)
+ ∧
+  (#d < #rec) ∧ (#rec < #r) ∧ (#r < #p) ∧ (#p < #a)"
+*/
+simplify
+solve( Ready( aid, v ) ▶₀ #d )
+  case Initialize
+  solve( UnavailableState( ~aid, ~v0 ) ▶₀ #rec )
+    case StateUnavailable
+    solve( Reissued( ~aid, sid, ~v0 ) @ #r )
+      case ReissueAfterRecovery
+      solve( RecoveredReady( ~aid, ~v0 ) ▶₀ #r )
+        case StateRecover
+        solve( Prepared( ~aid, ~sid, ~v0 ) @ #p )
+          case PrepareReissue
+          solve( ReissuedTicket( ~aid, ~sid, ~v0 ) ▶₀ #p )
+            case ReissueAfterRecovery
+            solve( Accepted( ~aid, ~sid, ~v0 ) @ #a )
+              case AcceptReissued
+              solve( PreparedReissued( ~aid, ~sid, ~v0 ) ▶₀ #a )
+                case PrepareReissue
+                SOLVED // trace found
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma acceptance_uses_latest_authority_version:
+  all-traces
+  "∀ aid sid v #i.
+    (Accepted( aid, sid, v ) @ #i) ⇒
+    (∃ #j.
+      ((Published( aid, v ) @ #j) ∧ (#j < #i)) ∧
+      (∀ old new #k.
+        (Updated( aid, old, new ) @ #k) ⇒ (¬((#j < #k) ∧ (#k < #i)))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ aid sid v #i.
+  (Accepted( aid, sid, v ) @ #i)
+ ∧
+  ∀ #j.
+   (Published( aid, v ) @ #j)
+  ⇒
+   ((¬(#j < #i)) ∨
+    (∃ old new #k. (Updated( aid, old, new ) @ #k) ∧ (#j < #k) ∧ (#k < #i)))"
+*/
+simplify
+solve( Accepted( aid, sid, v ) @ #i )
+  case Accept
+  solve( PreparedInitial( aid, sid, v ) ▶₀ #i )
+    case Prepare
+    solve( Updated( ~aid, old, new ) @ #k )
+      case UpdateAfterPrepare
+      by contradiction /* cyclic */
+    next
+      case UpdateBeforeIssue
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case AcceptReissued
+  solve( PreparedReissued( aid, sid, v ) ▶₀ #i )
+    case PrepareReissue_case_1
+    solve( Updated( ~aid, old, new.1 ) @ #k )
+      case UpdateAfterPrepare
+      by contradiction /* cyclic */
+    next
+      case UpdateBeforeIssue
+      solve( Ready( ~aid, old ) ▶₀ #k )
+        case Initialize
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case PrepareReissue_case_2
+    solve( Updated( ~aid, old, new.1 ) @ #k )
+      case UpdateAfterPrepare
+      solve( PreparedInitial( ~aid, sid.1, old ) ▶₀ #k )
+        case Prepare
+        by contradiction /* cyclic */
+      qed
+    next
+      case UpdateBeforeIssue
+      by solve( Ready( ~aid, old ) ▶₀ #k )
+    qed
+  next
+    case PrepareReissue_case_3
+    solve( Updated( ~aid, old, new ) @ #k )
+      case UpdateAfterPrepare
+      by contradiction /* cyclic */
+    next
+      case UpdateBeforeIssue
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma stale_preparation_cannot_accept_old_version:
+  all-traces
+  "∀ aid sid v #i.
+    (StaleTicket( aid, sid, v ) @ #i) ⇒
+    (¬(∃ #j. (Accepted( aid, sid, v ) @ #j) ∧ (#i < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ aid sid v #i.
+  (StaleTicket( aid, sid, v ) @ #i)
+ ∧
+  ∃ #j. (Accepted( aid, sid, v ) @ #j) ∧ #i < #j"
+*/
+simplify
+by solve( StaleTicket( aid, sid, v ) @ #i )
+
+lemma unavailable_recovery_order:
+  all-traces
+  "∀ aid v #i.
+    (Recovered( aid, v ) @ #i) ⇒
+    (∃ #j. (Unavailable( aid, v ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ aid v #i.
+  (Recovered( aid, v ) @ #i)
+ ∧
+  ∀ #j. (Unavailable( aid, v ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( UnavailableState( aid, v ) ▶₀ #i )
+  case StateUnavailable
+  by contradiction /* from formulas */
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal/tamarin/authority_currentness_finite.spthy
+
+  processing time: 0.32s
+
+  fresh_accept_exists (exists-trace): verified (6 steps)
+  update_reissue_accept_exists (exists-trace): verified (10 steps)
+  prepare_update_reissue_accept_exists (exists-trace): verified (12 steps)
+  recovery_reissue_accept_exists (exists-trace): verified (10 steps)
+  acceptance_uses_latest_authority_version (all-traces): verified (18 steps)
+  stale_preparation_cannot_accept_old_version (all-traces): verified (2 steps)
+  unavailable_recovery_order (all-traces): verified (3 steps)
+
+==============================================================================

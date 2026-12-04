@@ -1,0 +1,39 @@
+model_sha256=9c0641431be377eae8149cfe4a859fa399dce5f48bf7f579c678cb6d08129479
+budget_seconds=40
+exit_status=142
+raw_log_sha256=dc67440a85930f675de48666dc55a00d3da9bddc95e6ad81f42264d22003f56b
+loop_breaker_occurrences=22286
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory AuthorityCurrentnessFinite] Theory loaded
+[Theory AuthorityCurrentnessFinite] Theory translated
+[Theory AuthorityCurrentnessFinite] Derivation checks started
+[Theory AuthorityCurrentnessFinite] Derivation checks ended
+[Theory AuthorityCurrentnessFinite] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+Simplifier iteration 11:
+
+    ) ▶₀ #vr.22 // nr: 37 (from rule ReissueAfterUpdate)" (useful2)"
+
+    ReissuedTicket( ~aid, ~sid.8, ~new.9
+    ) ▶₀ #vr.24 // nr: 40 (from rule PrepareReissue)" (useful2)"
+
+    UpdatedReady( ~aid, ~new.9
+    ) ▶₀ #vr.25 // nr: 41 (from rule ReissueAfterUpdate)" (useful2)"
+
+    PreparedTicket( ~aid, ~sid.10, ~v0
+    ) ▶₀ #vr.26 // nr: 42 (from rule UpdateAfterPrepare) (loop breaker)" (loop breaker)"
+
+    IssuedTicket( ~aid, ~sid.10, ~v0
+    ) ▶₀ #vr.30 // nr: 48 (from rule Prepare)" (useful2)"
+
+    Ready( ~aid, ~v0
+    ) ▶₀ #vr.31 // nr: 49 (from rule Issue)" (useful2)"
+
+     (¬(#vr.2 < #i))  ∥
+     (∃ old new #k.
+       (Updated( ~aid, old, new ) @ #k)
+      ∧
+       (#vr.2 < #k) ∧ (#k < #i)) // nr: 7" (useful2)"

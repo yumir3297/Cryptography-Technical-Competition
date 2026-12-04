@@ -1,0 +1,120 @@
+theory AuthorityCurrentnessFinite
+begin
+
+/*
+ * Finite defensive state graph for currentness, not a protocol model. A single
+ * authority identity has one initial version. Version is embedded in the
+ * linear phase facts; no separate self-returning Current token creates cycles. Branches
+ * cover: normal issue/prepare/accept; prepare then update (stale ticket cannot
+ * accept); update then reissue/prepare/accept; and unavailable/recover followed
+ * by reissue/prepare/accept. Versions are abstract fresh atoms.
+ *
+ * Issue and reissue are honest abstract events, not signatures. `sid` is a fresh
+ * ticket identifier; the model does not link a reissued ticket to the same logical
+ * operation. It tests version-currentness across separately issued tickets. The graph omits
+ * wire encoding, roles/credentials, revision/ref identity, derived dependencies,
+ * clocks, SQL/isolation, durability, concurrency beyond serialized authority
+ * transitions, and external effects. Results do not establish protocol
+ * equivalence or security. Finite branch coverage is the stated bound.
+ */
+
+rule Initialize:
+  [ Fr(~aid), Fr(~v0) ]
+  --[ Published(~aid, ~v0), Initialized(~aid) ]->
+  [ Ready(~aid, ~v0) ]
+
+rule Issue:
+  [ Ready(aid, v), Fr(~sid) ]
+  --[ Issued(aid, ~sid, v) ]->
+  [ IssuedTicket(aid, ~sid, v) ]
+
+rule Prepare:
+  [ IssuedTicket(aid, sid, v) ]
+  --[ Prepared(aid, sid, v) ]->
+  [ PreparedInitial(aid, sid, v) ]
+
+rule Accept:
+  [ PreparedInitial(aid, sid, v) ]
+  --[ Accepted(aid, sid, v) ]->
+  [ Finished(aid) ]
+
+rule AcceptReissued:
+  [ PreparedReissued(aid, sid, v) ]
+  --[ Accepted(aid, sid, v) ]->
+  [ Finished(aid) ]
+
+rule UpdateBeforeIssue:
+  [ Ready(aid, old), Fr(~new) ]
+  --[ Updated(aid, old, ~new), Published(aid, ~new) ]->
+  [ UpdatedReady(aid, ~new) ]
+
+rule ReissueAfterUpdate:
+  [ UpdatedReady(aid, v), Fr(~sid) ]
+  --[ Reissued(aid, ~sid, v) ]->
+  [ ReissuedTicket(aid, ~sid, v) ]
+
+rule PrepareReissue:
+  [ ReissuedTicket(aid, sid, v) ]
+  --[ Prepared(aid, sid, v) ]->
+  [ PreparedReissued(aid, sid, v) ]
+
+rule UpdateAfterPrepare:
+  [ PreparedInitial(aid, sid, old), Fr(~new) ]
+  --[ Updated(aid, old, ~new), Published(aid, ~new) ]->
+  [ StaleTicket(aid, sid, old), UpdatedReady(aid, ~new) ]
+
+rule StateUnavailable:
+  [ Ready(aid, v) ]
+  --[ Unavailable(aid, v) ]->
+  [ UnavailableState(aid, v) ]
+
+rule StateRecover:
+  [ UnavailableState(aid, v) ]
+  --[ Recovered(aid, v) ]->
+  [ RecoveredReady(aid, v) ]
+
+rule ReissueAfterRecovery:
+  [ RecoveredReady(aid, v), Fr(~sid) ]
+  --[ Reissued(aid, ~sid, v) ]->
+  [ ReissuedTicket(aid, ~sid, v) ]
+
+lemma fresh_accept_exists:
+  exists-trace
+  "Ex aid sid v #p #a. Prepared(aid,sid,v)@p & Accepted(aid,sid,v)@a & #p < #a"
+
+lemma update_reissue_accept_exists:
+  exists-trace
+  "Ex aid old new sid #u #r #p #a.
+     Updated(aid,old,new)@u & Reissued(aid,sid,new)@r &
+     Prepared(aid,sid,new)@p & Accepted(aid,sid,new)@a &
+     #u < #r & #r < #p & #p < #a"
+
+lemma prepare_update_reissue_accept_exists:
+  exists-trace
+  "Ex aid old new oldsid newsid #p #u #r #p2 #a.
+     Prepared(aid,oldsid,old)@p & Updated(aid,old,new)@u &
+     Reissued(aid,newsid,new)@r & Prepared(aid,newsid,new)@p2 &
+     Accepted(aid,newsid,new)@a & #p < #u & #u < #r & #r < #p2 & #p2 < #a"
+
+lemma recovery_reissue_accept_exists:
+  exists-trace
+  "Ex aid v sid #d #rec #r #p #a.
+     Unavailable(aid,v)@d & Recovered(aid,v)@rec &
+     Reissued(aid,sid,v)@r & Prepared(aid,sid,v)@p & Accepted(aid,sid,v)@a &
+     #d < #rec & #rec < #r & #r < #p & #p < #a"
+
+lemma acceptance_uses_latest_authority_version:
+  "All aid sid v #i. Accepted(aid,sid,v)@i ==>
+     (Ex #j. Published(aid,v)@j & #j < #i &
+       (All old new #k. Updated(aid,old,new)@k ==>
+          not (#j < #k & #k < #i)))"
+
+lemma stale_preparation_cannot_accept_old_version:
+  "All aid sid v #i. StaleTicket(aid,sid,v)@i ==>
+     not (Ex #j. Accepted(aid,sid,v)@j & #i < #j)"
+
+lemma unavailable_recovery_order:
+  "All aid v #i. Recovered(aid,v)@i ==>
+     (Ex #j. Unavailable(aid,v)@j & #j < #i)"
+
+end

@@ -1,0 +1,105 @@
+theory DirectFullCandidate
+begin
+
+/* Candidate transparent slice: authoritative dependency shape is a persistent
+ * fact consumed independently by W.  The required branch has a V-signed
+ * review; the optional branch is an honest no-review issuance.  Wire details,
+ * revocation, clocks, persistence and transaction isolation remain omitted. */
+builtins: signing, hashing
+
+rule Register:
+  [ Fr(~v), Fr(~u), Fr(~h), Fr(~g) ]
+  --> [ !RoleKey('V',~v), !RoleKey('U',~u), !RoleKey('H',~h), !RoleKey('G',~g),
+        !PK('V',pk(~v)), !PK('U',pk(~u)), !PK('H',pk(~h)), !PK('G',pk(~g)) ]
+
+rule V_Required:
+  let c = <~sid,~action>
+      d = <'required',<'task',c>,<'policy',c>>
+      r = <'review','V',c,d>
+  in [ !RoleKey('V',v), Fr(~sid), Fr(~action) ]
+  --[ VRequired(c,d,r) ]->
+  [ !AuthDeps(c,d), Out(<c,d,r,sign(r,v)>) ]
+
+rule V_NoReviewOptional:
+  let c = <~sid,~action>
+      d = <'optional',<'task',c>,<'policy',c>,<'evidence',c>>
+  in [ !RoleKey('V',v), Fr(~sid), Fr(~action) ]
+  --[ VOptionalNoReview(c,d) ]->
+  [ !AuthDeps(c,d), Out(<c,d,'no-review'>) ]
+
+rule U_Required:
+  let a = <'auth','U',c,r,d,h(r)>
+  in [ !RoleKey('U',u), !PK('V',pv), In(<c,d,r,sigV>) ]
+  --[ URequired(c,r,d), Eq(verify(sigV,r,pv),true),
+      Eq(r,<'review','V',c,d>), Eq(a,<'auth','U',c,r,d,h(r)>) ]->
+  [ Out(<c,d,r,sigV,a,sign(a,u)>) ]
+
+rule U_NoReviewOptional:
+  let a = <'auth','U',c,'no-review',d,h(d)>
+  in [ !RoleKey('U',u), In(<c,d,'no-review'>) ]
+  --[ UOptionalNoReview(c,d), Eq(a,<'auth','U',c,'no-review',d,h(d)>) ]->
+  [ Out(<c,d,'no-review',a,sign(a,u)>) ]
+
+rule H_Required:
+  let q = <'request','H',c,r,a,d,h(r)>
+  in [ !RoleKey('H',hsk), In(<c,d,r,sigV,a,sigA>) ]
+  --[ HRequired(c,r,d), Eq(q,<'request','H',c,r,a,d,h(r)>) ]->
+  [ Out(<c,d,r,sigV,a,sigA,q,sign(q,hsk)>) ]
+
+rule H_NoReviewOptional:
+  let q = <'request','H',c,'no-review',a,d,h(d)>
+  in [ !RoleKey('H',hsk), In(<c,d,'no-review',a,sigA>) ]
+  --[ HOptionalNoReview(c,d), Eq(q,<'request','H',c,'no-review',a,d,h(d)>) ]->
+  [ Out(<c,d,'no-review',a,sigA,q,sign(q,hsk)>) ]
+
+rule G_Permit:
+  let p = <'permit','G',c,q,r,d,h(q),h(r)>
+  in [ !RoleKey('G',g), In(<c,d,r,sigV,a,sigA,q,sigQ>) ]
+  --[ GPermit(c,q,r,d), Eq(p,<'permit','G',c,q,r,d,h(q),h(r)>) ]->
+  [ Out(<c,d,r,sigV,a,sigA,q,sigQ,p,sign(p,g)>) ]
+
+rule G_PermitNoReview:
+  let p = <'permit','G',c,q,'no-review',d,h(q),h(d)>
+  in [ !RoleKey('G',g), In(<c,d,'no-review',a,sigA,q,sigQ>) ]
+  --[ GPermitNoReview(c,q,d), Eq(p,<'permit','G',c,q,'no-review',d,h(q),h(d)>) ]->
+  [ Out(<c,d,'no-review',a,sigA,q,sigQ,p,sign(p,g)>) ]
+
+rule W_AcceptsRequired:
+  [ !AuthDeps(c,d), !PK('V',pv), !PK('U',pu), !PK('H',ph), !PK('G',pg),
+    In(<c,d,r,sigV,a,sigA,q,sigQ,p,sigP>) ]
+  --[ WAcceptRequired(c,d,r), Eq(verify(sigV,r,pv),true),
+      Eq(verify(sigA,a,pu),true), Eq(verify(sigQ,q,ph),true),
+      Eq(verify(sigP,p,pg),true), Eq(r,<'review','V',c,d>),
+      Eq(a,<'auth','U',c,r,d,h(r)>),
+      Eq(q,<'request','H',c,r,a,d,h(r)>),
+      Eq(p,<'permit','G',c,q,r,d,h(q),h(r)>) ]-> [ ]
+
+rule W_AcceptsNoReview:
+  [ !AuthDeps(c,d), !PK('U',pu), !PK('H',ph), !PK('G',pg),
+    In(<c,d,'no-review',a,sigA,q,sigQ,p,sigP>) ]
+  --[ WAcceptNoReview(c,d), Eq(verify(sigA,a,pu),true),
+      Eq(verify(sigQ,q,ph),true), Eq(verify(sigP,p,pg),true),
+      Eq(a,<'auth','U',c,'no-review',d,h(d)>),
+      Eq(q,<'request','H',c,'no-review',a,d,h(d)>),
+      Eq(p,<'permit','G',c,q,'no-review',d,h(q),h(d)>) ]-> [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma required_witness:
+  exists-trace
+  "Ex c d r #v #a. VRequired(c,d,r)@v & WAcceptRequired(c,d,r)@a & #v < #a"
+
+lemma optional_no_review_witness:
+  exists-trace
+  "Ex c d #v #a. VOptionalNoReview(c,d)@v & WAcceptNoReview(c,d)@a & #v < #a"
+
+lemma required_acceptance_uses_authority:
+  "All c d r #a. WAcceptRequired(c,d,r)@a ==>
+     (Ex #v. VRequired(c,d,r)@v & #v < #a)"
+
+lemma optional_acceptance_uses_authority:
+  "All c d #a. WAcceptNoReview(c,d)@a ==>
+     (Ex #v. VOptionalNoReview(c,d)@v & #v < #a)"
+
+end
