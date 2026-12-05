@@ -432,3 +432,7 @@ java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 
 ### G6 从真实签名引用恢复依赖列表
 
 从仓库根目录运行 `python research/preprint-20261204/phase1/continuation/exploration/retained_dependency_fields.py`，使用安装竞赛依赖的解释器。统一复验用例为 `g6_retained_dependency_fields`。预期七条完整签名链、14 个配置与 1,408 个子集。[归档结果](evidence/g6/retained-dependency-fields.json)
+
+### G6 真实依赖集合的完整根编码
+
+从仓库根目录用安装竞赛依赖的解释器运行 `python research/preprint-20261204/phase1/continuation/exploration/signed_root_fixture.py`。统一复验用例为 `g6_signed_root_fixture`。应看到 21 个判定相同样本和 7 个根缺失差异。[结果](evidence/g6/signed-root-fixture.json)

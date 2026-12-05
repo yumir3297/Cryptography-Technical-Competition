@@ -498,6 +498,28 @@
       ]
     },
     {
+      "id": "g6_signed_root_fixture",
+      "group": "G6",
+      "argv": [
+        "@python@",
+        "@portfolio@/exploration/signed_root_fixture.py"
+      ],
+      "cwd": "@root@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": [
+        "\"same_result_comparisons\": 21",
+        "\"root_outage_differences\": 7",
+        "\"root_cold_shared_bytes\": 7",
+        "\"root_cold_separate_bytes\": 0",
+        "\"passed\": true"
+      ],
+      "inputs": [
+        "@portfolio@/exploration/signed_root_fixture.py",
+        "@portfolio@/exploration/retained_dependency_fields.py"
+      ]
+    },
+    {
       "id": "g6_retained_dependency_fields",
       "group": "G6",
       "argv": [
