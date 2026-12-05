@@ -494,6 +494,198 @@
       "pinned_checkouts": [{"path": "@AP2_CHECKOUT@", "commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43"}]
     },
     {
+      "id": "tamarin_g4_protected_refs",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=180",
+        "--stop-on-trace=BFS",
+        "--lemma=no_review_accept_exists",
+        "--prove=no_review_accept_exists",
+        "--lemma=required_review_accept_exists",
+        "--prove=required_review_accept_exists",
+        "--lemma=no_review_protected_provenance",
+        "--prove=no_review_protected_provenance",
+        "--lemma=review_protected_provenance",
+        "--prove=review_protected_provenance",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "honest_chain_protected_refs.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 420,
+      "expected_exit": 0,
+      "require": [
+        "All wellformedness checks were successful\\.",
+        "(?m)^  no_review_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  required_review_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  no_review_protected_provenance \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  review_protected_provenance \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/honest_chain_protected_refs.spthy"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/honest_chain_protected_refs.spthy"
+      ]
+    },
+    {
+      "id": "tamarin_g4_integrated_acceptance",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=240",
+        "--stop-on-trace=BFS",
+        "--lemma=no_review_fresh_accept_exists",
+        "--prove=no_review_fresh_accept_exists",
+        "--lemma=required_review_fresh_accept_exists",
+        "--prove=required_review_fresh_accept_exists",
+        "--lemma=fresh_accept_has_ordered_checked_objects",
+        "--prove=fresh_accept_has_ordered_checked_objects",
+        "--lemma=fresh_accept_has_prepared_holder_proof_and_freeze",
+        "--prove=fresh_accept_has_prepared_holder_proof_and_freeze",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "protected_chain_common_w.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 480,
+      "expected_exit": 0,
+      "require": [
+        "All wellformedness checks were successful\\.",
+        "(?m)^  no_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  required_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  fresh_accept_has_ordered_checked_objects \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  fresh_accept_has_prepared_holder_proof_and_freeze \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/protected_chain_common_w.spthy"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/protected_chain_common_w.spthy"
+      ]
+    },
+    {
+      "id": "tamarin_g4_dynamic_authority_prefix",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=240",
+        "--stop-on-trace=BFS",
+        "--prove=no_review_fresh_accept_exists",
+        "--prove=required_review_fresh_accept_exists",
+        "--prove=no_review_accept_has_issued_prefix",
+        "--prove=reviewed_accept_has_issued_prefix",
+        "--prove=prepared_then_authority_revoked_exists",
+        "--prove=prepared_then_authority_unavailable_exists",
+        "--prove=unavailable_authority_precludes_fresh_accept",
+        "--prove=revoked_authority_precludes_fresh_accept",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "protected_chain_current_authority.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 550,
+      "expected_exit": 0,
+      "require": [
+        "All wellformedness checks were successful\\.",
+        "(?m)^  no_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  required_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  unavailable_authority_precludes_fresh_accept \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  revoked_authority_precludes_fresh_accept \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  no_review_accept_has_issued_prefix \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  reviewed_accept_has_issued_prefix \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  prepared_then_authority_revoked_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  prepared_then_authority_unavailable_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/protected_chain_current_authority.spthy"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/protected_chain_current_authority.spthy"
+      ]
+    },
+    {
+      "id": "tamarin_g4_dynamic_authority_currentness",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=240",
+        "--stop-on-trace=BFS",
+        "--prove=fresh_accept_has_ordered_checked_objects",
+        "--prove=fresh_accept_has_prepared_holder_proof_and_freeze",
+        "--prove=accept_after_preparation_and_successor_publication_exists",
+        "--prove=fresh_accept_uses_current_signed_dependency",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "protected_chain_current_authority.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 480,
+      "expected_exit": 0,
+      "require": [
+        "All wellformedness checks were successful\\.",
+        "(?m)^  fresh_accept_has_ordered_checked_objects \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  fresh_accept_has_prepared_holder_proof_and_freeze \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  accept_after_preparation_and_successor_publication_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  fresh_accept_uses_current_signed_dependency \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/protected_chain_current_authority.spthy"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/protected_chain_current_authority.spthy"
+      ]
+    },
+    {
+      "id": "tamarin_g4_scene_dependency_projection",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=60",
+        "--stop-on-trace=BFS",
+        "--prove",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "scene_dependency_projection.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": [
+        "All wellformedness checks were successful\\.",
+        "(?m)^  release_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  quarantine_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  inspect_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  med_order_a_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  med_order_b_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  declaration_and_frozen_projection_match_prior_derivation \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  industrial_review_purpose_follows_route \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$",
+        "(?m)^  medical_review_purpose_is_clinical \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/scene_dependency_projection.spthy"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/scene_dependency_projection.spthy"
+      ]
+    },
+    {
       "id": "tamarin_g4_exact_provenance_selected",
       "group": "G4",
       "argv": ["tamarin-prover", "--quiet", "--quit-on-warning", "--derivcheck-timeout=180", "--stop-on-trace=BFS", "--lemma=no_review_accept_exists", "--prove=no_review_accept_exists", "--lemma=required_review_accept_exists", "--prove=required_review_accept_exists", "--lemma=no_review_exact_provenance", "--prove=no_review_exact_provenance", "--lemma=review_exact_provenance", "--prove=review_exact_provenance", "+RTS", "-N2", "-RTS", "@portfolio@/formal/tamarin/honest_chain_exact_provenance.spthy"],

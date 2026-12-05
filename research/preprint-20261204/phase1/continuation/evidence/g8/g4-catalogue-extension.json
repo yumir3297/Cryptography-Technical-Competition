@@ -1,0 +1,222 @@
+{
+  "archive_overlay": [
+    "scripts/reproduction_checks.json"
+  ],
+  "catalog_sha256": "b961914904b42cc828e3ad1e49e951cfab17602967844c4a18d8e667815f3f23",
+  "checks": [
+    {
+      "end_utc": "2026-12-05T13:02:12.007233Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "tamarin_g4_protected_refs",
+      "model": "formal/tamarin/honest_chain_protected_refs.spthy",
+      "model_sha256": "2ce69b06f311109cc9977f1b8452353be4cd71480182714c16ebbf1a75b5402b",
+      "start_utc": "2026-12-05T12:57:52.315613Z",
+      "status": "PASS",
+      "stderr_sha256": "55d5cb17e5ff1901934e9f7904da11dcf466666a42658672adb211570aa90085",
+      "stdout_sha256": "9256ba63f01dd0a2ccefe13bd79ba7ff091b433840a7f271eb74c67adce52229",
+      "verified_lemmas": [
+        {
+          "id": "no_review_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 8
+        },
+        {
+          "id": "required_review_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 9
+        },
+        {
+          "id": "no_review_protected_provenance",
+          "quantifier": "all-traces",
+          "steps": 8
+        },
+        {
+          "id": "review_protected_provenance",
+          "quantifier": "all-traces",
+          "steps": 9
+        }
+      ]
+    },
+    {
+      "end_utc": "2026-12-05T13:05:18.174074Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "tamarin_g4_integrated_acceptance",
+      "model": "formal/tamarin/protected_chain_common_w.spthy",
+      "model_sha256": "334fb59478f45b287a5c8fe324c83b41b078374158b5b7d5c5d0ad9da01fc16d",
+      "start_utc": "2026-12-05T13:02:12.007717Z",
+      "status": "PASS",
+      "stderr_sha256": "67f0063df06a192dd9459a767a6bb61091a790229fd23fc47efc60474c21e0cc",
+      "stdout_sha256": "9322b74f8c945b749e72c6f7a54f4e7da001a2e7aeff1b74fd3c493ff22e30df",
+      "verified_lemmas": [
+        {
+          "id": "no_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 5
+        },
+        {
+          "id": "required_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 5
+        },
+        {
+          "id": "fresh_accept_has_ordered_checked_objects",
+          "quantifier": "all-traces",
+          "steps": 6
+        },
+        {
+          "id": "fresh_accept_has_prepared_holder_proof_and_freeze",
+          "quantifier": "all-traces",
+          "steps": 4
+        }
+      ]
+    },
+    {
+      "end_utc": "2026-12-05T13:09:06.923188Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "tamarin_g4_dynamic_authority_prefix",
+      "model": "formal/tamarin/protected_chain_current_authority.spthy",
+      "model_sha256": "5889b8cd8d3fc65434c636443c93a322242acb697de1bc4941f78b6b5232068b",
+      "start_utc": "2026-12-05T13:05:18.174586Z",
+      "status": "PASS",
+      "stderr_sha256": "f223c66dc9417843d2283ed9a87aa53bf55527cd553d4664e5f29a2562666e4f",
+      "stdout_sha256": "cce4194f6b7ec4ad72cd013d278f0592b8a3744cc087b39c3c1ae78d212ceb68",
+      "verified_lemmas": [
+        {
+          "id": "no_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 10
+        },
+        {
+          "id": "required_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 10
+        },
+        {
+          "id": "unavailable_authority_precludes_fresh_accept",
+          "quantifier": "all-traces",
+          "steps": 5
+        },
+        {
+          "id": "revoked_authority_precludes_fresh_accept",
+          "quantifier": "all-traces",
+          "steps": 5
+        },
+        {
+          "id": "no_review_accept_has_issued_prefix",
+          "quantifier": "all-traces",
+          "steps": 8
+        },
+        {
+          "id": "reviewed_accept_has_issued_prefix",
+          "quantifier": "all-traces",
+          "steps": 8
+        },
+        {
+          "id": "prepared_then_authority_revoked_exists",
+          "quantifier": "exists-trace",
+          "steps": 12
+        },
+        {
+          "id": "prepared_then_authority_unavailable_exists",
+          "quantifier": "exists-trace",
+          "steps": 12
+        }
+      ]
+    },
+    {
+      "end_utc": "2026-12-05T13:13:24.527466Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "tamarin_g4_dynamic_authority_currentness",
+      "model": "formal/tamarin/protected_chain_current_authority.spthy",
+      "model_sha256": "5889b8cd8d3fc65434c636443c93a322242acb697de1bc4941f78b6b5232068b",
+      "start_utc": "2026-12-05T13:09:06.923704Z",
+      "status": "PASS",
+      "stderr_sha256": "a69888fc9b50874543a7cdadbae8840a4b9131dc1f18893504c2749908682706",
+      "stdout_sha256": "fd522462d3982ca7223d9c56f8b0f98bdd05f7f45ff640ea53e6e9f07f210e88",
+      "verified_lemmas": [
+        {
+          "id": "fresh_accept_has_ordered_checked_objects",
+          "quantifier": "all-traces",
+          "steps": 10
+        },
+        {
+          "id": "fresh_accept_has_prepared_holder_proof_and_freeze",
+          "quantifier": "all-traces",
+          "steps": 4
+        },
+        {
+          "id": "accept_after_preparation_and_successor_publication_exists",
+          "quantifier": "exists-trace",
+          "steps": 15
+        },
+        {
+          "id": "fresh_accept_uses_current_signed_dependency",
+          "quantifier": "all-traces",
+          "steps": 20
+        }
+      ]
+    },
+    {
+      "end_utc": "2026-12-05T13:13:29.466393Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "id": "tamarin_g4_scene_dependency_projection",
+      "model": "formal/tamarin/scene_dependency_projection.spthy",
+      "model_sha256": "f528aaa328323858125fc70ffd5464f7dfb7f8722484bb80bc3dc29060d1918a",
+      "start_utc": "2026-12-05T13:13:24.528030Z",
+      "status": "PASS",
+      "stderr_sha256": "2db2e27ac1c58be0aeb5ea236e37c297cc795b348df51e9a55313a77a0cb12dd",
+      "stdout_sha256": "52a87becabbfc8ca871584b57a46b8cc87f06e6aebf78d28c5431a1fb0e793a2",
+      "verified_lemmas": [
+        {
+          "id": "release_exists",
+          "quantifier": "exists-trace",
+          "steps": 5
+        },
+        {
+          "id": "quarantine_exists",
+          "quantifier": "exists-trace",
+          "steps": 5
+        },
+        {
+          "id": "inspect_exists",
+          "quantifier": "exists-trace",
+          "steps": 5
+        },
+        {
+          "id": "med_order_a_exists",
+          "quantifier": "exists-trace",
+          "steps": 5
+        },
+        {
+          "id": "med_order_b_exists",
+          "quantifier": "exists-trace",
+          "steps": 5
+        },
+        {
+          "id": "declaration_and_frozen_projection_match_prior_derivation",
+          "quantifier": "all-traces",
+          "steps": 7
+        },
+        {
+          "id": "industrial_review_purpose_follows_route",
+          "quantifier": "all-traces",
+          "steps": 20
+        },
+        {
+          "id": "medical_review_purpose_is_clinical",
+          "quantifier": "all-traces",
+          "steps": 4
+        }
+      ]
+    }
+  ],
+  "end_utc": "2026-12-05T13:13:29.466874Z",
+  "git_archive_commit": "fc80690b9eaf3913eb48454399d49dc32bf5c085",
+  "selected_checks": 5,
+  "start_utc": "2026-12-05T12:57:52.315613Z"
+}

@@ -484,3 +484,18 @@ python research/preprint-20261204/phase1/continuation/implementation/acp_authent
 G4 公开网络必需复核见证的 DFS 复查，使用固定 Tamarin 和 Maude，在临时目录中复制 `formal/tamarin/direct_full.spthy` 后按日志命令运行，外层上限为 300 秒。原实验超时，无引理判定。[命令与结果](evidence/g4/direct-network-required-dfs-injective.log)
 
 动态单权威模型的当前 SHA 另有四条引理复验。复制当前 `protected_chain_current_authority.spthy` 到新目录，按日志命令使用 480 秒外层上限，四条选中引理应显示 `verified`。[命令与结果](evidence/g4/protected-chain-current-authority-current-sha.log)
+
+### G4 严格证明的统一入口
+
+以下五个登记用例复验保护对象溯源、固定权威联合接受、动态权威的两个引理批次及 IND/MED 静态投影。复验器逐个复制模型到新目录，要求严格良构通过，并逐项匹配已选引理的量词和 `verified` 判定。动态权威的两个批次读取同一模型文件。日志中的存在见证和全轨迹结果依各自的量词解释。
+
+```sh
+phase1=research/preprint-20261204/phase1/continuation
+python "$phase1/scripts/run_checks.py" \
+  --case tamarin_g4_protected_refs \
+  --case tamarin_g4_integrated_acceptance \
+  --case tamarin_g4_dynamic_authority_prefix \
+  --case tamarin_g4_dynamic_authority_currentness \
+  --case tamarin_g4_scene_dependency_projection \
+  --output "$(mktemp -d)"
+```
