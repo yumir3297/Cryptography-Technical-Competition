@@ -46,3 +46,4 @@
 - G7 的独立业务依赖预期已覆盖三种 PAY 模式、两条 IND 路由和一个 MED 正常案例，六案均与签名 Permit 及实际 COMMIT 匹配。完整故障矩阵及外部对照执行仍待验证。[实现矩阵](implementation/G7_MAPPING.md)
 - G8 的现行清单校验已通过。逐命令复验仍是交付入口，完整自动化与其余闸门的运行证据尚未齐备。[复验说明](REPRODUCE.md)
 - G5 新增同一 IND 账本的共享 POLICY 双接受。两条 COMMIT 分别冻结 revision 1 和 2，且第一条在第二次接受后保持原内容。同一次实验的 C 发布和接受为串行操作，实际事务同时竞争及非原子对照仍待验证。[实测 JSON](evidence/g5-shared-policy-positive.json)
+- G7 补充固定版本 onedoor 3 项与 AP2 SDK 4 项原生测试，以及一项 AP2 精确 Checkout 引用正向重建，均通过。ACP-15 为来源映射，AADP V17 的状态机制在固定参考实现中不具备，论文 AP2-02 案例与部署行为仍未复验。[外部执行与映射](implementation/EXTERNAL_SEMANTIC_MAP.md)

@@ -262,3 +262,12 @@ PYTHONPATH=code/sdk/python PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -vv
   code/sdk/python/ap2/tests/issuer_jwt_hash_tests.py::test_issuer_jwt_hash_chain_without_redaction_verifies \
   code/sdk/python/ap2/tests/constraints_tests.py::test_payment_reference_match
 ```
+
+### G7 AP2 精确 Checkout 引用的正向重建
+
+使用上一节同一 AP2 提交与虚拟环境。在本研究仓库根目录运行，将 `AP2_CHECKOUT` 设为 AP2 源码检出目录，`AP2_PYTHON` 设为其测试虚拟环境内的解释器。程序只输出判定，密钥、令牌和交易数据均为本地样例。预期两条委托链的违例数组为空，商户 Checkout JWT 的摘要与 Open Checkout Mandate 的摘要分别匹配各自的字段。
+
+```sh
+PYTHONPATH="$AP2_CHECKOUT/code/sdk/python" "$AP2_PYTHON" \
+  research/preprint-20261204/phase1/continuation/implementation/ap2_checkout_positive.py
+```
