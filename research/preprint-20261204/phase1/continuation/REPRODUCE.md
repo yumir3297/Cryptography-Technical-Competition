@@ -548,3 +548,16 @@ done
 ```
 
 两个存在性配置应分别仅报告其预设否定谓词 `NoJointWitness` 和 `NoClaimRecoveryWitness` 被违反，退出 12。三个逐操作安全配置应分别搜索 1,449、3,717、3,717 个不同状态并清空队列，退出 0。原三操作安全配置在独立 600 秒外层时限下保留未耗尽的队列和 SIGTERM 记录。[逐项元数据](evidence/g5-dependency-lifecycle.json)
+
+## 结构发现支线的普通权威读取扫描
+
+从仓库根目录用已安装比赛依赖的研究解释器运行。程序建立独立临时账本，执行各 Profile 的正常准备和接受。票据、凭据、记录身份均不进入观测输出。
+
+```sh
+phase1=research/preprint-20261204/phase1/continuation
+observed=$(mktemp)
+python "$phase1/implementation/current_namespace_trace.py" > "$observed"
+cmp "$observed" "$phase1/evidence/discovery/current-namespace-trace.json"
+```
+
+两次运行均退出 0，规范化 JSON 的 SHA-256 为 `7007531cd475e2022f72073e81b1ee1556ccf820d4a2c167cc0b2a4d241efa37`。[特性与证据边界](STRUCTURAL_DISCOVERY.md)

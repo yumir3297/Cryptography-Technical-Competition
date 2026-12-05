@@ -1082,5 +1082,37 @@
     {"case": "AP2-02", "status": "NATIVE_AND_RECONSTRUCTED_POSITIVE_CONTROLS_TESTED", "source_commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43", "native_tests_passed": 4, "reconstructed_positive_tests_passed": 1, "scope": "Verified merchant Checkout JWT, exact checkout hash and payment transaction ID, distinct open-checkout reference, and both SDK holder bindings; the published case and deployment behavior remain unverified", "evidence_paths": ["implementation/EXTERNAL_SEMANTIC_MAP.md", "evidence/g7/external-ap2-native.log", "evidence/g7/external-ap2-checkout-positive.json"]},
     {"case": "ACP-15", "status": "PUBLISHED_SCHEMA_EXAMPLES_TESTED_ORIGINAL_CASE_UNVERIFIED", "evidence_paths": ["LITERATURE.md", "comparison_matrix.csv", "implementation/EXTERNAL_SEMANTIC_MAP.md", "evidence/g7/external-acp-authentication-examples.json"], "source_commit": "7fdd78df677a94dce04c770644b0fbbb1401272b", "scope": "Delegate Authentication 2026-04-17 published examples and schema conformance, including a rejected Wire result example", "passed_examples": 4, "example_conflicts": 2}
   ],
+  "structural_discovery": {
+    "inventory_path": "STRUCTURAL_DISCOVERY.md",
+    "trigger_evidence_paths": [
+      "evidence/g5-dependency-lifecycle.json"
+    ],
+    "candidate": "Observed authority read namespaces versus declared and frozen dependency namespaces",
+    "implementation_baseline": "57ce184544a5e4f721bf6c716ad99826da548012",
+    "starting_research_commit": "26d19c2e1e460da5f50cfd16f0d93bfbb2e9f26e",
+    "probe_path": "implementation/current_namespace_trace.py",
+    "scope": "Three normal fixture acceptances, successful calls to TrustedState.current, namespace granularity",
+    "observed_not_declared": {
+      "PAY-1": [],
+      "IND-DEMO-1": [
+        "EVIDENCE",
+        "IDENTITY",
+        "PACKAGE"
+      ],
+      "MED-DEMO-1": [
+        "EVIDENCE",
+        "IDENTITY"
+      ]
+    },
+    "raw_sha256": "7007531cd475e2022f72073e81b1ee1556ccf820d4a2c167cc0b2a4d241efa37",
+    "independent_rerun": "BYTE_IDENTICAL",
+    "limitations": [
+      "No inference about key-level sets, other read APIs, or fault causality",
+      "No novelty verdict or gate status change"
+    ],
+    "evidence_paths": [
+      "evidence/discovery/current-namespace-trace.json"
+    ]
+  },
   "open_issues": ["Complete symbolic source correspondence and S2–S5 proofs", "Complete atomic state model and trace coverage", "No same-boundary empirical M1/M2 equivalence or minimum-set result", "No full-matrix independent implementation oracle or external case replay"]
 }
