@@ -19,10 +19,18 @@
 
 onedoor 有一条关于 pytest-asyncio 选项未加载的配置警告。选中测试均为同步测试。运行日志包含具体用例、源提交、Python 版本和实装依赖。[AADP 日志](../evidence/g7/external-onedoor-native.log) · [AP2 日志](../evidence/g7/external-ap2-native.log) · [onedoor 作者实现说明](https://datatracker.ietf.org/doc/html/draft-saha-aadp-bound-permit-00#appendix-B) · [AP2 固定源码](https://github.com/google-agentic-commerce/AP2/tree/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/code/sdk/python/ap2)
 
-ACP-15 仍只有来源映射。两份原生测试未运行第三方服务或真实支付，三类案例的完整复验验收仍未完成。三类映射尚无匹配的权威事务边界和成本证据，H3 继续为 `NOT_ESTABLISHED`。G6 的有限集合结果不足以满足 G7 配对性能实验的安全前置条件。
+ACP-15 的原论文案例仍为来源映射，固定版样例对照见下。外部实测均使用本地样例，三类原始案例的完整复验仍未完成。三类映射尚无匹配的权威事务边界和成本证据，H3 继续为 `NOT_ESTABLISHED`。G6 的有限集合结果不足以满足 G7 配对性能实验的安全前置条件。
 
 ## AP2 精确 Checkout 引用的正向对照
 
 使用同一固定 SDK 和临时 P-256 测试密钥。先签发并用商户公钥校验 ES256 Checkout JWT。对完整紧凑 JWT 的 UTF-8 字节计算 SHA-256 base64url，作为 Checkout Mandate 的 `checkout_hash`、闭合 Payment Mandate 的 `transaction_id` 和支付出示的 nonce。对已签 Open Checkout Mandate 另用 SDK 的 SD-JWT 哈希计算条件支付引用。两种引用已分别核对且互不相同。
 
 Checkout 与 Payment 的持有者绑定均用预期受众和 nonce 验证。SDK 在两条链上的检查均返回空违例列表。这提供了 AP2-02 所涉精确对象绑定的正常执行对照，范围限于固定 SDK 和本地重建流程。论文报告的案例与部署行为仍未复验。样例只生成和验证凭证，支付处理方、网络及资金效果不在实验范围。[重建结果](../evidence/g7/external-ap2-checkout-positive.json) · [固定 AP2 Checkout 与 Payment 规范](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/specification.md#payment-mandate) · [固定条件支付引用规范](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/payment_mandate.md#payment-reference)
+
+## ACP 委托认证样例与固定 schema
+
+将 ACP 固定为 `7fdd78df677a94dce04c770644b0fbbb1401272b`，选用 `2026-04-17` 的委托认证 JSON Schema 和同版本公开样例。使用 Python jsonschema 4.26.0 的 Draft 2020-12 验证器。原生一致性脚本仅为 agentic_checkout 和 delegate_payment 分派样例定义，委托认证采用这里显式选择的定义。
+
+创建请求、待处理响应、认证请求和认证成功响应均通过。三个响应样例中的认证会话 ID 一致，创建样例带有 checkout 会话标识。公开的成功检索样例与 schema 自带的成功检索样例均未通过。二者都在 `allOf[0].additionalProperties` 被拒绝，原因是基础响应定义禁止 `authentication_result` 字段，而扩展定义在另一分支声明它。取出的认证结果对象可单独通过 `AuthenticationResult` 定义。固定 schema 与样例均未改动，失败是发布产物内部的符合性观察。
+
+实验只读取公开规范和示例，不涉及处理方、真实支付或 3DS 结果验证。它未复验 ACP-15 的原案例，也未建立 CommonW 与支付处理方的等价边界。H3 仍为 `NOT_ESTABLISHED`。[运行结果](../evidence/g7/external-acp-authentication-examples.json) · [固定 ACP schema](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/7fdd78df677a94dce04c770644b0fbbb1401272b/spec/2026-04-17/json-schema/schema.delegate_authentication.json) · [固定样例](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/7fdd78df677a94dce04c770644b0fbbb1401272b/examples/2026-04-17/examples.delegate_authentication.json)

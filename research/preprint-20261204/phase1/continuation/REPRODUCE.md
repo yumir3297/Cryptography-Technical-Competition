@@ -452,3 +452,11 @@ done
 ### G7 完整签名链的依赖与提交投影矩阵
 
 从仓库根目录运行 `python research/preprint-20261204/phase1/continuation/implementation/accepted_projection_matrix.py`，使用安装竞赛依赖的解释器。统一用例为 `g7_accepted_projection_matrix`。应看到七条接受路径全部通过，46 份原链报文和七份回执通过校验。[结果](evidence/g7/accepted-projection-matrix.json)
+
+### G7 ACP 委托认证的公开样例
+
+将 `ACP_CHECKOUT` 设为干净的 ACP 固定提交 `7fdd78df677a94dce04c770644b0fbbb1401272b` 的本地目录。在仓库根目录，用安装了 jsonschema 4.26.0 的解释器执行下列命令。四份流程样例应匹配，成功检索的公开和内嵌样例预期报告相同的 `additionalProperties` 诊断。统一用例名为 `g7_external_acp_authentication_examples`。
+
+```sh
+python research/preprint-20261204/phase1/continuation/implementation/acp_authentication_examples.py "$ACP_CHECKOUT"
+```

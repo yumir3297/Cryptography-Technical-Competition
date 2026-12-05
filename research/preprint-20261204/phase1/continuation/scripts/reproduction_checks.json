@@ -299,6 +299,34 @@
       ]
     },
     {
+      "id": "g7_external_acp_authentication_examples",
+      "group": "G7",
+      "argv": [
+        "@python@",
+        "@portfolio@/implementation/acp_authentication_examples.py",
+        "@ACP_CHECKOUT@"
+      ],
+      "cwd": "@root@",
+      "timeout": 30,
+      "expected_exit": 0,
+      "require": [
+        "\"matched_examples\": 4",
+        "\"retrieval_conflict_observed\": true",
+        "\"embedded_retrieval_conflict_observed\": true",
+        "\"passed\": true"
+      ],
+      "pinned_checkouts": [
+        {
+          "path": "@ACP_CHECKOUT@",
+          "commit": "7fdd78df677a94dce04c770644b0fbbb1401272b"
+        }
+      ],
+      "inputs": [
+        "@portfolio@/implementation/acp_authentication_examples.py"
+      ],
+      "stdout_equal_file": "@portfolio@/evidence/g7/external-acp-authentication-examples.json"
+    },
+    {
       "id": "g7_accepted_projection_matrix",
       "group": "G7",
       "argv": [
