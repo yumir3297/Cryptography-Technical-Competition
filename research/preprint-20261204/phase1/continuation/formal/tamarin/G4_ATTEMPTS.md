@@ -59,3 +59,9 @@
 在未修改的 `direct_full.spthy` 上运行 `tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --lemma=required_witness --prove=required_witness --stop-on-trace=BFS +RTS -N2 -RTS formal/tamarin/direct_full.spthy`。外层设定 600 秒，工具实际记录 756.24 秒并因外层信号退出 142。会话在运行期间曾中断，本次没有证据将实际墙钟与配置上限的差异归因于具体组件。推导检查和 sources saturation 完成，搜索到深度 17，结束前没有引理摘要，状态仍为 `INCONCLUSIVE`。
 
 草案的可选分支仍签发 V Review，接收规则的依赖来自输入，且应用的版本、时间和数据库边界未纳入。即使必需分支找到见证，也仅能说明该草案语义中的可达路径。[原始运行日志](../../evidence/g4/direct-network-required-budget.log)
+
+## 报文引用修订后的诚实路径
+
+`honest_chain_wire_witness.spthy` 保留 IssueRequest 的签名校验，并依照实现去掉 Permit 对 IssueRequest 的直接引用。Challenge 绑定 Permit、QR、会话和 nonce，CommitProof 绑定 Permit、Challenge、attempt、会话和 nonce。两个存在引理分别运行，单次外层时限 600 秒，使用 `--quiet --quit-on-warning --derivcheck-timeout=180 --lemma=<引理> --prove=<引理> --stop-on-trace=BFS +RTS -N2 -RTS`。推导和良构检查均通过。必需复核和无需复核两条路径分别在 8 步和 7 步得到见证，墙钟时间为 51.73 秒和 35.08 秒，两次都退出 0。
+
+模型终点是抽象的 `AUTHORIZED_GUARD`，阶段以私有状态交接，哈希引用省略实际保护头部，业务依赖由模型给定。两个见证仅建立该模型的诚实路径可达性。公开网络、真实 CommonW 事务与 S1–S5 仍待验证。本轮只选取了两个存在引理。[有复核](../../evidence/g4/honest-chain-wire-required_review_accept_exists.log) · [无复核](../../evidence/g4/honest-chain-wire-no_review_accept_exists.log)

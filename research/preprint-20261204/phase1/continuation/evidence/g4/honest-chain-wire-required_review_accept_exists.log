@@ -1,0 +1,173 @@
+bff522664acb5c374f3c47663c1b9fce00ddff52fcd0772efaf12285d83413b5  research/preprint-20261204/phase1/continuation/formal/tamarin/honest_chain_wire_witness.spthy
+exit_status=0
+raw_output_sha256=054cd0fd2c93f4dbb873d8a8e42ae08c89c2ac4daf9199b4c2c5aa104c913ea1
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory HonestChainWireWitness] Theory loaded
+[Theory HonestChainWireWitness] Theory translated
+[Theory HonestChainWireWitness] Derivation checks started
+[Theory HonestChainWireWitness] Derivation checks ended
+[Theory HonestChainWireWitness] Theory closed
+searching for attacks at depth: 1
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+searching for attacks at depth: 2
+lemma required_review_accept_exists:
+  exists-trace "∃ ctx #i. AcceptedWithReview( ctx ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ ctx #i. (AcceptedWithReview( ctx ) @ #i)"
+*/
+simplify
+solve( ReviewProof( ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>), msgDeps,
+                    basisDeps, <'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>,
+                    sign(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>, x),
+                    <'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                    sign(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                         x.1),
+                    <'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                     h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                    sign(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                          h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                         x.2),
+                    <'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                     h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                    sign(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                          h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                         x.3),
+                    attempt,
+                    <'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                     attempt>,
+                    sign(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                          attempt>,
+                         x.2),
+                    session, nonce,
+                    <'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                     h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        attempt>),
+                     session, nonce>,
+                    sign(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                          h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             attempt>),
+                          session, nonce>,
+                         x.4),
+                    <'CommitProof', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                     h(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                 h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           attempt>),
+                        session, nonce>),
+                     attempt, session, nonce>,
+                    sign(<'CommitProof', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                          h(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                      h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                attempt>),
+                             session, nonce>),
+                          attempt, session, nonce>,
+                         x.2)
+       ) ▶₀ #i )
+  case H_ProvesWithReview
+  solve( !Pub( 'V', pk(~skV) ) ▶₁ #i )
+    case RegisterHonestKeys
+    solve( !Pub( 'U', pk(~skU) ) ▶₂ #i )
+      case RegisterHonestKeys
+      solve( !Pub( 'H', pk(~skH) ) ▶₃ #i )
+        case RegisterHonestKeys
+        solve( !Pub( 'G', pk(~skG) ) ▶₄ #i )
+          case RegisterHonestKeys
+          solve( !Pub( 'X', pk(~skX) ) ▶₅ #i )
+            case RegisterHonestKeys
+            SOLVED // trace found
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: honest_chain_wire_witness.spthy
+
+  processing time: 51.69s
+
+  no_review_accept_exists (exists-trace): analysis incomplete (1 steps)
+  required_review_accept_exists (exists-trace): verified (8 steps)
+  no_review_accept_has_honest_start (all-traces): analysis incomplete (1 steps)
+  review_accept_has_honest_v_review (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
+real 51.73
+user 64.04
+sys 1.24
