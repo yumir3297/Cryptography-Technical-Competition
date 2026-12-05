@@ -11,7 +11,7 @@ python "$phase1/scripts/run_checks.py" --group manifest --case baseline_relation
   --output "$(mktemp -d)"
 ```
 
-运行全部已登记项时，须预先配置 PATH 上的 Node、Tamarin、Maude、Java，以及固定的 `TLA_JAR`。外部测试使用各自固定 Git 提交与隔离 Python 环境，分别通过 `AP2_CHECKOUT`、`AP2_PYTHON`、`ONEDOOR_CHECKOUT`、`ONEDOOR_PYTHON` 指定。依赖版本和独立命令见下文及环境记录。
+运行全部已登记项时，须预先配置 PATH 上的 Node、Tamarin、Maude、Java，以及固定的 `TLA_JAR`。外部测试使用各自固定 Git 提交与隔离 Python 环境，分别通过 `AP2_CHECKOUT`、`AP2_PYTHON`、`ONEDOOR_CHECKOUT`、`ONEDOOR_PYTHON` 指定。ACP 公开样例校验需要 `ACP_CHECKOUT` 的干净检出。依赖版本和独立命令见下文及环境记录。
 
 ```sh
 python "$phase1/scripts/run_checks.py" --all --output "$(mktemp -d)"
