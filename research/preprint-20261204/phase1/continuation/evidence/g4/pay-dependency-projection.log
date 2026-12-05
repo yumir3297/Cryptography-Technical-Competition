@@ -1,0 +1,26 @@
+Model: formal/tamarin/pay_dependency_projection.spthy
+Model SHA-256: 52fb03c3a73fca1da937d23dedf0dbf6ba75166633c4b748ffcfc043613206fd
+Initial rejected model SHA-256: e20c69fadf8ca7327cd5f463d1dbc721d868e6983b93e7b6f1a5803aee465d6a
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Outer timeout: 180 seconds
+Tamarin exit: 0
+Initial Tamarin exit: 1 (unguarded existential time variable)
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=60 --stop-on-trace=BFS --prove +RTS -N2 -RTS pay_dependency_projection.spthy
+CommonW control: g7_pay_dependency_oracle PASS; output byte-identical to evidence/g7/pay-dependency-oracle.json
+
+/* All wellformedness checks were successful. */
+summary of summaries:
+
+analyzed: pay_dependency_projection.spthy
+
+  processing time: 3.31s
+
+  clear_exists (exists-trace): verified (8 steps)
+  flag_exists (exists-trace): verified (8 steps)
+  insufficient_exists (exists-trace): verified (8 steps)
+  nonempty_source_reaches_both_projections (exists-trace): verified (6 steps)
+  signed_and_frozen_projections_match_authority (all-traces): verified (8 steps)
+  checked_purpose_matches_risk_outcome (all-traces): verified (8 steps)
+  required_purpose_has_matching_review_signature (all-traces): verified (8 steps)
+
+==============================================================================

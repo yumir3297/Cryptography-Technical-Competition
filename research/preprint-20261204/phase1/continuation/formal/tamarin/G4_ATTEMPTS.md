@@ -139,3 +139,11 @@
 投影以适用的 POLICY、TASK、UNIT 或 ENCOUNTER、BEHAVIOR 及参与方的 KEY 和 ROLE 为输入。READER 作为独立资格。IND 的 INSPECT 增加 V 及其资格并要求 QUALITY_REVIEW。RELEASE 和 QUARANTINE 不需要复核。MED 的两个模板都要求临床复核并增加 V 的资格。路线、模板和角色来自 `competition/support/scene_contract.py:11–30`，派生和去重见 `competition/profiles/scene_bindings.py:47–77` 和 `competition/support/scene_base.py:30–38`，签名链声明与权威结果的比较见 `competition/core/authorization.py:48–73`。
 
 五条正常路径均可达。签名 Permit 的依赖及复核用途声明与较早的派生事件一致，也等于冻结投影。两条路线和用途约束引理均通过。模型采用预置、有效且已经认证的权威快照，签发和核验读取同一份投影。每个资格分量抽象一条完整依赖，别名的密钥和主体互异，排序与去重由符号项结构代表。模型只表示 Permit 的签名，复核用途作为独立的投影标签，与实际校验 Review 报文用途相对应。证据、身份和决策包的传递校验、PAY 规则、动态撤销、真实 CommonW 事务和公开网络仍需覆盖。结论保留为 S3 的局部符号证据。[摘要](../../evidence/g4/scene-dependency-projection.log) · [原始输出](../../evidence/g4/scene-dependency-projection.raw.log.gz)
+
+## PAY 报文与 Basis 依赖投影
+
+PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归入基础投影。在报文投影中加入 G、X、U 的资格，FLAG 和 INSUFFICIENT 还加入 V 的资格。两种投影都纳入同一份已核验的来源依赖贡献。三种风险结果映射到无复核、ANOMALY 和 LOW_EVIDENCE。模型分别验证 Review 签名及 Permit 签名，并将 Permit 的依赖声明与 Basis 投影分别对照权威投影。依据是 `competition/support/pay_records.py:153–172`、`competition/support/pay_dependencies.py:97–139` 和 `competition/profiles/authorization_pay.py:111–147`。
+
+严格良构通过，四条可达性引理和三条全轨迹引理获验证。可达性包含三种模式和非空来源贡献进入两个投影。全轨迹检查匹配的已签报文投影、Basis 摘要与冻结的报文投影，检查复核用途与风险结果一致，并要求需复核的路径具有较早签发的对应 Review 引用。既有 CommonW 正向对照重跑成功，输出逐字节等于归档结果。CLEAR 的实际依赖数为 15，FLAG 和 INSUFFICIENT 各为 17。[引理摘要](../../evidence/g4/pay-dependency-projection.log) · [原始工具输出](../../evidence/g4/pay-dependency-projection.raw.log.gz) · [实现对照](../../evidence/g7/pay-dependency-oracle.json)
+
+风险分类作为权威输入，未在符号模型中展开历史过滤、整数阈值和排序。来源依赖抽象为已经校验、当前且 disjoint 的规范化贡献。依赖重合、冲突和传递闭包、动态状态、完整签名链及公开网络不在此模型内。故完整 S3 仍为 `INCONCLUSIVE`。初稿有一个存在量词的时间变量未受事件守卫，严格检查退出 1。修订将事件移到析取外，并加强了已签 Review 事件与实际引用的对应。[初稿](../../evidence/g4/pay-dependency-projection-initial.spthy.gz) · [初稿诊断](../../evidence/g4/pay-dependency-projection-initial.raw.log.gz)

@@ -1,0 +1,139 @@
+theory PayDependencyProjection
+begin
+
+builtins: hashing, signing
+
+/*
+ * Static eligible PAY snapshots. The upstream risk computation supplies one
+ * of its three outcomes. Business components represent POLICY, TASK, ORDER,
+ * EXPERIENCE and BEHAVIOR; credentials represent key/role pairs. Eligible
+ * source contributions represent already verified, current, disjoint
+ * dependencies after the implementation's closure and canonical deduplication.
+ * Source authentication, overlap handling and dynamic authority are assumptions.
+ */
+
+rule PublishSnapshot:
+  let business = <~policy,~task,~order,~experience,~behavior>
+      base = <business,<'H',~holder>,<'E',~source>>
+      additional = <<'G',~gateway>,<'X',~executor>,<'U',~authorizer>>
+  in [ Fr(~operation), Fr(~policy), Fr(~task), Fr(~order), Fr(~experience),
+       Fr(~behavior), Fr(~holder), Fr(~source), Fr(~gateway), Fr(~executor),
+       Fr(~authorizer), Fr(~reviewer) ]
+  -->
+  [ Snapshot(~operation,base,additional,~reviewer) ]
+
+rule NoAdditionalSourceDependencies:
+  [ Snapshot(op,base,additional,reviewer) ]
+  -->
+  [ Eligible(op,base,additional,reviewer,'empty') ]
+
+rule VerifiedSourceDependencies:
+  [ Snapshot(op,base,additional,reviewer), Fr(~contribution) ]
+  --[ SourceContribution(op,~contribution) ]->
+  [ Eligible(op,base,additional,reviewer,~contribution) ]
+
+rule DeriveClear:
+  let message_deps = <base,additional,source>
+      basis_deps = <base,source>
+  in [ Eligible(op,base,additional,reviewer,source) ]
+  --[ RiskEvaluated(op,'CLEAR'), Derived(op,message_deps,basis_deps,'NONE') ]->
+  [ !Projection(op,message_deps,basis_deps,'NONE'),
+    ReviewSatisfied(op,'NONE','no_reviews') ]
+
+rule DeriveFlag:
+  let message_deps = <base,additional,<'V',reviewer>,source>
+      basis_deps = <base,source>
+  in [ Eligible(op,base,additional,reviewer,source) ]
+  --[ RiskEvaluated(op,'FLAG'), Derived(op,message_deps,basis_deps,'ANOMALY') ]->
+  [ !Projection(op,message_deps,basis_deps,'ANOMALY'),
+    ReviewRequired(op,'ANOMALY') ]
+
+rule DeriveInsufficient:
+  let message_deps = <base,additional,<'V',reviewer>,source>
+      basis_deps = <base,source>
+  in [ Eligible(op,base,additional,reviewer,source) ]
+  --[ RiskEvaluated(op,'INSUFFICIENT'), Derived(op,message_deps,basis_deps,'LOW_EVIDENCE') ]->
+  [ !Projection(op,message_deps,basis_deps,'LOW_EVIDENCE'),
+    ReviewRequired(op,'LOW_EVIDENCE') ]
+
+rule RegisterHonestKeys:
+  [ Fr(~v), Fr(~g) ]
+  -->
+  [ !ReviewerKey(~v), !ReviewerPublic(pk(~v)),
+    !GatewayKey(~g), !GatewayPublic(pk(~g)) ]
+
+rule SignRequiredReview:
+  let binding = <<'PAY-1','Review','V'>,<op,purpose,deps,basis>>
+  in [ ReviewRequired(op,purpose), !Projection(op,deps,basis,purpose), !ReviewerKey(sk) ]
+  --[ SignedReview(op,purpose,h(<'ZJJ-OBJ-v1',binding>)) ]->
+  [ ReviewPacket(op,purpose,deps,basis,sign(<'ZJJ-SIG-v1',binding>,sk)) ]
+
+rule VerifyRequiredReview:
+  let binding = <<'PAY-1','Review','V'>,<op,purpose,deps,basis>>
+  in [ ReviewPacket(op,purpose,deps,basis,sig), !ReviewerPublic(pub),
+       !Projection(op,deps,basis,purpose) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',binding>,pub),true) ]->
+  [ ReviewSatisfied(op,purpose,h(<'ZJJ-OBJ-v1',binding>)) ]
+
+rule SignPermit:
+  let basis_ref = h(<'ZJJ-RECORD-v1','BASIS',op,basis>)
+      binding = <<'PAY-1','Permit','G'>,<op,deps,basis_ref,review>>
+  in [ ReviewSatisfied(op,purpose,review), !Projection(op,deps,basis,purpose), !GatewayKey(sk) ]
+  --[ SignedPermit(op,deps,basis_ref,review) ]->
+  [ PermitPacket(op,deps,basis,review,purpose,sign(<'ZJJ-SIG-v1',binding>,sk)) ]
+
+rule CheckAndFreeze:
+  let basis_ref = h(<'ZJJ-RECORD-v1','BASIS',op,submitted_basis>)
+      binding = <<'PAY-1','Permit','G'>,<op,declared,basis_ref,review>>
+  in [ PermitPacket(op,declared,submitted_basis,review,purpose,sig),
+       !Projection(op,required,current_basis,required_purpose), !GatewayPublic(pub) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',binding>,pub),true),
+      Eq(declared,required), Eq(submitted_basis,current_basis), Eq(purpose,required_purpose),
+      Checked(op,declared,submitted_basis,review,purpose),
+      FrozenProjection(op,required) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma clear_exists:
+  exists-trace
+  "Ex op deps basis #i. Checked(op,deps,basis,'no_reviews','NONE')@i"
+
+lemma flag_exists:
+  exists-trace
+  "Ex op deps basis review #i. Checked(op,deps,basis,review,'ANOMALY')@i"
+
+lemma insufficient_exists:
+  exists-trace
+  "Ex op deps basis review #i. Checked(op,deps,basis,review,'LOW_EVIDENCE')@i"
+
+lemma nonempty_source_reaches_both_projections:
+  exists-trace
+  "Ex op base additional reviewer source review #s #i.
+     SourceContribution(op,source)@s
+     & Checked(op,<base,additional,<'V',reviewer>,source>,<base,source>,review,'ANOMALY')@i
+     & #s < #i"
+
+lemma signed_and_frozen_projections_match_authority:
+  "All op deps basis review purpose #a. Checked(op,deps,basis,review,purpose)@a ==>
+     (Ex #d #s.
+        Derived(op,deps,basis,purpose)@d
+        & SignedPermit(op,deps,h(<'ZJJ-RECORD-v1','BASIS',op,basis>),review)@s
+        & FrozenProjection(op,deps)@a & #d < #s & #s < #a)"
+
+lemma checked_purpose_matches_risk_outcome:
+  "All op deps basis review purpose #a. Checked(op,deps,basis,review,purpose)@a ==>
+     (Ex mode #d. RiskEvaluated(op,mode)@d & #d < #a &
+        ((purpose = 'NONE' & review = 'no_reviews' & mode = 'CLEAR')
+          | (purpose = 'ANOMALY' & mode = 'FLAG')
+          | (purpose = 'LOW_EVIDENCE' & mode = 'INSUFFICIENT')))"
+
+lemma required_purpose_has_matching_review_signature:
+  "All op deps basis review purpose #a.
+     Checked(op,deps,basis,review,purpose)@a & not (purpose = 'NONE') ==>
+       (Ex #r #p. SignedReview(op,purpose,review)@r
+          & SignedPermit(op,deps,h(<'ZJJ-RECORD-v1','BASIS',op,basis>),review)@p
+          & #r < #p & #p < #a)"
+
+end

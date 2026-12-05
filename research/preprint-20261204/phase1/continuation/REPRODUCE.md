@@ -385,3 +385,7 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 ### G4 IND/MED 静态依赖投影
 
 复制 `formal/tamarin/scene_dependency_projection.spthy` 到新的临时目录，按日志中的命令用固定 Tamarin 和 Maude 运行，外层上限为 180 秒。预期五条存在引理及三条全轨迹引理全部显示 `verified`。[复验命令与结果](evidence/g4/scene-dependency-projection.log)
+
+### G4 PAY 报文与 Basis 依赖投影
+
+使用固定的 Tamarin 和 Maude，将 `formal/tamarin/pay_dependency_projection.spthy` 复制到新目录。按日志中的命令运行，外层上限为 180 秒。预期四条存在引理和三条全轨迹引理显示 `verified`。统一复验用例为 `tamarin_g4_pay_dependency_projection`。实现正向对照可用 `g7_pay_dependency_oracle` 复跑。[命令与结果](evidence/g4/pay-dependency-projection.log)

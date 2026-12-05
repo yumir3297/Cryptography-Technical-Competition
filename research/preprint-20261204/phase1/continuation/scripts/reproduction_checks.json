@@ -245,6 +245,40 @@
       "require": ["passed\\W*:\\s*true", "PAY-1", "IND-DEMO-1", "MED-DEMO-1", "outbox", "no_effect"]
     },
     {
+      "id": "tamarin_g4_pay_dependency_projection",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=60",
+        "--stop-on-trace=BFS",
+        "--prove",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "pay_dependency_projection.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/pay_dependency_projection.spthy"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/pay_dependency_projection.spthy"
+      ],
+      "require": [
+        "(?m)^  clear_exists \\(exists-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  flag_exists \\(exists-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  insufficient_exists \\(exists-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  nonempty_source_reaches_both_projections \\(exists-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  signed_and_frozen_projections_match_authority \\(all-traces\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  checked_purpose_matches_risk_outcome \\(all-traces\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  required_purpose_has_matching_review_signature \\(all-traces\\): verified \\(\\d+ steps\\)$"
+      ]
+    },
+    {
       "id": "g7_pay_dependency_oracle",
       "group": "G7",
       "argv": ["@python@", "@portfolio@/implementation/pay_dependency_oracle.py"],
