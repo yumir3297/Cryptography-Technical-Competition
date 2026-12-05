@@ -503,6 +503,63 @@
       ]
     },
     {
+      "model_id": "ProtectedChainCommonWPublicIngress",
+      "model_path": "formal/tamarin/protected_chain_common_w_public_ingress.spthy",
+      "model_sha256": "753059260f283022a01b1c8ca332a9a4d4cde16d72dc82598e5f00164f4ca979",
+      "scope": "Protected two-branch signing chain with only the final application holder claim and signature sent through the public network",
+      "wall_target_seconds": 600,
+      "wall_actual_seconds": 639.25,
+      "exit": 130,
+      "termination": "manual SIGINT",
+      "evidence_paths": [
+        "evidence/g4/integrated-public-ingress-bfs.log",
+        "evidence/g4/integrated-public-ingress-bfs.raw.log.gz",
+        "evidence/g4/integrated-public-ingress-positive-controls.log"
+      ],
+      "lemmas": [
+        {
+          "id": "no_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "reason": "No lemma summary before interruption",
+          "evidence_paths": [
+            "evidence/g4/integrated-public-ingress-bfs.log",
+            "evidence/g4/integrated-public-ingress-bfs.raw.log.gz"
+          ]
+        },
+        {
+          "id": "required_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "reason": "No lemma summary before interruption",
+          "evidence_paths": [
+            "evidence/g4/integrated-public-ingress-bfs.log",
+            "evidence/g4/integrated-public-ingress-bfs.raw.log.gz"
+          ]
+        },
+        {
+          "id": "fresh_accept_has_ordered_checked_objects",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "No lemma summary before interruption",
+          "evidence_paths": [
+            "evidence/g4/integrated-public-ingress-bfs.log",
+            "evidence/g4/integrated-public-ingress-bfs.raw.log.gz"
+          ]
+        },
+        {
+          "id": "fresh_accept_has_prepared_holder_proof_and_freeze",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "No lemma summary before interruption",
+          "evidence_paths": [
+            "evidence/g4/integrated-public-ingress-bfs.log",
+            "evidence/g4/integrated-public-ingress-bfs.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    {
       "model_id": "CommonWAcceptancePublicIngress",
       "model_path": "formal/tamarin/common_w_acceptance_public_ingress.spthy",
       "model_sha256": "3c7921bb78fae199eff33a3925955be4d4ed25663a601ed6f751dddc3fc3422b",

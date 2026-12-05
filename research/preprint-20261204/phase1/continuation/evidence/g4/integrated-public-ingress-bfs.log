@@ -1,0 +1,12 @@
+Pinned tools: Tamarin 1.12.0; Maude 3.5.1.
+Command in fresh scratch: /usr/bin/time -p tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=240 --stop-on-trace=BFS --lemma=no_review_fresh_accept_exists --prove=no_review_fresh_accept_exists --lemma=required_review_fresh_accept_exists --prove=required_review_fresh_accept_exists --lemma=fresh_accept_has_ordered_checked_objects --prove=fresh_accept_has_ordered_checked_objects --lemma=fresh_accept_has_prepared_holder_proof_and_freeze --prove=fresh_accept_has_prepared_holder_proof_and_freeze +RTS -N2 -RTS protected_chain_common_w_public_ingress.spthy
+Model SHA-256: 753059260f283022a01b1c8ca332a9a4d4cde16d72dc82598e5f00164f4ca979
+Raw output SHA-256: ca490db7a4a0e2956be6e6feae82bae7d226bfac0671859de8d61aa188a1ec1d
+Wall target: 600 seconds. Manual SIGINT, exit 130. Actual wall: 639.25 seconds.
+Derivation checks ended, theory closed and sources saturation completed.
+Last logged search depth: 4. No final lemma summary. Peak RSS was not captured.
+
+no_review_fresh_accept_exists (exists-trace): INCONCLUSIVE
+required_review_fresh_accept_exists (exists-trace): INCONCLUSIVE
+fresh_accept_has_ordered_checked_objects (all-traces): INCONCLUSIVE
+fresh_accept_has_prepared_holder_proof_and_freeze (all-traces): INCONCLUSIVE

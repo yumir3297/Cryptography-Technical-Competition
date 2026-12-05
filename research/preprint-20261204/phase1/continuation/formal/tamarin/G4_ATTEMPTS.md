@@ -167,3 +167,9 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 在固定单依赖、一次权威变化的事务边界模型中，把 H 的接受声明和签名从私有事实改为公开 `Out/In`。事务仍消费对应的私有待接受状态，核对声明绑定及注册 H 密钥的 `COMP-APP-ACCEPT-v1` 签名。九条原引理及全局限制保持一致。严格检查通过，两次运行均验证了四条可达性引理和五条全轨迹引理。独立复跑耗时 7.97 秒，其中正常接受、发布后重新签发接受及匹配持有者证明的步数分别为 16、23、6。模型 SHA-256、完整命令及逐条结果见日志。[模型](common_w_acceptance_public_ingress.spthy) · [摘要](../../evidence/g4/common-w-acceptance-public-ingress.log) · [原始日志](../../evidence/g4/common-w-acceptance-public-ingress.raw.log.gz)
 
 源码在 `competition/core/common_w.py` 的 `challenge_accept` 与 `_accept_auth` 绑定 profile、scope、operation ID、ticket 和 nonce，并在接受事务中核验身份签名和消费 nonce。模型以含权威标识的抽象上下文表示该绑定。生产实现三个 Profile 的正常接受及本机 HTTP 续期后接受均通过现有正向回归。模型覆盖签名接受证明的网络提交以及单依赖当前性，范围仍受私有上游签发、私有挑战和单次状态变化限制。真实解析、期限、重新执行 Guard 和提交后的恢复仍待统一覆盖。[实现回归](../../evidence/g4/public-ingress-positive-controls.log)
+
+## 双分支签名链的公开接受入口
+
+以 `protected_chain_common_w.spthy` 为基线，仅把最终持有者提交的声明与签名改为 `Out/In`。有复核和无复核的上游签名链、私有待接受状态、签名验证、全局限制及全部引理均经语义差异检查。相对独立单依赖实验，这一变体保留完整的两条私有上游签名路径及受保护对象溯源。接受规则使用准备时保留的 H 公钥和待接受状态重建声明。实现另在接受事务中检查有效期、现行资格和完整 Guard。
+
+严格运行完成推导及来源饱和。四引理广度优先搜索最后报告深度 4，未输出引理判定。预定 600 秒，实际 639.25 秒时由 SIGINT 结束，退出 130。两条可达性和两条溯源引理均记为 `INCONCLUSIVE`。原私有版的四条已验证结果及单依赖公开入口的九条已验证结果各自保留。真实实现的执行、查询与单次结算，以及认证查询无执行回归均通过。[模型](protected_chain_common_w_public_ingress.spthy) · [摘要](../../evidence/g4/integrated-public-ingress-bfs.log) · [原始输出](../../evidence/g4/integrated-public-ingress-bfs.raw.log.gz) · [实现回归](../../evidence/g4/integrated-public-ingress-positive-controls.log)

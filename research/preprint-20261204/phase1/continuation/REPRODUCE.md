@@ -518,3 +518,5 @@ python3.13 "$phase1/scripts/index_reproduction.py" "$checkout" "$phase1" "$batch
 ```sh
 tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=45 --prove +RTS -N1 -RTS common_w_acceptance_public_ingress.spthy
 ```
+
+双分支版本使用独立 scratch 中的 `formal/tamarin/protected_chain_common_w_public_ingress.spthy` 副本。四条引理的原始命令、模型摘要和实际中止时间见对应日志。复跑时可用外层子进程超时执行预算，并保留信号、已输出引理以及完整输出。[双分支尝试](evidence/g4/integrated-public-ingress-bfs.log)
