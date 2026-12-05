@@ -62,3 +62,18 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 | MED | CLINICAL_REVIEW | 21 / 21 / 21 | COMMITTED |
 
 三案的精确集合及复核用途均匹配，工具效果计数均为零。该证据覆盖所选正常语料，异常权威状态和完整测试矩阵仍待验证。[结果 JSON](../evidence/g7/scene-dependency-oracle.json)
+
+## 应用请求边界的重新准备
+
+`RequestBoundW` 在 prepare 和 accept 时检查当前应用提交。请求存储的 `SHORT_FIELDS` 只有 ChallengeRequest、Challenge 与 CommitProof。已冻结请求的替换要求其他字段全部相等，其中包括 Basis、Authorization、IssueRequest、Permit 及其权威依赖。该入口能更新同一操作的短链。政策变化所需的长链重新签发要经过新请求分配。这个源码约束是 G5 同操作重新准备模型与生产应用路径映射时的一项边界。[请求存储](../../../../../competition/application/request_store.py) · [请求绑定入口](../../../../../competition/application/request_bound_w.py)
+
+使用冻结版本的真实测试夹具复跑了两个既有用例。短链过期后，经重新签发可以用原 Permit 提交。已接受操作走正式重试入口时仍返回原冻结回执核心。这两个用例均通过。[既有续签与恢复测试日志](../evidence/g7/request-bound-renewal-baseline.log)
+
+新增两条在独立临时账本中的正向路径。使用现有签名 broker、`TrustedActionResolver`、可信编排入口和 `RequestBoundW`。
+
+| 路径 | 运行结果 |
+| --- | --- |
+| 同操作短链续签 | 提交版本由 1 变为 2，保留全部非短链字段和原操作标识。替换前已有准备 ticket，替换后取得不同的 ticket。最终一次接受，零效果。 |
+| POLICY 与 TASK 更新后分配新操作 | 先准备旧操作，再通过 C 发布 POLICY 版本 2 和绑定该 POLICY 的 TASK 版本 2。为同一业务单元按新请求分配不同操作标识。新操作一次接受，COMMIT 绑定真实 POLICY 和 TASK 版本与引用。旧请求保持冻结，工具调用、attempt 及结算均为零。 |
+
+这两条独立路径分别覆盖应用支持的短链替换及权威更新后从新请求重新签发。前者保留原长期授权，后者使用不同的操作标识。G5 模型中同标识且替换长期授权的抽象路径仍缺生产等价见证。同时竞争和跨场景矩阵仍待验证。实验初稿报告两项夹具障碍，修订后两案均通过。[复验命令](../REPRODUCE.md) · [最终结果](../evidence/g7/request-bound-reprepare.json) · [初稿结果](../evidence/g7/request-bound-reprepare-initial.json)

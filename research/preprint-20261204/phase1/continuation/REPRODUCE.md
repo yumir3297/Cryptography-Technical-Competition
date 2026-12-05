@@ -325,3 +325,21 @@ java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
 ```sh
 python3.13 research/preprint-20261204/phase1/continuation/exploration/relation_observability_search.py
 ```
+
+### G7 请求边界既有续签与恢复回归
+
+从仓库根目录使用已固定依赖的研究 Python 运行以下两个同步用例。预期两项均通过。第一项等待样例短链到期，再验证原 Permit 下的重新签发，第二项核对已接受重试的原冻结回执。
+
+```sh
+python -m unittest -v \
+  competition.tests.test_submission_renewal.SubmissionRenewalTests.test_expired_short_chain_renews_using_original_permit \
+  competition.tests.test_submission_renewal.SubmissionRenewalTests.test_accepted_packet_never_changes_and_recovery_retains_frozen_core
+```
+
+### G7 请求边界两条重新准备路径
+
+从仓库根目录用固定的研究 Python 环境运行。两案各断言一次接受及零工具效果。同操作短链案应得到提交版本 2，政策更新新分配案应冻结 POLICY 与 TASK 的版本 2。已签对象和临时标识不写入结果。
+
+```sh
+python research/preprint-20261204/phase1/continuation/implementation/request_bound_reprepare.py
+```
