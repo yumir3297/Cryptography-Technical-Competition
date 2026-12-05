@@ -293,6 +293,68 @@
       "require": ["4 passed"],
       "env": {"PYTHONPATH": "@AP2_CHECKOUT@/code/sdk/python", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
       "pinned_checkouts": [{"path": "@AP2_CHECKOUT@", "commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43"}]
+    },
+    {
+      "id": "tamarin_g4_exact_provenance_selected",
+      "group": "G4",
+      "argv": ["tamarin-prover", "--quiet", "--quit-on-warning", "--derivcheck-timeout=180", "--stop-on-trace=BFS", "--lemma=no_review_accept_exists", "--prove=no_review_accept_exists", "--lemma=required_review_accept_exists", "--prove=required_review_accept_exists", "--lemma=no_review_exact_provenance", "--prove=no_review_exact_provenance", "--lemma=review_exact_provenance", "--prove=review_exact_provenance", "+RTS", "-N2", "-RTS", "@portfolio@/formal/tamarin/honest_chain_exact_provenance.spthy"],
+      "cwd": "@portfolio@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["(?m)^  no_review_accept_exists \\(exists-trace\\): verified \\(7 steps\\)$", "(?m)^  required_review_accept_exists \\(exists-trace\\): verified \\(8 steps\\)$", "(?m)^  no_review_exact_provenance \\(all-traces\\): verified \\(8 steps\\)$", "(?m)^  review_exact_provenance \\(all-traces\\): verified \\(9 steps\\)$"],
+      "forbid": ["no_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)", "required_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)", "no_review_exact_provenance \\(all-traces\\): (?:analysis incomplete|falsified)", "review_exact_provenance \\(all-traces\\): (?:analysis incomplete|falsified)"],
+      "inputs": ["@portfolio@/formal/tamarin/honest_chain_exact_provenance.spthy"]
+    },
+    {
+      "id": "tlc_reprepare_safety_bounded",
+      "group": "G5",
+      "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "1", "-seed", "1", "-fp", "0", "-config", "ReprepareSafety.cfg", "MediumReprepare"],
+      "cwd": "@scratch@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["Model checking completed\\. No error has been found", "(?m)^800879 states generated, 96176 distinct states found, 0 states left on queue\\.$", "depth of the complete state graph search is 6"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumReprepare.tla", "@portfolio@/formal/tla/ReprepareSafety.cfg"],
+      "inputs": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumReprepare.tla", "@portfolio@/formal/tla/ReprepareSafety.cfg"]
+    },
+    {
+      "id": "tlc_reprepare_witness_policy_exit",
+      "group": "G5",
+      "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "1", "-seed", "1", "-fp", "0", "-config", "ReprepareWitness.cfg", "MediumReprepare"],
+      "cwd": "@scratch@",
+      "timeout": 300,
+      "expected_exit": 12,
+      "require": ["Error: Invariant NoReprepareAfterPolicy is violated", "(?m)^State 2: <Prepare\\b", "(?m)^State 3: <Publish\\b", "(?m)^State 4: <RetireStale\\b", "(?m)^State 5: <Prepare\\b", "(?m)^State 6: <Accept\\b", "POLICY \\|-> <<0, 1>>"],
+      "forbid": ["No error has been found"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumReprepare.tla", "@portfolio@/formal/tla/ReprepareWitness.cfg"],
+      "inputs": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumReprepare.tla", "@portfolio@/formal/tla/ReprepareWitness.cfg"]
+    },
+    {
+      "id": "g6_relation_observability_search",
+      "group": "G6",
+      "argv": ["@python@", "@portfolio@/exploration/relation_observability_search.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["\\\"experiment\\\"\\s*:\\s*\\\"g6_relation_observability_search\\\"", "\\\"subset_count\\\"\\s*:\\s*1024", "\\\"business_passing_subset_count\\\"\\s*:\\s*272", "\\\"joint_passing_subset_count\\\"\\s*:\\s*56", "\\\"business_cardinality_minimum\\\"\\s*:\\s*3", "\\\"joint_cardinality_minimum\\\"\\s*:\\s*5"],
+      "inputs": ["@portfolio@/exploration/relation_observability_search.py"]
+    },
+    {
+      "id": "g7_request_bound_reprepare_exact",
+      "group": "G7",
+      "argv": ["@python@", "@portfolio@/implementation/request_bound_reprepare.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["\\\"passed\\\"\\s*:\\s*true", "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"accepts\\\"\\s*:\\s*1", "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"effects\\\"\\s*:\\s*0", "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"policy_revision\\\"\\s*:\\s*\\\"2\\\"", "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"task_revision\\\"\\s*:\\s*\\\"2\\\"", "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"new_dependency_binding\\\"\\s*:\\s*true", "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"old_frozen_unchanged\\\"\\s*:\\s*true", "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"old_prepared\\\"\\s*:\\s*true", "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"accepts\\\"\\s*:\\s*1", "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"effects\\\"\\s*:\\s*0", "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"old_ticket_prepared\\\"\\s*:\\s*true", "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"prior_accepts\\\"\\s*:\\s*0", "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"submission_version\\\"\\s*:\\s*2"]
+    },
+    {
+      "id": "g7_request_bound_baseline_selected",
+      "group": "G7",
+      "argv": ["@python@", "-m", "unittest", "-v", "competition.tests.test_submission_renewal.SubmissionRenewalTests.test_expired_short_chain_renews_using_original_permit", "competition.tests.test_submission_renewal.SubmissionRenewalTests.test_accepted_packet_never_changes_and_recovery_retains_frozen_core"],
+      "cwd": "@root@",
+      "timeout": 300,
+      "expected_exit": 0,
+      "require": ["Ran 2 tests", "OK", "test_expired_short_chain_renews_using_original_permit.*ok", "test_accepted_packet_never_changes_and_recovery_retains_frozen_core.*ok"]
     }
   ]
 }
