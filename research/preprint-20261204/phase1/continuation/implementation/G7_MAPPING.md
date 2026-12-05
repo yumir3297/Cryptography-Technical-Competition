@@ -49,4 +49,16 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 | FLAG | ANOMALY | 17 / 17 / 17 | COMMITTED |
 | INSUFFICIENT | LOW_EVIDENCE | 17 / 17 / 17 | COMMITTED |
 
-三份签名 Permit 均核验，三个精确规范集合与实际复核用途均相等，且无工具效果。结论覆盖三个既有正常 PAY 语料。IND、MED 的独立业务闭包、异常权威状态与完整测试矩阵仍需单独验证。[结果 JSON](../evidence/g7/pay-dependency-oracle.json)
+三份签名 Permit 均核验，三个精确规范集合与实际复核用途均相等，且无工具效果。结论覆盖三个既有正常 PAY 语料。[结果 JSON](../evidence/g7/pay-dependency-oracle.json)
+
+## IND 与 MED 权威依赖的独立预期
+
+参考计算从动作、适用任务、场景单位或就诊记录、行为、登记资格和权威现行行推导依赖。复核用途依据 IND 的 NORMAL 或 INSPECT 路由和 MED 的临床复核要求。每案均校验真实签名 Permit，并将预期集合分别与 Permit 和 COMMIT 对照。
+
+| 样例 | 预期复核 | 预期 / 已签 Permit / COMMIT 依赖项 | 实际结果 |
+| --- | --- | --- | --- |
+| IND NORMAL | 无 | 18 / 18 / 18 | COMMITTED |
+| IND INSPECT | QUALITY_REVIEW | 21 / 21 / 21 | COMMITTED |
+| MED | CLINICAL_REVIEW | 21 / 21 / 21 | COMMITTED |
+
+三案的精确集合及复核用途均匹配，工具效果计数均为零。该证据覆盖所选正常语料，异常权威状态和完整测试矩阵仍待验证。[结果 JSON](../evidence/g7/scene-dependency-oracle.json)

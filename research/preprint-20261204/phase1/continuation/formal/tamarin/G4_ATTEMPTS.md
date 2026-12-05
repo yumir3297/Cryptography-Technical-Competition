@@ -65,3 +65,7 @@
 `honest_chain_wire_witness.spthy` 保留 IssueRequest 的签名校验，并依照实现去掉 Permit 对 IssueRequest 的直接引用。Challenge 绑定 Permit、QR、会话和 nonce，CommitProof 绑定 Permit、Challenge、attempt、会话和 nonce。两个存在引理分别运行，单次外层时限 600 秒，使用 `--quiet --quit-on-warning --derivcheck-timeout=180 --lemma=<引理> --prove=<引理> --stop-on-trace=BFS +RTS -N2 -RTS`。推导和良构检查均通过。必需复核和无需复核两条路径分别在 8 步和 7 步得到见证，墙钟时间为 51.73 秒和 35.08 秒，两次都退出 0。
 
 模型终点是抽象的 `AUTHORIZED_GUARD`，阶段以私有状态交接，哈希引用省略实际保护头部，业务依赖由模型给定。两个见证仅建立该模型的诚实路径可达性。公开网络、真实 CommonW 事务与 S1–S5 仍待验证。本轮只选取了两个存在引理。[有复核](../../evidence/g4/honest-chain-wire-required_review_accept_exists.log) · [无复核](../../evidence/g4/honest-chain-wire-no_review_accept_exists.log)
+
+使用同一模型分别选取两条全轨迹引理并在同一进程求解。两条均显式报告 `verified (3 steps)`，良构检查通过，退出 0，实际耗时 28.99 秒。无需复核的 guard 事件要求同一模型上下文的诚实起点先发生。必需复核的 guard 事件要求同一模型上下文的诚实起点和 V 复核先发生。此前两个存在见证排除了这两条蕴含仅因终点不可达而成立。证明范围限于此模型的私有交接与抽象 guard。公开网络重组、真实 CommonW 提交及完整 S1、S2 仍待验证。[证明片段](../../evidence/g4/honest-chain-wire-correspondence.log) · [完整日志](../../evidence/g4/honest-chain-wire-correspondence.raw.log.gz)
+
+两个存在引理的完整输出也已保留。[有复核](../../evidence/g4/honest-chain-wire-required_review_accept_exists.raw.log.gz) · [无复核](../../evidence/g4/honest-chain-wire-no_review_accept_exists.raw.log.gz)

@@ -202,3 +202,24 @@ python research/preprint-20261204/phase1/continuation/implementation/pay_depende
 ```
 
 Expect exact dependency and review-purpose agreement for CLEAR, FLAG and INSUFFICIENT, with committed acceptances and zero effects.
+
+### 报文引用修订模型的全轨迹引理
+
+在交付目录使用已固定的 Tamarin 和 Maude，外层时间上限为 600 秒。两个选中引理应分别报告 `verified (3 steps)`。
+
+```sh
+tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
+  --lemma=no_review_accept_has_honest_start --prove=no_review_accept_has_honest_start \
+  --lemma=review_accept_has_honest_v_review --prove=review_accept_has_honest_v_review \
+  --stop-on-trace=BFS +RTS -N2 -RTS formal/tamarin/honest_chain_wire_witness.spthy
+```
+
+要复跑两条存在引理，每次只保留一组 `--lemma` 与 `--prove`。选择 `required_review_accept_exists` 应见 8 步，选择 `no_review_accept_exists` 应见 7 步。原样输出的 gzip 文件和验证摘要均存于 `evidence/g4/`。
+
+### IND 与 MED 权威依赖的独立预期
+
+从仓库根目录使用已固定依赖的 Python 3.13 环境运行。预期三案均通过，依赖数依次为 18、21、21。
+
+```sh
+python research/preprint-20261204/phase1/continuation/implementation/scene_dependency_oracle.py
+```
