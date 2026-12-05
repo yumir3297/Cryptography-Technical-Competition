@@ -231,3 +231,11 @@ python research/preprint-20261204/phase1/continuation/implementation/scene_depen
 ```sh
 python research/preprint-20261204/phase1/continuation/implementation/shared_policy_positive.py
 ```
+
+### G6 多签发者的完整列表与完整根
+
+从仓库根目录使用已固定依赖的 Python 3.13 环境运行。输出包括 20 个签发者数量与依赖数量组合，每个组合按三种对象传输方式计量。对象可用时，两种编码在每个组合的三个权威读数样例上给出相同判定。根对象不可用时，依赖全现行的对照中，直接列表返回 `ACCEPT`，根候选返回 `UNKNOWN`。
+
+```sh
+python research/preprint-20261204/phase1/continuation/exploration/multisigner_representation_comparison.py
+```
