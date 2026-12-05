@@ -367,3 +367,7 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 ```
 
 统一复验目录中的用例名是 `tamarin_g4_common_w_acceptance_boundary`。
+
+### G4 受保护签名链与 CommonW 接受联合尝试
+
+从新目录运行复制后的 `protected_chain_common_w.spthy`，使用固定 Tamarin 与 Maude。先按日志中的严格命令检查良构（外层 300 秒），再按同一日志中的证明命令选取四条引理（外层 560 秒）。原实验的严格检查通过，证明超时。证明判定以引理摘要为准。[命令与证据](evidence/g4/protected-chain-common-w.log)

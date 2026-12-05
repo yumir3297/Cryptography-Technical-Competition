@@ -109,3 +109,9 @@
 该模型每个权威实例只含一个依赖、一次状态变更、每版本一个候选和至多一次成功接受。上游签名链是私有输入抽象。公开网络、业务依赖闭包、时钟、撤销或不可用后的恢复、重复票据和数据库耐久性仍需独立证据。更新后采用新操作 ID，不覆盖同一操作的短链续期。此边界不建立完整 S1–S5，也不与私有签名链证明拼接为整体安全结论。
 
 初版 SHA-256 为 `7ab903b8336eb1979bfedd3fe37a508ecbdeebe6a21d92726a664343df811a8c`。它在同一操作标识内重新签发，且 Prepare 没有读取线性权威状态。八条引理通过，保留作模型收紧前的证据。复验初版可解压归档，以相同命令运行。[初版模型](../../evidence/g4/common-w-acceptance-boundary-initial.spthy.gz) · [初版原始输出](../../evidence/g4/common-w-acceptance-boundary-initial.raw.log.gz)
+
+## 受保护签名链与 CommonW 接受的联合尝试
+
+联合模型从两条已核验的诚实签名链直接产生准备票据，保留保护对象引用。接受挑战独立于短链 Challenge。模型将 Profile、scope、操作标识、票据和接受 nonce 放入 `COMP-APP-ACCEPT-v1` 签名输入，由链中同一 H 密钥签名。新接受冻结 Authorization、Review、Permit、CommitProof 引用与依赖投影，并建立待回执状态。它使用固定权威视图，Guard 只核验一次。真实 CommonW 接受事务内的再次核验、时钟和业务规则没有进入本版本。请求摘要也仅承诺已检查的抽象投影。源码对应 `competition/core/common_w.py:257–283,313–331`。
+
+单独的严格良构执行退出 0，全部检查通过。独立证明执行在推导检查后进入来源分析，在 560 秒外层时限内未完成第一轮来源饱和。四条选中引理均未返回判定，标为 `INCONCLUSIVE`。因此现有两个已验证的子模型仍不能支持联合结论。[命令与摘要](../../evidence/g4/protected-chain-common-w.log) · [良构输出](../../evidence/g4/protected-chain-common-w.strict.raw.log.gz) · [证明尝试输出](../../evidence/g4/protected-chain-common-w.proof.raw.log.gz)

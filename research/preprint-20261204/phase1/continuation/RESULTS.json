@@ -17,6 +17,56 @@
   ],
   "symbolic_runs": [
     {
+      "model_id": "ProtectedChainCommonW",
+      "model_path": "formal/tamarin/protected_chain_common_w.spthy",
+      "model_sha256": "eb92c141951e284c523bb6f025f7be622cf23aea514a4669e78f519d6c817f4c",
+      "scope": "Integrated honest chain and fixed-authority CommonW acceptance attempt",
+      "wellformedness": "PASS",
+      "proof_outer_timeout_seconds": 560,
+      "lemmas": [
+        {
+          "id": "no_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "evidence_paths": [
+            "evidence/g4/protected-chain-common-w.log",
+            "evidence/g4/protected-chain-common-w.strict.raw.log.gz",
+            "evidence/g4/protected-chain-common-w.proof.raw.log.gz"
+          ]
+        },
+        {
+          "id": "required_review_fresh_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "evidence_paths": [
+            "evidence/g4/protected-chain-common-w.log",
+            "evidence/g4/protected-chain-common-w.strict.raw.log.gz",
+            "evidence/g4/protected-chain-common-w.proof.raw.log.gz"
+          ]
+        },
+        {
+          "id": "fresh_accept_has_ordered_checked_objects",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "evidence_paths": [
+            "evidence/g4/protected-chain-common-w.log",
+            "evidence/g4/protected-chain-common-w.strict.raw.log.gz",
+            "evidence/g4/protected-chain-common-w.proof.raw.log.gz"
+          ]
+        },
+        {
+          "id": "fresh_accept_has_prepared_holder_proof_and_freeze",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "evidence_paths": [
+            "evidence/g4/protected-chain-common-w.log",
+            "evidence/g4/protected-chain-common-w.strict.raw.log.gz",
+            "evidence/g4/protected-chain-common-w.proof.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    {
       "model_id": "CommonWAcceptanceBoundary",
       "model_path": "formal/tamarin/common_w_acceptance_boundary.spthy",
       "model_sha256": "6f88af4bb6b02932df1f316986ee5ed3b07b75ab216f9907122410718371f969",

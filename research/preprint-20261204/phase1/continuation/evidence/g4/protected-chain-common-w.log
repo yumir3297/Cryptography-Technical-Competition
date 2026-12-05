@@ -1,0 +1,21 @@
+Model: formal/tamarin/protected_chain_common_w.spthy
+Model SHA-256: eb92c141951e284c523bb6f025f7be622cf23aea514a4669e78f519d6c817f4c
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Strict command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=240 +RTS -N2 -RTS protected_chain_common_w.spthy
+Strict run: outer timeout 300 seconds, exit 0, all wellformedness checks successful
+Proof command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=240 --stop-on-trace=BFS --lemma=no_review_fresh_accept_exists --prove=no_review_fresh_accept_exists --lemma=required_review_fresh_accept_exists --prove=required_review_fresh_accept_exists --lemma=fresh_accept_has_ordered_checked_objects --prove=fresh_accept_has_ordered_checked_objects --lemma=fresh_accept_has_prepared_holder_proof_and_freeze --prove=fresh_accept_has_prepared_holder_proof_and_freeze +RTS -N2 -RTS protected_chain_common_w.spthy
+Proof run: outer timeout 560 seconds, Python timeout wrapper exit 1, no Tamarin lemma results
+Proof status: INCONCLUSIVE for all four selected lemmas
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory ProtectedChainCommonW] Theory loaded
+[Theory ProtectedChainCommonW] Theory translated
+[Theory ProtectedChainCommonW] Derivation checks started
+[Theory ProtectedChainCommonW] Derivation checks ended
+[Theory ProtectedChainCommonW] Theory closed
+searching for attacks at depth: 1
+searching for attacks at depth: 1
+searching for attacks at depth: 1
+searching for attacks at depth: 1
+[Saturating Sources] Step 1 (Max 5)
