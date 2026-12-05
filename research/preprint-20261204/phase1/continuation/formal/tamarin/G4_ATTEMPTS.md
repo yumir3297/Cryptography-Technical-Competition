@@ -77,3 +77,11 @@
 同一次执行中，无复核及有复核路径的存在见证分别为 7 步、8 步，消息体溯源的全轨迹引理分别为 8 步、9 步。严格良构检查通过，退出 0，Tamarin 报告 80.13 秒。两条未选中的旧引理在本次显示为 `analysis incomplete`。[复验命令](../../REPRODUCE.md) · [引理摘要](../../evidence/g4/honest-chain-exact-provenance.log) · [原始工具输出](../../evidence/g4/honest-chain-exact-provenance.raw.log.gz)
 
 实际实现由 `competition/support/wire.py:97` 从域标签、保护头和消息体计算引用，`competition/core/authorization.py:73–78` 还校验用途、时窗和受众。模型限于有类型的符号消息体及预设诚实交接，终点为抽象的 `AUTHORIZED_GUARD`。完整 S2 还需覆盖实际信封、用途、角色与事务接受中的精确引用，以及公开网络假设。
+
+## 保护头与消息引用的源码边界
+
+比赛版注册协议标识为 `ZJJ-CORE-COMP-1`。保护头包括协议、版本、Profile、算法、消息类型、签发者和密钥标识。实现使用 `ZJJ-SIG-v1` 对保护头及消息体签名，使用 `ZJJ-OBJ-v1` 对同一对对象计算消息引用。签名字节不参与消息引用。密钥标识使用独立的 `ZJJ-KEY-v1` 域。Guard 另外查验受信登记身份、角色凭据、用途、受众与时钟窗口。引用匹配只覆盖其中一项义务。来源为 `competition/support/wire.py:96–99,161–186`、`competition/support/schema.py:7` 和 `competition/core/authorization.py:16–25,61–78`。
+
+保护头草稿 SHA-256 为 `247d8e88be88dbb76589974176fcf358b1b056369f90b804bd66c69eed38fdbd`。用固定 Tamarin 1.12.0 和 Maude 3.5.1 执行 `tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=30 honest_chain_protected_refs.spthy`，退出 1。工具报告 `G_PermitsNoReview` 的 `permit` 未绑定，推导检查达到 30 秒预算。源码审查另发现，guard 观察事件记录消息体，部分签发观察事件记录对象摘要，尚需统一。草稿副本保存在本地研究工具目录 `evidence/g4-protected-header-draft/`。本次未取得保护头模型的引理结果，完整 S2 仍为 `INCONCLUSIVE`。[严格检查输出](../../evidence/g4/protected-header-draft-strict.log)
+
+另用冻结实现复跑 `CommonAuthorizationTests.test_three_complete_signed_chains_use_the_common_gate` 和 `SharedWTests.test_three_profiles_share_real_acceptance_and_pending_outbox_transaction`，两项通过。运行覆盖三个 Profile 的正常签名链和接受事务。此项实测与既有符号消息体证明分别保留。[实现回归输出](../../evidence/g4/protected-header-positive-controls.log)
