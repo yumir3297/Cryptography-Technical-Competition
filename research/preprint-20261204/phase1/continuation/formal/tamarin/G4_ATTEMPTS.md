@@ -117,3 +117,13 @@
 单独的严格良构执行退出 0，全部检查通过。独立证明执行在推导检查后进入来源分析，在 560 秒外层时限内未完成第一轮来源饱和。四条选中引理均未返回判定，标为 `INCONCLUSIVE`。因此现有两个已验证的子模型仍不能支持联合结论。[命令与摘要](../../evidence/g4/protected-chain-common-w.log) · [良构输出](../../evidence/g4/protected-chain-common-w.strict.raw.log.gz) · [证明尝试输出](../../evidence/g4/protected-chain-common-w.proof.raw.log.gz)
 
 在同一联合模型的两个 Guard 输入和三个私有事务交接前提添加 Tamarin 的 `no_precomp` 注记，由求解阶段解析这些事实的来源。删除五处注记后，模型与超时版本逐字节相同。严格良构检查通过，来源饱和完成，总处理时间为 184.76 秒。两条新接受存在引理均为 5 个证明步骤，有序签发与 Guard 溯源为 6 步，准备票据、接受 nonce、持有者签名与冻结引用归属为 4 步。步数来自工具证明摘要。其余八条引理在本轮未选中。固定权威视图、私有交接和单次 Guard 校验仍是本模型的假设，公开网络和完整 S1–S5 仍为 `INCONCLUSIVE`。[原版模型归档](../../evidence/g4/protected-chain-common-w-original.spthy.gz) · [复跑摘要](../../evidence/g4/protected-chain-common-w-no-precomp.log) · [原始工具输出](../../evidence/g4/protected-chain-common-w-no-precomp.raw.log.gz)
+
+## 动态权威与受保护的签名链
+
+`protected_chain_current_authority.spthy` 将单个依赖的身份、版本和记录引用纳入签名链的依赖承诺。新接受消费匹配的有效权威事实，并冻结同一依赖。发布、替代、撤销、不可用分别记录轨迹事件。旧候选可以保留，当前性在新接受发生时判定。与实现的对应点为权威事务与发布 `competition/core/trusted_state.py:67–74,100–153`，Guard 的依赖核对和 CommonW 的事务内冻结 `competition/core/authorization.py:43–72`、`competition/core/common_w.py:313–341`。
+
+首轮严格检查通过，六条选中引理均为 `verified`，耗时 259.38 秒。两条新接受路径各为 10 个证明步骤。旧票据准备后发布新版本，再以新操作重新签发并接受的见证为 15 步。接受冻结的已签依赖对应更早发布且接受前未被替代的版本，证明为 20 步。不可用和撤销后无新接受的证明各为 5 步。撤销及不可用的准备后可达见证已在相邻的单依赖边界模型中验证，本次未单独选取对应的存在引理。[摘要](../../evidence/g4/protected-chain-current-authority.log) · [原始输出](../../evidence/g4/protected-chain-current-authority.raw.log.gz)
+
+模型限于每个权威身份一次状态变更、每版本一个候选和至多一次新接受，采用预设诚实角色和私有交接。它检查单个由权威选择的对象，业务闭包、复核用途、重复票据、恢复、时钟和公开网络交付仍在模型之外。完整 S1–S5 在任务书要求的范围内仍为 `INCONCLUSIVE`。
+
+同一 SHA 的第二轮选取新接受的报文顺序溯源，以及准备票据、nonce、持有者证明和冻结记录的对应引理。严格检查通过，两条分别获验证 10 步和 4 步，处理耗时 148.51 秒。两轮的未选中引理保留为各自运行的 `analysis incomplete`。[摘要](../../evidence/g4/protected-chain-current-authority-provenance.log) · [原始输出](../../evidence/g4/protected-chain-current-authority-provenance.raw.log.gz)
