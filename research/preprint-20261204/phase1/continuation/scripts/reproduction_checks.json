@@ -396,6 +396,32 @@
       ]
     },
     {
+      "id": "g5_policy_acceptance_concurrency",
+      "group": "G5",
+      "argv": [
+        "@python@",
+        "@portfolio@/implementation/policy_acceptance_concurrency.py"
+      ],
+      "cwd": "@root@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": [
+        "(?s)(?:\"acceptance\": \"COMMITTED\".*?){3}",
+        "(?s)(?:\"acceptance\": \"STALE\".*?){3}",
+        "(?s)(?:\"effect_count\": 0.*?){6}",
+        "\"passed\": true"
+      ],
+      "forbid": [
+        "\"passed\": false"
+      ],
+      "inputs": [
+        "@portfolio@/implementation/policy_acceptance_concurrency.py",
+        "@portfolio@/implementation/shared_policy_positive.py",
+        "@root@/competition/core/common_w.py",
+        "@root@/competition/core/trusted_state.py"
+      ]
+    },
+    {
       "id": "tlc_check_commit_unchecked",
       "group": "G5",
       "argv": [

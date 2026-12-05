@@ -49,7 +49,7 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 
 两个操作各冻结 21 项依赖，A 和 B 的 POLICY 条目分别绑定实际的 revision 1 和 revision 2 及其精确引用。B 的依赖快照与权威读数一致。B 提交后，A 的冻结记录内容保持一致。账本观察到两条接受、两条 outbox、零执行 attempt、零工具执行调用、零结算。
 
-此结果在一个真实事务账本中对应 `TwoAcceptsAcrossPolicy` 的串行形状。夹具另含登记、TASK 发布和签发步骤。C 发布与 CommonW 接受在本次实验中依次执行，实际事务竞争仍待验证，分离检查与提交的模型结果见下。[实测 JSON](../../evidence/g5-shared-policy-positive.json)
+此结果在一个真实事务账本中对应 `TwoAcceptsAcrossPolicy` 的串行形状。夹具另含登记、TASK 发布和签发步骤。C 发布与 CommonW 接受在本次实验中依次执行，分离检查与提交的模型及实际事务竞争结果见下。[实测 JSON](../../evidence/g5-shared-policy-positive.json)
 
 ## 同一操作的旧候选退休与重新准备
 
@@ -69,4 +69,14 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 | 分离且提交时不复查 | 12 | 512 | 493 | 432 | 4 |
 | 分离且提交时复查 | 0 | 2,432,043 | 276,981 | 0 | 8 |
 
-SANY 通过。未复查配置违反 `AtomicHistoricalSnapshot`。最短反例包含三次状态转移和四个状态，是抽象模型反例。提交时复查的配置在同一状态界内搜索完毕。该对照验证了提交规则所需的当前性约束。真实 CommonW 在共享 SQLite 事务内检查当前状态并写入冻结记录，对应 `competition/core/trusted_state.py:67–74,100–153` 和 `competition/core/common_w.py:284–341`。同账本 POLICY 夹具提供串行顺序的实现证据，真实并发和完整生命周期仍待覆盖。[原子基线](../../evidence/g5-check-commit-Small.raw.log.gz) · [抽象反例](../../evidence/g5-check-commit-Unchecked.raw.log.gz) · [复查结果](../../evidence/g5-check-commit-Rechecked.raw.log.gz) · [SANY](../../evidence/g5-check-commit-sany.raw.log.gz)
+SANY 通过。未复查配置违反 `AtomicHistoricalSnapshot`。最短反例包含三次状态转移和四个状态，是抽象模型反例。提交时复查的配置在同一状态界内搜索完毕。该对照验证了提交规则所需的当前性约束。真实 CommonW 在共享 SQLite 事务内检查当前状态并写入冻结记录，对应 `competition/core/trusted_state.py:67–74,100–153` 和 `competition/core/common_w.py:284–341`。同账本 POLICY 夹具提供串行顺序的实现证据，选定 POLICY 的并发顺序见下，完整生命周期仍待覆盖。[原子基线](../../evidence/g5-check-commit-Small.raw.log.gz) · [抽象反例](../../evidence/g5-check-commit-Unchecked.raw.log.gz) · [复查结果](../../evidence/g5-check-commit-Rechecked.raw.log.gz) · [SANY](../../evidence/g5-check-commit-sany.raw.log.gz)
+
+## 同账本 POLICY 发布与 CommonW 接受并发
+
+在临时 IND SQLite 账本上启动两个线程，分别走正常的 C 签名发布和持有者签名接受入口。首个线程拿到真实写事务后，在另一个线程到达事务入口时放行。事务内容按原实现执行。夹具控制写事务的进入顺序，未测量 SQLite 等锁时间。每种顺序使用三个独立账本，准备票据和接受 nonce 均先于竞争产生。
+
+- 接受先进入的三次均提交，并冻结第 1 版 POLICY 的准确引用。W_COMMIT 在第 2 版发布之前，每次各一条接受和 outbox。
+- 发布先进入的三次均更新到第 2 版，旧候选返回 `STALE`。没有为旧候选写入 W_COMMIT、接受或 outbox。
+- 六次样本均未触发外部效果。
+
+这覆盖了模型中的接受先行和发布先行复查。真实实验限于选定的 POLICY、一个旧候选和两种受控顺序。完整恢复与领取链仍待验证。一次从交付子目录重跑时，签名子进程初始化返回 `SIGNER_UNAVAILABLE`，未进入实验。按复验命令从仓库根目录重跑后通过。[脚本](../../implementation/policy_acceptance_concurrency.py) · [结果](../../evidence/g5-policy-acceptance-concurrency.json)

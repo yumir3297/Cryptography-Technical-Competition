@@ -406,3 +406,7 @@ java -Xmx4g -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config Rechecked.c
 ```
 
 统一复验目录提供 `tlc_check_commit_unchecked` 和 `tlc_check_commit_rechecked` 两个用例。
+
+### G5 POLICY 发布与接受并发
+
+从仓库根目录使用已安装竞赛依赖的解释器运行 `python research/preprint-20261204/phase1/continuation/implementation/policy_acceptance_concurrency.py`。统一复验用例为 `g5_policy_acceptance_concurrency`。预期 3 次 `COMMITTED`、3 次 `STALE`，且所有样本均无外部效果。[结果](evidence/g5-policy-acceptance-concurrency.json)
