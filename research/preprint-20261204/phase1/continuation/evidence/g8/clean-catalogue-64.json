@@ -1,0 +1,1257 @@
+{
+  "catalog_sha256": "b961914904b42cc828e3ad1e49e951cfab17602967844c4a18d8e667815f3f23",
+  "checks": [
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:15:25.209236Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "mismatch|FAILED|Traceback": false
+      },
+      "group": "manifest",
+      "id": "manifest_integrity",
+      "require_matches": {
+        "OK: verified [0-9]+ manifest entries and RESULTS references": true
+      },
+      "start_utc": "2026-12-05T13:15:25.154004Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4622f0a645ceb552ed36e57c2bb17cb2b26e3320ab542f6f8033b7f8912dc1fe"
+    },
+    {
+      "batch_ordinal": 1,
+      "byte_identical_stdout": true,
+      "end_utc": "2026-12-05T13:15:25.427275Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "baseline",
+      "id": "baseline_relation_enumeration_exact",
+      "require_matches": {
+        "\\\"model\\\"": true
+      },
+      "start_utc": "2026-12-05T13:15:25.209642Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f13297ce5a338a6399c54fb7ce08d6f367ada317b2651d284078e161fb63c83a"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:16:46.351138Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "baseline",
+      "id": "baseline_unittest_37",
+      "require_matches": {
+        "OK": true,
+        "Ran 37 tests": true
+      },
+      "start_utc": "2026-12-05T13:15:25.427811Z",
+      "status": "PASS",
+      "stderr_sha256": "c2071fccd166fbcb8706da2ef5b4e0c5923922cbb09d06541ec529b9e7ea47bf",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:16:46.443780Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "falsified|analysis incomplete|attack found": false
+      },
+      "group": "G0",
+      "id": "tamarin_toy_exists_trace_verified",
+      "require_matches": {
+        "exists_trace\\s+\\(exists-trace\\):\\s+verified": true
+      },
+      "start_utc": "2026-12-05T13:16:46.351600Z",
+      "status": "PASS",
+      "stderr_sha256": "83b75adf172f0f43a3dd483767ab11b56acedb4a5676e699f165f55e789702f7",
+      "stdout_sha256": "633889a790bd25c9345003852bc4283493f64dbbdaa63c355b50cc1ac480eee7"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:16:46.537657Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "intentionally_false\\s+\\(all-traces\\):\\s+verified": false
+      },
+      "group": "G0",
+      "id": "tamarin_toy_false_assertion_falsified",
+      "require_matches": {
+        "intentionally_false\\s+\\(all-traces\\):\\s+falsified": true
+      },
+      "start_utc": "2026-12-05T13:16:46.444324Z",
+      "status": "PASS",
+      "stderr_sha256": "208cf8177211c39af5b3a6346b0c308f925370f80e0e7ae506162e45df6576e4",
+      "stdout_sha256": "77b6ba987c97d2aa1e0a79f8a16be40f8bb691d234eed66a95db4ee40ce202aa"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:16:51.688587Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "analysis incomplete|falsified": false
+      },
+      "group": "G4",
+      "id": "tamarin_honest_min_named_lemmas",
+      "require_matches": {
+        "acceptance_has_matching_honest_issue\\s+\\(all-traces\\):\\s+verified": true,
+        "honest_accept_exists\\s+\\(exists-trace\\):\\s+verified": true
+      },
+      "start_utc": "2026-12-05T13:16:46.538150Z",
+      "status": "PASS",
+      "stderr_sha256": "dc24605c2276a00951af6b0e242b4498af394b59ed4b3a08f252b0b7fa9acadd",
+      "stdout_sha256": "ed5fa84e94211f9199ce8c52d27d2dfb7d00cbf78d9d2c6f07b7cc063f835497"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:16:52.073705Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "analysis incomplete|falsified": false
+      },
+      "group": "G4",
+      "id": "tamarin_g4_authority_currentness_finite",
+      "require_matches": {
+        "acceptance_uses_latest_authority_version.*verified": true,
+        "fresh_accept_exists.*verified": true,
+        "prepare_update_reissue_accept_exists.*verified": true,
+        "recovery_reissue_accept_exists.*verified": true,
+        "stale_preparation_cannot_accept_old_version.*verified": true,
+        "unavailable_recovery_order.*verified": true,
+        "update_reissue_accept_exists.*verified": true
+      },
+      "start_utc": "2026-12-05T13:16:51.689134Z",
+      "status": "PASS",
+      "stderr_sha256": "69cae905e816951f521813b1889a2f70bd176d205eded9d977fc76fa16e67dc4",
+      "stdout_sha256": "ff8f46406d24bd84066cc9c05fc8e64cdbb6299fb838ab0c09f86a3cc12cc539"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:16:52.339782Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "analysis incomplete|falsified": false
+      },
+      "group": "G4",
+      "id": "tamarin_g4_knowledge_availability_named_lemmas",
+      "require_matches": {
+        "accepted_has_all_independently_logged_known_inputs.*verified": true,
+        "definite_deny_exists.*verified": true,
+        "no_accept_when_credential_unavailable.*verified": true,
+        "no_accept_when_definite_deny.*verified": true,
+        "no_accept_when_deny_coverage_unavailable.*verified": true,
+        "no_accept_when_event_time_unavailable.*verified": true,
+        "no_accept_when_source_unavailable.*verified": true,
+        "positive_accept_exists.*verified": true,
+        "unavailable_credential_fails_closed_exists.*verified": true,
+        "unavailable_deny_coverage_fails_closed_exists.*verified": true,
+        "unavailable_event_time_fails_closed_exists.*verified": true,
+        "unavailable_source_fails_closed_exists.*verified": true
+      },
+      "start_utc": "2026-12-05T13:16:52.074270Z",
+      "status": "PASS",
+      "stderr_sha256": "47bb7d8b8ef32bcf450c80e40e0479f52390671c7254553afa95e671aecdb37b",
+      "stdout_sha256": "2db76fa297898ff49de5316c7c6b6c5d4fbc5af161c6f7592f10d7aa1d56281f"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:17:20.672702Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "no_review_accept_has_honest_start \\(all-traces\\): (?:analysis incomplete|falsified)": false,
+        "review_accept_has_honest_v_review \\(all-traces\\): (?:analysis incomplete|falsified)": false
+      },
+      "group": "G4",
+      "id": "tamarin_g4_wire_correspondence",
+      "require_matches": {
+        "(?m)^  no_review_accept_has_honest_start \\(all-traces\\): verified \\(3 steps\\)$": true,
+        "(?m)^  review_accept_has_honest_v_review \\(all-traces\\): verified \\(3 steps\\)$": true
+      },
+      "start_utc": "2026-12-05T13:16:52.340270Z",
+      "status": "PASS",
+      "stderr_sha256": "77e4e80e5d2568ae11b131a76928487a1bdbe35be70af85bcda8ebc4ae25bd62",
+      "stdout_sha256": "6b7f3140ae3c06948d542a046f69195734ff790be6b89ac7b8279d54d6946557"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:18:13.132316Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "required_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)": false
+      },
+      "group": "G4",
+      "id": "tamarin_g4_wire_required_review_exists",
+      "require_matches": {
+        "(?m)^  required_review_accept_exists \\(exists-trace\\): verified \\(8 steps\\)$": true
+      },
+      "start_utc": "2026-12-05T13:17:20.673316Z",
+      "status": "PASS",
+      "stderr_sha256": "5141f91244bc38b604a84c52c11ae882fbf83aba3693c8a79882e48fc281cf9f",
+      "stdout_sha256": "e1e898cef5d6dd855bc4a0ed1e9a3deec64fc47a22e9c8bbabdca64621783b13"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:18:48.339262Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "no_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)": false
+      },
+      "group": "G4",
+      "id": "tamarin_g4_wire_no_review_exists",
+      "require_matches": {
+        "(?m)^  no_review_accept_exists \\(exists-trace\\): verified \\(7 steps\\)$": true
+      },
+      "start_utc": "2026-12-05T13:18:13.132837Z",
+      "status": "PASS",
+      "stderr_sha256": "96457aaa191bc56a73fa24609790ba13a4cfb23e0ed82ff91099936ed34e229b",
+      "stdout_sha256": "fcefb0a4f22451f35c750b337fb5e2c680567e0be0a0172c1c94369a837e59c0"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:18:48.559196Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_atomic_sany",
+      "require_matches": {
+        "SANY2 Version": true,
+        "Semantic processing of module AtomicAcceptance": true
+      },
+      "start_utc": "2026-12-05T13:18:48.339924Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "aaed39214a897143015856aeb76417779ef16621c3501327bf45b421bf07a5a7"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:18:50.483362Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_atomic_small_bounded",
+      "require_matches": {
+        "0 states left on queue": true,
+        "44409 distinct states found": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 6": true
+      },
+      "start_utc": "2026-12-05T13:18:48.559744Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a9b8101979498b87275cb8d0b1d81f604614caa3d2b159b1a5d4d19db5ef23dc"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:37.179363Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_medium_bounded",
+      "require_matches": {
+        "0 states left on queue": true,
+        "512424 distinct states found": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 6": true
+      },
+      "start_utc": "2026-12-05T13:18:50.484445Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e28b3c210cc9d21f308236eaeecc994ed2933f3eadc4f083f2ea3d601d829295"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:37.968137Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {
+        "No error has been found": false
+      },
+      "group": "G5",
+      "id": "tlc_witness_policy_then_accept",
+      "require_matches": {
+        "Error: Invariant NoPolicyThenAccept is violated": true,
+        "PolicyThenAccept": true
+      },
+      "start_utc": "2026-12-05T13:19:37.180529Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d039965c6389a44f0cd702abdf277fc6e3dc1fba4bcff9109ec5e458474b9a09"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:38.760201Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {
+        "No error has been found": false
+      },
+      "group": "G5",
+      "id": "tlc_witness_accept_then_policy",
+      "require_matches": {
+        "AcceptThenPolicy": true,
+        "Error: Invariant NoAcceptThenPolicy is violated": true
+      },
+      "start_utc": "2026-12-05T13:19:37.970206Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "eadc26add5b5a18edc4c7236dd62bc5e915158b82a9016f1fb3a00f4c7ee6af7"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:44.987139Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {
+        "No error has been found": false
+      },
+      "group": "G5",
+      "id": "tlc_witness_two_accepts_across_policy",
+      "require_matches": {
+        "Error: Invariant NoTwoAcceptsAcrossPolicy is violated": true,
+        "TwoAcceptsAcrossPolicy": true
+      },
+      "start_utc": "2026-12-05T13:19:38.761190Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cb586cfabf3e21b98f6cba9989017c2b12e41f215e2128328ec3b823b43ad75f"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:51.676624Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "commonw_positive_schedules",
+      "require_matches": {
+        "\"commit_checked_deps\"\\s*:\\s*21": true,
+        "\"exec_invocations\"\\s*:\\s*0": true,
+        "\"passed\"\\s*:\\s*true": true,
+        "(?s)\"acceptance_state\"\\s*:\\s*\"COMMITTED\".*\"acceptance_state\"\\s*:\\s*\"COMMITTED\"": true
+      },
+      "start_utc": "2026-12-05T13:19:44.988124Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "12b28644cd3aaa6036ca334ad292d8c9f6371f47f209beae573c7306e54cd0cd"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:56.926741Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "g5_shared_policy_same_ledger",
+      "require_matches": {
+        "\"commit_frozen_after_C_and_B\"\\s*:\\s*true": true,
+        "\"current_dependency_binding\"\\s*:\\s*true": true,
+        "\"exec_invocations\"\\s*:\\s*0": true,
+        "\"passed\"\\s*:\\s*true": true,
+        "\"policy_revision\"\\s*:\\s*\"1\"": true,
+        "\"policy_revision\"\\s*:\\s*\"2\"": true,
+        "(?s)\"acceptance_state\"\\s*:\\s*\"COMMITTED\".*\"acceptance_state\"\\s*:\\s*\"COMMITTED\"": true,
+        "(?s)\"commit_checked_deps\"\\s*:\\s*21.*\"commit_checked_deps\"\\s*:\\s*21": true
+      },
+      "start_utc": "2026-12-05T13:19:51.677114Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a0f8d4bac47dd67618a416f11f8ef33930364e6f89e3c752d3989eaf3e45ee37"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:56.984828Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "g6_representation_27",
+      "require_matches": {
+        "27": true,
+        "UNKNOWN": true,
+        "oracle_agreement.?PASS": true
+      },
+      "start_utc": "2026-12-05T13:19:56.927239Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ffa01e8ce5d9d7a64a0b7b231db41316e169905a126b7a4a34d3abec8dfa8879"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:19:57.076333Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "g6_multisigner",
+      "require_matches": {
+        "20": true,
+        "root_outage|UNKNOWN": true,
+        "signers": true
+      },
+      "start_utc": "2026-12-05T13:19:56.985268Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "789b9c57216fe0b1bf7691b6db18796d3defa21c8f04e138e2382ca5df9dd38c"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:20:01.798591Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "(?m)\\A(?:(?:(?!^message=)[^\\n]*\\n)*^message=[^\\n]*authenticated=PASS[^\\n]*\\n){63}": false
+      },
+      "group": "G6",
+      "id": "g6_projection_inventory",
+      "require_matches": {
+        "(?m)\\A(?:(?:(?!^message=)[^\\n]*\\n)*^message=[^\\n]*authenticated=PASS[^\\n]*\\n){62}": true,
+        "(?m)^fixture mode=CLEAR profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=15[^\\n]*\\n){6}": true,
+        "(?m)^fixture mode=FLAG profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=17[^\\n]*\\n){7}": true,
+        "(?m)^fixture mode=INSUFFICIENT profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=17[^\\n]*\\n){7}": true
+      },
+      "start_utc": "2026-12-05T13:19:57.076774Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f183c883b5ace7a7a5040435ff44c2c2913d5766a3c282d92c4c7c75ee66e4a2"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:20:10.525725Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_normal_freeze_oracle",
+      "require_matches": {
+        "IND-DEMO-1": true,
+        "MED-DEMO-1": true,
+        "PAY-1": true,
+        "no_effect": true,
+        "outbox": true,
+        "passed\\W*:\\s*true": true
+      },
+      "start_utc": "2026-12-05T13:20:01.799087Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ddd7b3dccc4ef71fd55fc144565e73f8f7235d696abe31b496cf8a897692d43a"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:20:10.582338Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "g4_pay_history_oracle",
+      "require_matches": {
+        "\"cases\": 1302,": true,
+        "\"mismatch_count\": 0,": true,
+        "\"passed\": true": true
+      },
+      "start_utc": "2026-12-05T13:20:10.526156Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ba3df5288136c7cdc91580655be348fe1b1d41be368e6fc8ebac51dd3ac5a34a"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:20:13.994102Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "tamarin_g4_pay_dependency_projection",
+      "require_matches": {
+        "(?m)^  checked_purpose_matches_risk_outcome \\(all-traces\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  clear_exists \\(exists-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  flag_exists \\(exists-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  insufficient_exists \\(exists-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  nonempty_source_reaches_both_projections \\(exists-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  required_purpose_has_matching_review_signature \\(all-traces\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  signed_and_frozen_projections_match_authority \\(all-traces\\): verified \\(\\d+ steps\\)$": true
+      },
+      "start_utc": "2026-12-05T13:20:10.582763Z",
+      "status": "PASS",
+      "stderr_sha256": "49c064538d8d456a7da176f5f7db8527ac5be7912209ab417bc1a67c9b118c3f",
+      "stdout_sha256": "a3a0ba715211369e93a5f6b884fe9caa3a0effe1c5f05905dd549cfa0396a901"
+    },
+    {
+      "batch_ordinal": 1,
+      "byte_identical_stdout": true,
+      "end_utc": "2026-12-05T13:20:14.107956Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_external_acp_authentication_examples",
+      "require_matches": {
+        "\"embedded_retrieval_conflict_observed\": true": true,
+        "\"matched_examples\": 4": true,
+        "\"passed\": true": true,
+        "\"retrieval_conflict_observed\": true": true
+      },
+      "start_utc": "2026-12-05T13:20:13.994647Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3d5d6cdbe2be30c6a1bb5ea6775e61940fe846171982bbc33ec6cfe7f0b50c41"
+    },
+    {
+      "batch_ordinal": 1,
+      "byte_identical_stdout": true,
+      "end_utc": "2026-12-05T13:20:24.946895Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_source_revision_acceptance",
+      "require_matches": {
+        "\"case_count\": 3": true,
+        "\"passed\": true": true
+      },
+      "start_utc": "2026-12-05T13:20:14.108347Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "16ed40764a8fe9ef435e0a58bfc683334951ef2a9d7ff5a21743c2917ff5837d"
+    },
+    {
+      "batch_ordinal": 1,
+      "byte_identical_stdout": true,
+      "end_utc": "2026-12-05T13:20:36.071185Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_role_regrant_acceptance",
+      "require_matches": {
+        "\"case_count\": 3": true,
+        "\"passed\": true": true
+      },
+      "start_utc": "2026-12-05T13:20:24.947395Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c43a73e639c61a415245202a07047eb3d00afe4f8edd11f0105431cfdf2e8516"
+    },
+    {
+      "batch_ordinal": 1,
+      "byte_identical_stdout": true,
+      "end_utc": "2026-12-05T13:21:00.748797Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_acceptance_deny_matrix",
+      "require_matches": {
+        "\"case_count\": 9": true,
+        "\"passed\": true": true
+      },
+      "start_utc": "2026-12-05T13:20:36.071648Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "57233251c3f332dfb6c34c4d1078df6caee9e28b1f3c5614064c9e0b6bee8848"
+    },
+    {
+      "batch_ordinal": 1,
+      "byte_identical_stdout": true,
+      "end_utc": "2026-12-05T13:21:34.717703Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_acceptance_unknown_matrix",
+      "require_matches": {
+        "\"case_count\": 9": true,
+        "\"passed\": true": true
+      },
+      "start_utc": "2026-12-05T13:21:00.749301Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7d07bdd409e468dd5c31d19c9c9405b340e664b9b89f79ad8d8eea7330298185"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:21:54.190209Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "\"passed\": false": false
+      },
+      "group": "G7",
+      "id": "g7_accepted_projection_matrix",
+      "require_matches": {
+        "\"case_count\": 7": true,
+        "\"passed\": true": true,
+        "\"signed_messages\": 46": true,
+        "(?s)(?:\"signed_receipt_commit\": true.*?){7}": true,
+        "IND-QUARANTINE": true
+      },
+      "start_utc": "2026-12-05T13:21:34.718121Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d957f12907de8306dc320d1c8a520314df9ca3a01a037d2b49115c74fbdc9eaf"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:22:01.981531Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_pay_dependency_oracle",
+      "require_matches": {
+        "CLEAR": true,
+        "COMMITTED": true,
+        "FLAG": true,
+        "INSUFFICIENT": true,
+        "effect_count\\\"\\s*:\\s*0": true,
+        "passed\\W*:\\s*true": true
+      },
+      "start_utc": "2026-12-05T13:21:54.190643Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "499fbd1f0547a68254d78387d5f45ed0f29905fe963b3af8ebf1993f2e5d1393"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:22:11.069965Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_scene_dependency_oracle",
+      "require_matches": {
+        "COMMITTED": true,
+        "IND": true,
+        "MED": true,
+        "passed\\W*:\\s*true": true
+      },
+      "start_utc": "2026-12-05T13:22:01.982073Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2a881bc9ed4a88dd545cfaf54fe38934ff0cc18fdab621bb8722212daffc20a7"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:22:11.229924Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_ap2_checkout_positive",
+      "require_matches": {
+        "checkout_and_open_reference_are_distinct.*true": true,
+        "checkout_chain_violations.*\\[\\]": true,
+        "merchant_jwt_signature_verified.*true": true,
+        "payment_chain_violations.*\\[\\]": true
+      },
+      "start_utc": "2026-12-05T13:22:11.070479Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ce7621269a3acf6ea7e26661f493f3588ead9a8e2391b3a2e9e94d6cfdd97c4e"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:22:11.525586Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_onedoor_native_pinned",
+      "require_matches": {
+        "3 passed": true
+      },
+      "start_utc": "2026-12-05T13:22:11.230338Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "12dd5689be4b52fc28be51384ee2a4ed2e5ae84db48fe40e0fe75ffbe46a801e"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:22:11.762706Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_ap2_native_pinned",
+      "require_matches": {
+        "4 passed": true
+      },
+      "start_utc": "2026-12-05T13:22:11.526039Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "400775083d93447dbdee001ed0998fcb090a64e3bdbb13b41cc40bf306687e8f"
+    },
+    {
+      "batch_ordinal": 1,
+      "end_utc": "2026-12-05T13:26:31.456417Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "tamarin_g4_protected_refs",
+      "require_matches": {
+        "(?m)^  no_review_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  no_review_protected_provenance \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  required_review_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  review_protected_provenance \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "All wellformedness checks were successful\\.": true
+      },
+      "start_utc": "2026-12-05T13:22:11.763194Z",
+      "status": "PASS",
+      "stderr_sha256": "d2d7374afb5596f6bde6760d779f3d44848ab2f65c5f7787ad1923709c920332",
+      "stdout_sha256": "5788a68136b570d90036db6ea73d262bf87b9d5585652df44bc7fe4796161e0d"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:38:16.143838Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "tamarin_g4_integrated_acceptance",
+      "require_matches": {
+        "(?m)^  fresh_accept_has_ordered_checked_objects \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  fresh_accept_has_prepared_holder_proof_and_freeze \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  no_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  required_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "All wellformedness checks were successful\\.": true
+      },
+      "start_utc": "2026-12-05T13:35:05.096836Z",
+      "status": "PASS",
+      "stderr_sha256": "2def5d83991eadd4c2f2d67927ededdd66138e42d88c88e8fcf1a6cf1014f79f",
+      "stdout_sha256": "e38ff0c7eadb6a51417a3908b1b4be7f6846c2089742fa87bd30aeb59ada227f"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:42:22.425951Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "tamarin_g4_dynamic_authority_prefix",
+      "require_matches": {
+        "(?m)^  no_review_accept_has_issued_prefix \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  no_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  prepared_then_authority_revoked_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  prepared_then_authority_unavailable_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  required_review_fresh_accept_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  reviewed_accept_has_issued_prefix \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  revoked_authority_precludes_fresh_accept \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  unavailable_authority_precludes_fresh_accept \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "All wellformedness checks were successful\\.": true
+      },
+      "start_utc": "2026-12-05T13:38:16.144509Z",
+      "status": "PASS",
+      "stderr_sha256": "27a55e074149630a901196ac1f4da96fcb2f503d8ca2774c4bbe0e2c94f1709c",
+      "stdout_sha256": "cf3eeebeeef3f0760da3605dfd960dda61213e2b64949223e98d2c6f06a2760a"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:46:37.433675Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "tamarin_g4_dynamic_authority_currentness",
+      "require_matches": {
+        "(?m)^  accept_after_preparation_and_successor_publication_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  fresh_accept_has_ordered_checked_objects \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  fresh_accept_has_prepared_holder_proof_and_freeze \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  fresh_accept_uses_current_signed_dependency \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "All wellformedness checks were successful\\.": true
+      },
+      "start_utc": "2026-12-05T13:42:22.426645Z",
+      "status": "PASS",
+      "stderr_sha256": "6bde627068b8c32418a863934d1809bbe237bee34e7736372d210ef884e9ddd1",
+      "stdout_sha256": "64c56877c68eaf0904bf7176fe73de19f4011d1a8603b1517e04bda5129c5def"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:46:42.462098Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "tamarin_g4_scene_dependency_projection",
+      "require_matches": {
+        "(?m)^  declaration_and_frozen_projection_match_prior_derivation \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  industrial_review_purpose_follows_route \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  inspect_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  med_order_a_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  med_order_b_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  medical_review_purpose_is_clinical \\(all-traces\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  quarantine_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "(?m)^  release_exists \\(exists-trace\\): verified \\(\\d+ steps\\)\\s*$": true,
+        "All wellformedness checks were successful\\.": true
+      },
+      "start_utc": "2026-12-05T13:46:37.434281Z",
+      "status": "PASS",
+      "stderr_sha256": "6ae1241b580e76c86f97cbc58299fca77e16a729dc9e7aeb46f62921ca71d128",
+      "stdout_sha256": "869970fb353f728d8a9d9386e16ba02c1f23c73b85e893c4ad2d1aa6dfb787fa"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:48:08.322712Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "no_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)": false,
+        "no_review_exact_provenance \\(all-traces\\): (?:analysis incomplete|falsified)": false,
+        "required_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)": false,
+        "review_exact_provenance \\(all-traces\\): (?:analysis incomplete|falsified)": false
+      },
+      "group": "G4",
+      "id": "tamarin_g4_exact_provenance_selected",
+      "require_matches": {
+        "(?m)^  no_review_accept_exists \\(exists-trace\\): verified \\(7 steps\\)$": true,
+        "(?m)^  no_review_exact_provenance \\(all-traces\\): verified \\(8 steps\\)$": true,
+        "(?m)^  required_review_accept_exists \\(exists-trace\\): verified \\(8 steps\\)$": true,
+        "(?m)^  review_exact_provenance \\(all-traces\\): verified \\(9 steps\\)$": true
+      },
+      "start_utc": "2026-12-05T13:46:42.462731Z",
+      "status": "PASS",
+      "stderr_sha256": "d13f8e9388425d545eafa46d249908a19e303627d767e1fdc5c29f080b4067ef",
+      "stdout_sha256": "629b325a0040571688f9e7e7a25e972cea75cd6f5fa2ca214daab8c0c8e64244"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:48:12.564833Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G4",
+      "id": "tamarin_g4_common_w_acceptance_boundary",
+      "require_matches": {
+        "(?m)^  accept_freezes_the_checked_projection \\(all\\-traces\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  accept_has_matching_prepared_request_and_holder_proof \\(all\\-traces\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  accept_uses_published_unsuperseded_dependency \\(all\\-traces\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  initial_accept_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  prepared_then_published_then_reissued_accept_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  revoke_after_prepare_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  revoked_does_not_create_acceptance \\(all\\-traces\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  unavailable_after_prepare_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$": true,
+        "(?m)^  unavailable_does_not_create_acceptance \\(all\\-traces\\): verified \\(\\d+ steps\\)$": true
+      },
+      "start_utc": "2026-12-05T13:48:08.323258Z",
+      "status": "PASS",
+      "stderr_sha256": "acfce0d287a105b1a1aa0ce52936150479d9b1ebf3ac80df91f2efe69c487a16",
+      "stdout_sha256": "cf541c25dcd0b916b2344334179bae05ffce67350965a0446c18424c72a14a9a"
+    },
+    {
+      "batch_ordinal": 2,
+      "byte_identical_stdout": true,
+      "end_utc": "2026-12-05T13:49:02.849782Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_policy_acceptance_concurrency_20",
+      "require_matches": {
+        "\"passed\": true": true
+      },
+      "start_utc": "2026-12-05T13:48:12.565431Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e80071ef84d6f61f126737a6ca355c3c31425b6202e9abcfd279cd8bca41a155"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:49:18.131756Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "\"passed\": false": false
+      },
+      "group": "G5",
+      "id": "g5_policy_acceptance_concurrency",
+      "require_matches": {
+        "\"passed\": true": true,
+        "(?s)(?:\"acceptance\": \"COMMITTED\".*?){3}": true,
+        "(?s)(?:\"acceptance\": \"STALE\".*?){3}": true,
+        "(?s)(?:\"effect_count\": 0.*?){6}": true
+      },
+      "start_utc": "2026-12-05T13:49:02.850267Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9c97d72aee21ff3cdd3da87ee3d75e9deb820a483dde6687da32f006197e7b13"
+    },
+    {
+      "batch_ordinal": 3,
+      "end_utc": "2026-12-05T13:50:08.443952Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_medium_policy_progression_safety",
+      "require_matches": {
+        "89001 distinct states found, 0 states left on queue": true,
+        "Model checking completed": true
+      },
+      "start_utc": "2026-12-05T13:50:01.690252Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "94cd0f12ec12c4bfe3251c30b100ccc127ca2caded415d99a7c660dcab952135"
+    },
+    {
+      "batch_ordinal": 3,
+      "end_utc": "2026-12-05T13:50:11.181161Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_medium_policy_progression_witness",
+      "require_matches": {
+        "Invariant NoThreeAcceptedAcrossPolicyAndReview is violated": true,
+        "State 9: <Accept": true
+      },
+      "start_utc": "2026-12-05T13:50:08.445084Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3f45c9b660d0246b1108ea9942173c991015918bb45c02dbcd13674de3e1fc0d"
+    },
+    {
+      "batch_ordinal": 3,
+      "end_utc": "2026-12-05T13:50:12.613708Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "tlc_dependency_representations_safety",
+      "require_matches": {
+        "131072 distinct states found, 0 states left on queue": true
+      },
+      "start_utc": "2026-12-05T13:50:11.183677Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4d8d2a787c178fc4e9b598205a747b054a374cb2acc6e2cfd91c5d84cf5b8319"
+    },
+    {
+      "batch_ordinal": 3,
+      "end_utc": "2026-12-05T13:50:13.338086Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "tlc_dependency_representations_root_outage",
+      "require_matches": {
+        "Invariant NoRootOutageDifference is violated by the initial state": true
+      },
+      "start_utc": "2026-12-05T13:50:12.614135Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7dfb0df702ddb5557c06ab93898adaa2ee34c0722dff7499387b16e0e7517914"
+    },
+    {
+      "batch_ordinal": 3,
+      "end_utc": "2026-12-05T13:50:14.088994Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "tlc_dependency_representations_local_baseline",
+      "require_matches": {
+        "Invariant NoLocalOveracceptance is violated": true,
+        "State 2: <Publish": true
+      },
+      "start_utc": "2026-12-05T13:50:13.338517Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "fdb50e7f2b2cf8a6192cfa9a7311ec560ed8bf85021b14191efd56c078d2eb80"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:49:31.701781Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "g6_signed_root_fixture",
+      "require_matches": {
+        "\"passed\": true": true,
+        "\"root_cold_separate_bytes\": 0": true,
+        "\"root_cold_shared_bytes\": 7": true,
+        "\"root_outage_differences\": 7": true,
+        "\"same_result_comparisons\": 21": true
+      },
+      "start_utc": "2026-12-05T13:49:19.152970Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "93f7ebc84b0ddfe694229ac16586fd730d77d26fb4800627115dafe0b1acd9fb"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:49:43.543133Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "g6_retained_dependency_fields",
+      "require_matches": {
+        "\"configurations\": 14": true,
+        "\"subsets_examined\": 1408": true,
+        "(?s)(?:\"basis_reachable_from_each_message\": true.*?){7}": true,
+        "(?s)(?:\"with_basis\": \\{\"minimum_fields\": 0.*?){4}": true,
+        "(?s)(?:\"with_basis\": \\{\"minimum_fields\": 1.*?){3}": true
+      },
+      "start_utc": "2026-12-05T13:49:31.702406Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ac4e3011a5c6099dde4ab404f307b3752a3bcc668e1b4af4c029c112f4898243"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:49:53.342082Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "\"passed\": false": false
+      },
+      "group": "G6",
+      "id": "g6_exact_review_reference",
+      "require_matches": {
+        "(?s)(?:\"audit_chain_references_distinct\": true.*?){4}": true,
+        "(?s)(?:\"business_observations_equal\": true.*?){4}": true,
+        "(?s)(?:\"review_differs_only_by_message_id\": true.*?){4}": true
+      },
+      "start_utc": "2026-12-05T13:49:43.543669Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "99f8ebc224c391d58b1944789c91009fac9ef56ff476dc82e472afbb147af984"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:27.235193Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_lifecycle_safety",
+      "require_matches": {
+        "52134 distinct states found, 0 states left on queue": true
+      },
+      "start_utc": "2026-12-05T13:50:25.794931Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "71b670f02e3801c6c57b91ce6636296777379fb6a0ca5d9f7e5b370b615a62ef"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:27.932760Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_lifecycle_rollback",
+      "require_matches": {
+        "Invariant NoRollbackWitness is violated": true
+      },
+      "start_utc": "2026-12-05T13:50:27.236359Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1e0c11217468e893e7a2fe444cc46d906c6afb424ab85fa339265767384fe964"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:28.677947Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_lifecycle_receipt_recovery",
+      "require_matches": {
+        "Invariant NoReceiptRecoveryWitness is violated": true
+      },
+      "start_utc": "2026-12-05T13:50:27.933997Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1916b2b868e60c5d35aa850027e7afa5dcc6419cc363eb44dab2ed03a4b4e07a"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:29.368710Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_lifecycle_withdrawn_claim",
+      "require_matches": {
+        "Invariant NoWithdrawnClaimWitness is violated": true
+      },
+      "start_utc": "2026-12-05T13:50:28.678966Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7da5793044969b64d7fed5432c2df6673ec6441a1a564a603c07a0dc5f73b19b"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:30.100359Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_check_commit_unchecked",
+      "require_matches": {
+        "512 states generated, 493 distinct states found, 432 states left on queue\\.": true,
+        "Invariant AtomicHistoricalSnapshot is violated": true,
+        "depth of the complete state graph search is 4": true
+      },
+      "start_utc": "2026-12-05T13:50:29.369859Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "90d093c3da463261c614050b637010c172cd96a97a776a02ff82069680b01f89"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:40.338252Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_check_commit_rechecked",
+      "require_matches": {
+        "2432043 states generated, 276981 distinct states found, 0 states left on queue\\.": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 8": true
+      },
+      "start_utc": "2026-12-05T13:50:30.101418Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "91460b4809f353f74f0eb15993626c9833f7be78bce9f815a054cc68a089c29a"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:44.775628Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_reprepare_safety_bounded",
+      "require_matches": {
+        "(?m)^800879 states generated, 96176 distinct states found, 0 states left on queue\\.$": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 6": true
+      },
+      "start_utc": "2026-12-05T13:50:40.339478Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a69d1c453783e3601a5a0da35c9c4d08d08deae8f11b9c2ec0400a9c265d9da2"
+    },
+    {
+      "batch_ordinal": 4,
+      "end_utc": "2026-12-05T13:50:46.035131Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {
+        "No error has been found": false
+      },
+      "group": "G5",
+      "id": "tlc_reprepare_witness_policy_exit",
+      "require_matches": {
+        "(?m)^State 2: <Prepare\\b": true,
+        "(?m)^State 3: <Publish\\b": true,
+        "(?m)^State 4: <RetireStale\\b": true,
+        "(?m)^State 5: <Prepare\\b": true,
+        "(?m)^State 6: <Accept\\b": true,
+        "Error: Invariant NoReprepareAfterPolicy is violated": true,
+        "POLICY \\|-> <<0, 1>>": true
+      },
+      "start_utc": "2026-12-05T13:50:44.776681Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2ee3b359103574087ec62c992ccbb6cf9ba160fd073a4bed8ccab28ed47b884a"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:49:55.118391Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "g6_relation_observability_search",
+      "require_matches": {
+        "\\\"business_cardinality_minimum\\\"\\s*:\\s*3": true,
+        "\\\"business_passing_subset_count\\\"\\s*:\\s*272": true,
+        "\\\"experiment\\\"\\s*:\\s*\\\"g6_relation_observability_search\\\"": true,
+        "\\\"joint_cardinality_minimum\\\"\\s*:\\s*5": true,
+        "\\\"joint_passing_subset_count\\\"\\s*:\\s*56": true,
+        "\\\"subset_count\\\"\\s*:\\s*1024": true
+      },
+      "start_utc": "2026-12-05T13:49:55.058805Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "16b5d517f98cd2be3c17e16b490334b4540fc194d5d58df8828857cf52653bce"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:50:05.050754Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_request_bound_reprepare_exact",
+      "require_matches": {
+        "\\\"passed\\\"\\s*:\\s*true": true,
+        "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"accepts\\\"\\s*:\\s*1": true,
+        "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"effects\\\"\\s*:\\s*0": true,
+        "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"new_dependency_binding\\\"\\s*:\\s*true": true,
+        "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"old_frozen_unchanged\\\"\\s*:\\s*true": true,
+        "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"old_prepared\\\"\\s*:\\s*true": true,
+        "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"policy_revision\\\"\\s*:\\s*\\\"2\\\"": true,
+        "\\\"policy_revision\\\"\\s*:\\s*\\{[^}]*\\\"task_revision\\\"\\s*:\\s*\\\"2\\\"": true,
+        "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"accepts\\\"\\s*:\\s*1": true,
+        "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"effects\\\"\\s*:\\s*0": true,
+        "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"old_ticket_prepared\\\"\\s*:\\s*true": true,
+        "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"prior_accepts\\\"\\s*:\\s*0": true,
+        "\\\"short_reprepare\\\"\\s*:\\s*\\{[^}]*\\\"submission_version\\\"\\s*:\\s*2": true
+      },
+      "start_utc": "2026-12-05T13:49:55.118857Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "988e057373311fdcff2340b27ea06a61d5843b941ab631385d9f1522b4d80405"
+    },
+    {
+      "batch_ordinal": 2,
+      "end_utc": "2026-12-05T13:50:18.020359Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_request_bound_baseline_selected",
+      "require_matches": {
+        "OK": true,
+        "Ran 2 tests": true,
+        "test_accepted_packet_never_changes_and_recovery_retains_frozen_core.*ok": true,
+        "test_expired_short_chain_renews_using_original_permit.*ok": true
+      },
+      "start_utc": "2026-12-05T13:50:05.051284Z",
+      "status": "PASS",
+      "stderr_sha256": "2782b0b98f3d52c71c87abd6c32be957e2f3d5b02f05abe916bec50f2bb80b58",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "clean_checkout_commit": "d8ab9fc4ecfd569aaf785ab12948553f251058b7",
+  "counts_by_group": {
+    "G0": 2,
+    "G4": 15,
+    "G5": 19,
+    "G6": 10,
+    "G7": 15,
+    "baseline": 2,
+    "manifest": 1
+  },
+  "passed_checks": 64,
+  "registered_checks": 64
+}

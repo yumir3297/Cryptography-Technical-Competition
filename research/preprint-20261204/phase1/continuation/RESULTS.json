@@ -725,7 +725,7 @@
     {"id": "G7", "status": "PARTIAL"},
     {"id": "G8", "status": "PARTIAL"}
   ],
-  "reproduction": {"registered_checks": 54, "passed_checks": 54, "clean_checkout_commit": "430611a700a0f19e6910df4e341def8b7225a36d", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json"], "current_catalogue_checks": 64, "g4_extension_passed": 5},
+  "reproduction": {"registered_checks": 64, "passed_checks": 64, "clean_checkout_commit": "d8ab9fc4ecfd569aaf785ab12948553f251058b7", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json", "evidence/g8/clean-catalogue-64.json", "evidence/g8/clean-catalogue-64-sandbox-attempts.json"], "current_catalogue_checks": 64, "g4_extension_passed": 5},
   "check_commit_comparison": {
     "model_path": "formal/tla/AcceptanceCheckCommit.tla",
     "model_sha256": "bb27ee53b4d8671978c3de743167acda1160b4b94f403bd169855146a5bbf5b6",
@@ -803,7 +803,59 @@
       "evidence/g6/dependency-representations-LocalBaseline.raw.log.gz"
     ]
   },
-  "counterexamples": [],
+  "counterexamples": [
+    {
+      "id": "CE-G5-001",
+      "classification": "ABSTRACT_ABLATION",
+      "model": "formal/tla/AcceptanceCheckCommit.tla",
+      "config": "formal/tla/Unchecked.cfg",
+      "violated_invariant": "AtomicHistoricalSnapshot",
+      "transitions": 3,
+      "scope": "Abstract split check and commit with commit-time revalidation disabled",
+      "business_observation": "The abstract accepted witness disagrees with the authority history at its recorded acceptance point",
+      "implementation_mapping": "The sampled real CommonW publication-first schedules reject the old candidate; the modeled acceptance is not an implementation finding",
+      "replay_case": "tlc_check_commit_unchecked",
+      "comparison_case": "tlc_check_commit_rechecked",
+      "evidence_paths": [
+        "evidence/g5-check-commit-Unchecked.raw.log.gz",
+        "evidence/g5-check-commit-Rechecked.raw.log.gz",
+        "evidence/g7/policy-acceptance-concurrency-20.json"
+      ]
+    },
+    {
+      "id": "CE-G6-001",
+      "classification": "CANDIDATE_AVAILABILITY_DIFFERENCE",
+      "model": "formal/tla/DependencyRepresentations.tla",
+      "config": "formal/tla/DependencyRepresentationsRootOutage.cfg",
+      "violated_invariant": "NoRootOutageDifference",
+      "transitions": 0,
+      "scope": "Synthetic authority snapshot with the complete-root object unreadable",
+      "business_observation": "The root candidate returns UNKNOWN in a state where direct verification succeeds",
+      "implementation_mapping": "An offline candidate comparison on seven real dependency sets reproduced the difference; no CommonW protocol execution was involved in that comparison",
+      "replay_case": "tlc_dependency_representations_root_outage",
+      "comparison_case": "tlc_dependency_representations_safety",
+      "evidence_paths": [
+        "evidence/g6/dependency-representations-RootOutage.raw.log.gz",
+        "evidence/g6/dependency-representations-Safety.raw.log.gz",
+        "evidence/g6/signed-root-fixture.json"
+      ]
+    },
+    {
+      "id": "CE-G6-002",
+      "classification": "WEAK_ABSTRACT_BASELINE",
+      "model": "formal/tla/DependencyRepresentations.tla",
+      "config": "formal/tla/DependencyRepresentationsLocalBaseline.cfg",
+      "violated_invariant": "NoLocalOveracceptance",
+      "transitions": 1,
+      "scope": "Purpose-built local-authorization baseline",
+      "business_observation": "The model's local decision differs from the currentness-aware reference decision after publication",
+      "implementation_mapping": "Defined only for the research baseline M0; it does not represent a native external implementation",
+      "replay_case": "tlc_dependency_representations_local_baseline",
+      "evidence_paths": [
+        "evidence/g6/dependency-representations-LocalBaseline.raw.log.gz"
+      ]
+    }
+  ],
   "implementation": {"cases": 37, "baseline_only": false, "skipped": 0, "baseline_exit_code": 0, "supplemental_boundary_cases": 19, "supplemental_exit_code": 0, "g7_additional_defensive_controls": 8, "g7_serialized_positive_samples": 20, "g7_normal_freeze_profiles": 3, "g7_independent_pay_modes": 3, "g7_independent_ind_routes": 2, "g7_independent_med_cases": 1, "new_matrix_cases": 6, "evidence_paths": ["evidence/baseline-unittest-summary.txt", "evidence/g7/pay-dependency-oracle.json", "evidence/g7/scene-dependency-oracle.json", "evidence/g7/accepted-projection-matrix.json", "evidence/g7/acceptance-unknown-matrix.json", "evidence/g7/acceptance-deny-matrix.json", "evidence/g7/policy-acceptance-concurrency-20.json", "evidence/g7/role-regrant-acceptance.json", "evidence/g7/source-revision-acceptance.json"], "g7_accepted_projection_controls": 7, "g7_accepted_projection_signed_messages": 46, "g7_acceptance_unknown_cases": 9, "g7_acceptance_deny_controls": 3, "g7_acceptance_known_veto_cases": 6, "g7_acceptance_known_veto_rejections": 12, "g7_controlled_policy_acceptance_schedules": 20, "g7_role_regrant_cases": 3, "g7_source_revision_cases": 3},
   "external_comparison": [
     {"case": "AADP V17 and V18", "status": "NATIVE_CONTROLS_TESTED", "source_commit": "38acd847372067d74fbc9ae99b8cab3843778406", "native_tests_passed": 3, "scope": "Valid permit, V07 same-content repeat and status not configured; superseded-policy detection is unimplemented in the pinned recipient", "evidence_paths": ["implementation/EXTERNAL_SEMANTIC_MAP.md", "evidence/g7/external-onedoor-native.log"]},

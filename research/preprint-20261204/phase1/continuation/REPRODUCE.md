@@ -499,3 +499,14 @@ python "$phase1/scripts/run_checks.py" \
   --case tamarin_g4_scene_dependency_projection \
   --output "$(mktemp -d)"
 ```
+
+## 分批复验结果索引
+
+当一个干净检出的目录分批完成时，从研究 worktree 运行下面的命令。每个批次目录应仅包含入选的通过记录，每项恰好出现一次。首次失败的元数据与日志应保留在原运行目录。索引程序用固定检出的目录配置重算输出条件并核对输入摘要。
+
+```sh
+phase1=research/preprint-20261204/phase1/continuation
+python3.13 "$phase1/scripts/index_reproduction.py" "$checkout" "$phase1" "$batch1" "$batch2"
+```
+
+64 项复验使用四个批次，有效结果数分别为 37、14、5 和 8。第二批的 13 项 TLC 初次运行退出 255，并报告本地 Java RMI 套接字被拒绝。后两批使用同一检出和相同用例配置完成这些检查。[结果索引](evidence/g8/clean-catalogue-64.json) · [初次退出记录](evidence/g8/clean-catalogue-64-sandbox-attempts.json)
