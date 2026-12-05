@@ -393,3 +393,16 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 ### G4 PAY 历史分类的实现对照
 
 从交付目录运行 `python3.13 implementation/pay_history_oracle.py`，使用已安装竞赛依赖的环境。统一复验用例为 `g4_pay_history_oracle`。预期 1,302 个用例和零处差异。[归档结果](evidence/g4/pay-history-oracle.json)
+
+### G5 检查与提交分离的原子性对照
+
+将 `AtomicAcceptance.tla`、`AcceptanceCheckCommit.tla`、`Small.cfg`、`Unchecked.cfg` 和 `Rechecked.cfg` 复制到新目录。在该目录使用固定的 `TLA_JAR`，按以下命令复验。Unchecked 预期退出 12 并报告 `AtomicHistoricalSnapshot`，其余两组均预期退出 0、队列为零。
+
+```sh
+java -cp "$TLA_JAR" tla2sany.SANY AcceptanceCheckCommit.tla
+java -Xmx4g -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config Small.cfg AtomicAcceptance
+java -Xmx4g -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config Unchecked.cfg AcceptanceCheckCommit
+java -Xmx4g -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config Rechecked.cfg AcceptanceCheckCommit
+```
+
+统一复验目录提供 `tlc_check_commit_unchecked` 和 `tlc_check_commit_rechecked` 两个用例。

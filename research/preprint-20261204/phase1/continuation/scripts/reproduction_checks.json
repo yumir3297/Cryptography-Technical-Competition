@@ -396,6 +396,82 @@
       ]
     },
     {
+      "id": "tlc_check_commit_unchecked",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "Unchecked.cfg",
+        "AcceptanceCheckCommit"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 180,
+      "expected_exit": 12,
+      "require": [
+        "Invariant AtomicHistoricalSnapshot is violated",
+        "512 states generated, 493 distinct states found, 432 states left on queue\\.",
+        "depth of the complete state graph search is 4"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/AtomicAcceptance.tla",
+        "@portfolio@/formal/tla/AcceptanceCheckCommit.tla",
+        "@portfolio@/formal/tla/Unchecked.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/AtomicAcceptance.tla",
+        "@portfolio@/formal/tla/AcceptanceCheckCommit.tla",
+        "@portfolio@/formal/tla/Unchecked.cfg"
+      ]
+    },
+    {
+      "id": "tlc_check_commit_rechecked",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "Rechecked.cfg",
+        "AcceptanceCheckCommit"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": [
+        "Model checking completed\\. No error has been found",
+        "2432043 states generated, 276981 distinct states found, 0 states left on queue\\.",
+        "depth of the complete state graph search is 8"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/AtomicAcceptance.tla",
+        "@portfolio@/formal/tla/AcceptanceCheckCommit.tla",
+        "@portfolio@/formal/tla/Rechecked.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/AtomicAcceptance.tla",
+        "@portfolio@/formal/tla/AcceptanceCheckCommit.tla",
+        "@portfolio@/formal/tla/Rechecked.cfg"
+      ]
+    },
+    {
       "id": "tlc_reprepare_safety_bounded",
       "group": "G5",
       "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "1", "-seed", "1", "-fp", "0", "-config", "ReprepareSafety.cfg", "MediumReprepare"],

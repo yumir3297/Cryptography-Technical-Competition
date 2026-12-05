@@ -49,7 +49,7 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 
 两个操作各冻结 21 项依赖，A 和 B 的 POLICY 条目分别绑定实际的 revision 1 和 revision 2 及其精确引用。B 的依赖快照与权威读数一致。B 提交后，A 的冻结记录内容保持一致。账本观察到两条接受、两条 outbox、零执行 attempt、零工具执行调用、零结算。
 
-此结果在一个真实事务账本中对应 `TwoAcceptsAcrossPolicy` 的串行形状。夹具另含登记、TASK 发布和签发步骤。C 发布与 CommonW 接受在本次实验中依次执行，实际事务竞争及非原子模型对照仍待验证。[实测 JSON](../../evidence/g5-shared-policy-positive.json)
+此结果在一个真实事务账本中对应 `TwoAcceptsAcrossPolicy` 的串行形状。夹具另含登记、TASK 发布和签发步骤。C 发布与 CommonW 接受在本次实验中依次执行，实际事务竞争仍待验证，分离检查与提交的模型结果见下。[实测 JSON](../../evidence/g5-shared-policy-positive.json)
 
 ## 同一操作的旧候选退休与重新准备
 
@@ -58,3 +58,15 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 独立的可达性配置通过检查目标历史的否定，找到 `opA` 在 POLICY 0 时准备、POLICY 发布到 1、退休旧候选、按 1 重新准备、按 1 接受的完整轨迹。最终见证冻结 POLICY 1 和所需 TASK、POLICY 两项，TLC 报告指定否定不变量被违反并退出 12。该次为找到第一条见证后停止。初次配置把表达式直接写在 `CONSTRAINT` 后，TLC 退出 151；最终配置采用具名谓词。[五步见证](../../evidence/g5-ReprepareWitness.log) · [初次配置错误](../../evidence/g5-reprepare-initial.log)
 
 退休是模型中的候选选择，重签、当前提交切换、真实并发和完整事务生命周期仍待验证。[实现边界](SOURCE_BOUNDARIES.md)
+
+## 检查与提交分离的原子性对照
+
+`AcceptanceCheckCommit.tla` 扩展原 Small 模型。两种分离配置运行相同的检查、权威更新和提交动作，并使用相同的不变量、两个候选、两种版本值和五条日志事件上限。唯一配置差异是提交时是否原子复查必要依赖的可用性及版本。检查状态允许保留一次快照，模型不包含重新准备或重复检查。沿用 Small 的版本值抽象，版本可以回到原值。真实单调 revision、引用、签名与事务故障未建模。
+
+| 配置 | TLC 退出码 | 生成状态 | 不同状态 | 未处理 | 深度 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Small 原子基线 | 0 | 400,593 | 44,409 | 0 | 6 |
+| 分离且提交时不复查 | 12 | 512 | 493 | 432 | 4 |
+| 分离且提交时复查 | 0 | 2,432,043 | 276,981 | 0 | 8 |
+
+SANY 通过。未复查配置违反 `AtomicHistoricalSnapshot`。最短反例包含三次状态转移和四个状态，是抽象模型反例。提交时复查的配置在同一状态界内搜索完毕。该对照验证了提交规则所需的当前性约束。真实 CommonW 在共享 SQLite 事务内检查当前状态并写入冻结记录，对应 `competition/core/trusted_state.py:67–74,100–153` 和 `competition/core/common_w.py:284–341`。同账本 POLICY 夹具提供串行顺序的实现证据，真实并发和完整生命周期仍待覆盖。[原子基线](../../evidence/g5-check-commit-Small.raw.log.gz) · [抽象反例](../../evidence/g5-check-commit-Unchecked.raw.log.gz) · [复查结果](../../evidence/g5-check-commit-Rechecked.raw.log.gz) · [SANY](../../evidence/g5-check-commit-sany.raw.log.gz)

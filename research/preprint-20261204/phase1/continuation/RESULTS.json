@@ -686,6 +686,38 @@
     {"id": "G8", "status": "PARTIAL"}
   ],
   "reproduction": {"registered_checks": 34, "passed_checks": 34, "clean_checkout_commit": "7f813d7358a7e17979758b165d72c33f162a3214", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json"]},
+  "check_commit_comparison": {
+    "model_path": "formal/tla/AcceptanceCheckCommit.tla",
+    "model_sha256": "bb27ee53b4d8671978c3de743167acda1160b4b94f403bd169855146a5bbf5b6",
+    "scope": "Synthetic comparison with two operations and a five-event history bound",
+    "invariant": "AtomicHistoricalSnapshot",
+    "runs": [
+      {
+        "config": "Unchecked.cfg",
+        "exit_code": 12,
+        "generated": 512,
+        "distinct": 493,
+        "queued": 432,
+        "depth": 4,
+        "status": "FALSIFIED",
+        "evidence_paths": [
+          "evidence/g5-check-commit-Unchecked.raw.log.gz"
+        ]
+      },
+      {
+        "config": "Rechecked.cfg",
+        "exit_code": 0,
+        "generated": 2432043,
+        "distinct": 276981,
+        "queued": 0,
+        "depth": 8,
+        "status": "VERIFIED_BOUNDED",
+        "evidence_paths": [
+          "evidence/g5-check-commit-Rechecked.raw.log.gz"
+        ]
+      }
+    ]
+  },
   "counterexamples": [],
   "implementation": {"cases": 37, "baseline_only": false, "skipped": 0, "baseline_exit_code": 0, "supplemental_boundary_cases": 19, "supplemental_exit_code": 0, "g7_additional_defensive_controls": 8, "g7_serialized_positive_samples": 20, "g7_normal_freeze_profiles": 3, "g7_independent_pay_modes": 3, "g7_independent_ind_routes": 2, "g7_independent_med_cases": 1, "new_matrix_cases": 6, "evidence_paths": ["evidence/baseline-unittest-summary.txt", "evidence/g7/pay-dependency-oracle.json", "evidence/g7/scene-dependency-oracle.json"]},
   "external_comparison": [
