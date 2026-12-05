@@ -290,3 +290,16 @@ PYTHONPATH=code/sdk/python PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -vv
 PYTHONPATH="$AP2_CHECKOUT/code/sdk/python" "$AP2_PYTHON" \
   research/preprint-20261204/phase1/continuation/implementation/ap2_checkout_positive.py
 ```
+
+### G4 私有交接模型的精确消息体溯源
+
+从交付目录使用固定的 Tamarin 和 Maude，外层上限为 300 秒。两条存在引理检查同一模型的两种授权路径可达。两条全轨迹引理分别检查授权判定所用的四个有类型消息体是否由相应角色按序签发，以及关联的 attempt、session、nonce 是否一致。
+
+```sh
+tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --stop-on-trace=BFS \
+  --lemma=no_review_accept_exists --prove=no_review_accept_exists \
+  --lemma=required_review_accept_exists --prove=required_review_accept_exists \
+  --lemma=no_review_exact_provenance --prove=no_review_exact_provenance \
+  --lemma=review_exact_provenance --prove=review_exact_provenance \
+  +RTS -N2 -RTS formal/tamarin/honest_chain_exact_provenance.spthy
+```

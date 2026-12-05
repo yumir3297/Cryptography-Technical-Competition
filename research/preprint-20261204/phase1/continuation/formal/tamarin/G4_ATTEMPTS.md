@@ -69,3 +69,11 @@
 使用同一模型分别选取两条全轨迹引理并在同一进程求解。两条均显式报告 `verified (3 steps)`，良构检查通过，退出 0，实际耗时 28.99 秒。无需复核的 guard 事件要求同一模型上下文的诚实起点先发生。必需复核的 guard 事件要求同一模型上下文的诚实起点和 V 复核先发生。此前两个存在见证排除了这两条蕴含仅因终点不可达而成立。证明范围限于此模型的私有交接与抽象 guard。公开网络重组、真实 CommonW 提交及完整 S1、S2 仍待验证。[证明片段](../../evidence/g4/honest-chain-wire-correspondence.log) · [完整日志](../../evidence/g4/honest-chain-wire-correspondence.raw.log.gz)
 
 两个存在引理的完整输出也已保留。[有复核](../../evidence/g4/honest-chain-wire-required_review_accept_exists.raw.log.gz) · [无复核](../../evidence/g4/honest-chain-wire-no_review_accept_exists.raw.log.gz)
+
+## 精确消息体与签发顺序
+
+`honest_chain_exact_provenance.spthy` 在私有诚实交接模型加入签发与 guard 观察事件，保留原有事实流、签名校验与引用等式。两条路径各自验证同一 guard 所用的 Permit、ChallengeRequest、Challenge 和 CommitProof 消息体来自此前按序发生的签发事件。ChallengeRequest、Challenge 和 CommitProof 的 attempt 对应一致，Challenge 和 CommitProof 的 session、nonce 对应一致。attempt 对 Challenge 签发事件的关联来自其请求上下文，Challenge 消息体通过请求引用关联 attempt。
+
+同一次执行中，无复核及有复核路径的存在见证分别为 7 步、8 步，消息体溯源的全轨迹引理分别为 8 步、9 步。严格良构检查通过，退出 0，Tamarin 报告 80.13 秒。两条未选中的旧引理在本次显示为 `analysis incomplete`。[复验命令](../../REPRODUCE.md) · [引理摘要](../../evidence/g4/honest-chain-exact-provenance.log) · [原始工具输出](../../evidence/g4/honest-chain-exact-provenance.raw.log.gz)
+
+实际实现由 `competition/support/wire.py:97` 从域标签、保护头和消息体计算引用，`competition/core/authorization.py:73–78` 还校验用途、时窗和受众。模型限于有类型的符号消息体及预设诚实交接，终点为抽象的 `AUTHORIZED_GUARD`。完整 S2 还需覆盖实际信封、用途、角色与事务接受中的精确引用，以及公开网络假设。
