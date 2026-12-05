@@ -424,3 +424,7 @@ java -cp "$TLA_JAR" tla2sany.SANY MediumPolicyProgression.tla
 java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config MediumPolicyProgressionSafety.cfg MediumPolicyProgression
 java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config MediumPolicyProgressionWitness.cfg MediumPolicyProgression
 ```
+
+### G6 具体 Review 引用的 Guard 对照
+
+从仓库根目录使用安装了竞赛依赖的解释器运行 `python research/preprint-20261204/phase1/continuation/exploration/exact_review_reference.py`。统一用例名为 `g6_exact_review_reference`。四组都应报告业务观察相等以及 Review 和审计链引用不同。[归档结果](evidence/g6/exact-review-reference.json)

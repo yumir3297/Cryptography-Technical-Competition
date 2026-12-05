@@ -99,3 +99,11 @@ PAY 差项包括 G/X/U 的资格记录；适用复核时增加 V 的资格。实
 两类目标的所有最小子集均含接受点当前性。联合目标的所有最小子集还包含源证据与决策输入、具体审批归属、冻结与回执归属，第五组在授权语义、覆盖与冲突判定、否决范围之间变化。表中的具体审批归属通过同为接受的直接审批与委托审批场景体现，尚未测量实际精确引用的业务影响。
 
 操作上下文、签发者依赖承诺及独立依赖推导在这九个场景中是常量，语料无法检验其必要性。逐条去除场景的敏感性复算显示，最小组数分别可降至 2 和 4。此结果属于给定语料的规格可区分性证据，未涉及生产可达性或关系替换，也未给出协议最小性、统一的 M0/M1/M2 同性质对照或跨负载成本前沿。[独立复算和最小组合](evidence/g6/relation-observability-summary.json) · [所有子集的完整输出](evidence/g6/relation-observability-search.raw.json.gz)
+
+## 真实 Guard 的具体审批引用对照
+
+四组局部样本分别使用 PAY 的 ANOMALY 和 LOW_EVIDENCE、IND 的 QUALITY_REVIEW 和 MED 的 CLINICAL_REVIEW。每组都用同一个操作、Action、上下文、Basis 和依赖，先保留原始链，再走正式签名代理签发第二份独立 Review 及完整下游链。两份 Review 的保护头相同，消息体唯一差异是新对象的消息 ID。Authorization、IssueRequest 和 Permit 在各自链中都绑定同链的 Review 引用。
+
+在同一已打开的权威事务内，以同一逻辑事件验证两条完整链。四组均得到 `T`，业务观察中的权限判定、上下文、用途、必要依赖与否决见证相同。Review 引用和 Guard 的审计链引用不同。该样本给出了合法审批身份可区分的实证。忽略具体 Review 身份会丢失原签名链对这一份审批的证据归属，即使该次业务判定保持一致。
+
+模型边界为 Guard 和当前可用的权威状态。夹具未执行 CommonW 接受，也未测试混合链、删除关系、历史重签或其他可达样本。引用在完整 S1–S5 下的可替代性与最小性仍为 `INCONCLUSIVE`。[脚本](exploration/exact_review_reference.py) · [四组结果](evidence/g6/exact-review-reference.json)
