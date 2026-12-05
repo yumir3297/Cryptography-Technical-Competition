@@ -476,3 +476,7 @@ python research/preprint-20261204/phase1/continuation/implementation/acp_authent
 ### G7 ROLE 撤销、再授予与重新接受
 
 从仓库根目录使用竞赛依赖解释器运行 `python research/preprint-20261204/phase1/continuation/implementation/role_regrant_acceptance.py`。统一复验用例为 `g7_role_regrant_acceptance`。三个 Profile 分别应在撤销和再授予后拒绝旧票据，并使用新签发链提交。[结果](evidence/g7/role-regrant-acceptance.json)
+
+### G7 来源更新后的重新签发与接受
+
+从仓库根目录使用竞赛依赖解释器运行 `python research/preprint-20261204/phase1/continuation/implementation/source_revision_acceptance.py`。统一复验用例为 `g7_source_revision_acceptance`。三个 Profile 应回滚旧票据接受，并使用绑定新来源的链提交。[结果](evidence/g7/source-revision-acceptance.json)

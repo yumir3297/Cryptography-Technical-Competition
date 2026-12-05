@@ -123,3 +123,9 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 撤销后的三组旧票据均返回 `REVOKED`。再授予后 PAY 返回 `DEP_CONFLICT`，IND 和 MED 返回 `BASIS_BINDING`，与资格是否进入 Basis 投影一致。六次拒绝均回滚业务状态及接受 nonce。新签发的三组各提交一次，冻结同一第 3 版资格，每账本仅一条接受和一条 outbox，未领取或触发外部效果。
 
 本组覆盖角色资格更新，密钥撤销墓碑、其他角色和更多状态组合有不同的规则及边界。[脚本](role_regrant_acceptance.py) · [结果](../evidence/g7/role-regrant-acceptance.json)
+
+## 合法来源发布与重新签发
+
+三个 Profile 各先为原签名链准备票据。在独立临时账本中，由合法 E 测试密钥签署同一来源对象的第 2 个版本，经正常 C 签名发布入口写入。PAY 更新 ORDER 的签名来源，IND 与 MED 更新 EVIDENCE 及对应场景的来源引用，MED 的新动作还带新的记录引用。旧票据仍使用完整原链。为新来源版本重新派生时使用新操作和新签名链。
+
+PAY 和 IND 的旧链返回 `ASSESSMENT_MISMATCH`，MED 返回 `BINDING`，均回滚业务状态及 nonce。新链三组均实际接受。Basis 精确引用新的来源记录，冻结的 COMMIT 上下文认证该 Basis。每个账本只新增一条接受和一条 outbox，未产生领取或外部效果。此验证覆盖选定来源及配套发布，新旧版本保留原业务路线与用途，完整跨任务和跨范围矩阵仍需独立证据。[脚本](source_revision_acceptance.py) · [结果](../evidence/g7/source-revision-acceptance.json)
