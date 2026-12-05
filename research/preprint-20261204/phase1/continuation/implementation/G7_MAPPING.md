@@ -38,3 +38,15 @@
 PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 ticket 认证的原请求重试。预期上下文和引用在接受前从签发对象和 Action 构造，冻结结果在之后从权威账本读取。预期部分未调用 CommonGuard，规范哈希与编码函数和应用共用。依赖预期使用种子链声明并对照签名 Permit，因此验证的是接受时冻结与签发内容一致，无法独立验证业务依赖的推导完整性。
 
 三 Profile 的实际 COMMIT 均保留匹配上下文、Action、复核及授权/许可/证明引用和依赖快照（PAY 17 项，IND/MED 各 21 项）。Acceptance 指向原 COMMIT。重试后两对象内容及逻辑状态保持相等，每个 Profile 为一条接受、一条 outbox、零 attempt、零效果。回执签名的独立进程测试另见正常回归日志。该新增实验只有正向样本，完整逐案负例及外部复验仍未验收。[结果 JSON](../evidence/g7/normal-freeze-oracle.json)
+
+## PAY 权威依赖的独立预期
+
+另行执行正常 PAY CLEAR、FLAG、INSUFFICIENT。参考规格从 Action、适用任务、签发 Assessment 所固定的 cutoff、登记角色和通过身份校验的当前权威行中重算预期。它独立选择截止时点前且符合相似度规则的历史记录，得出复核用途与需要纳入的资格，再解析种子来源的现行依赖。该参考计算未调用应用 guard、应用依赖派生函数或以输入的依赖列表作预期。它与真实实现共用规范编码、权威行读取和语料，测试未验证这些共用层的独立正确性。
+
+| PAY 模式 | 独立预期复核 | 预期 / 已签 Permit / COMMIT 依赖项 | 实际结果 |
+| --- | --- | --- | --- |
+| CLEAR | 无 | 15 / 15 / 15 | COMMITTED |
+| FLAG | ANOMALY | 17 / 17 / 17 | COMMITTED |
+| INSUFFICIENT | LOW_EVIDENCE | 17 / 17 / 17 | COMMITTED |
+
+三份签名 Permit 均核验，三个精确规范集合与实际复核用途均相等，且无工具效果。结论覆盖三个既有正常 PAY 语料。IND、MED 的独立业务闭包、异常权威状态与完整测试矩阵仍需单独验证。[结果 JSON](../evidence/g7/pay-dependency-oracle.json)

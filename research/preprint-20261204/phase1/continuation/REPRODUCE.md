@@ -194,3 +194,11 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 ```
 
 Require both selected lemma summaries to report verified. These properties concern private honest handoff and do not cover the complete public-network protocol.
+
+From the repository root run the normal PAY independent dependency comparison.
+
+```bash
+python research/preprint-20261204/phase1/continuation/implementation/pay_dependency_oracle.py
+```
+
+Expect exact dependency and review-purpose agreement for CLEAR, FLAG and INSUFFICIENT, with committed acceptances and zero effects.
