@@ -161,3 +161,9 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 ## 当前 SHA 的动态私有链复验
 
 从 Git 提取当前版本的动态单权威模型，核对 SHA-256 为 `5889b8cd8d3fc65434c636443c93a322242acb697de1bc4941f78b6b5232068b`。在严格模式下补跑现版此前未选中的四条接受相关引理。签发和核验顺序、票据与持有者证明同冻结记录的对应、准备后发布并重新签发、接受依赖当前性分别通过 10、4、15、20 个步骤。工具耗时 245.02 秒。与同 SHA 的上游签发实验证据合计，十二条新接受相关引理都有直接证据。模型仍使用私有交接、单个权威依赖和单次状态变更。公开网络与完整 S1–S5 继续为 `INCONCLUSIVE`。[摘要](../../evidence/g4/protected-chain-current-authority-current-sha.log) · [原始输出](../../evidence/g4/protected-chain-current-authority-current-sha.raw.log.gz)
+
+## CommonW 最终接受证明的公开输入
+
+在固定单依赖、一次权威变化的事务边界模型中，把 H 的接受声明和签名从私有事实改为公开 `Out/In`。事务仍消费对应的私有待接受状态，核对声明绑定及注册 H 密钥的 `COMP-APP-ACCEPT-v1` 签名。九条原引理及全局限制保持一致。严格检查通过，两次运行均验证了四条可达性引理和五条全轨迹引理。独立复跑耗时 7.97 秒，其中正常接受、发布后重新签发接受及匹配持有者证明的步数分别为 16、23、6。模型 SHA-256、完整命令及逐条结果见日志。[模型](common_w_acceptance_public_ingress.spthy) · [摘要](../../evidence/g4/common-w-acceptance-public-ingress.log) · [原始日志](../../evidence/g4/common-w-acceptance-public-ingress.raw.log.gz)
+
+源码在 `competition/core/common_w.py` 的 `challenge_accept` 与 `_accept_auth` 绑定 profile、scope、operation ID、ticket 和 nonce，并在接受事务中核验身份签名和消费 nonce。模型以含权威标识的抽象上下文表示该绑定。生产实现三个 Profile 的正常接受及本机 HTTP 续期后接受均通过现有正向回归。模型覆盖签名接受证明的网络提交以及单依赖当前性，范围仍受私有上游签发、私有挑战和单次状态变化限制。真实解析、期限、重新执行 Guard 和提交后的恢复仍待统一覆盖。[实现回归](../../evidence/g4/public-ingress-positive-controls.log)

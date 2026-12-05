@@ -510,3 +510,11 @@ python3.13 "$phase1/scripts/index_reproduction.py" "$checkout" "$phase1" "$batch
 ```
 
 64 项复验使用四个批次，有效结果数分别为 37、14、5 和 8。第二批的 13 项 TLC 初次运行退出 255，并报告本地 Java RMI 套接字被拒绝。后两批使用同一检出和相同用例配置完成这些检查。[结果索引](evidence/g8/clean-catalogue-64.json) · [初次退出记录](evidence/g8/clean-catalogue-64-sandbox-attempts.json)
+
+## CommonW 公开接受证明的独立复验
+
+将 `formal/tamarin/common_w_acceptance_public_ingress.spthy` 复制到新目录，在该目录使用固定 Tamarin 1.12.0 和 Maude 3.5.1 执行。外层时限为 90 秒，严格检查通过且摘要应列出九条 `verified` 引理。[引理摘要](evidence/g4/common-w-acceptance-public-ingress.log)
+
+```sh
+tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=45 --prove +RTS -N1 -RTS common_w_acceptance_public_ingress.spthy
+```

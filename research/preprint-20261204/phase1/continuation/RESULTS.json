@@ -503,6 +503,114 @@
       ]
     },
     {
+      "model_id": "CommonWAcceptancePublicIngress",
+      "model_path": "formal/tamarin/common_w_acceptance_public_ingress.spthy",
+      "model_sha256": "3c7921bb78fae199eff33a3925955be4d4ed25663a601ed6f751dddc3fc3422b",
+      "scope": "CommonW abstracts one dependency and one authority transition with an honest private upstream guard input and public claim and signature at final acceptance",
+      "limitations": [
+        "The opaque authority context includes dependency identity; the concrete holder claim uses the profile, scope, operation ID, ticket ID and nonce",
+        "Private upstream issuance and challenge delivery, trusted registry, fixed guard derivation and one accepted transition per instance",
+        "No concrete parser, time windows, re-Guard transaction, receipt durability or repeated acceptance lifecycle"
+      ],
+      "evidence_paths": [
+        "evidence/g4/common-w-acceptance-public-ingress.log",
+        "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz",
+        "evidence/g4/public-ingress-positive-controls.log"
+      ],
+      "lemmas": [
+        {
+          "id": "initial_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 16,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "prepared_then_published_then_reissued_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 23,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "revoke_after_prepare_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 8,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "unavailable_after_prepare_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 8,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accept_has_matching_prepared_request_and_holder_proof",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 6,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accept_uses_published_unsuperseded_dependency",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 439,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "unavailable_does_not_create_acceptance",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 48,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "revoked_does_not_create_acceptance",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 48,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accept_freezes_the_checked_projection",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 2,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-public-ingress.log",
+            "evidence/g4/common-w-acceptance-public-ingress.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    {
       "model_id": "CommonWAcceptanceBoundary",
       "model_path": "formal/tamarin/common_w_acceptance_boundary.spthy",
       "model_sha256": "6f88af4bb6b02932df1f316986ee5ed3b07b75ab216f9907122410718371f969",

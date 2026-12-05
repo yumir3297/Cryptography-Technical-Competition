@@ -1,0 +1,17 @@
+Run from a fresh scratch directory containing the exact model file.
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=45 --prove +RTS -N1 -RTS common_w_acceptance_public_ingress.spthy
+Versions: Tamarin 1.12.0 and Maude 3.5.1
+Model SHA-256: 3c7921bb78fae199eff33a3925955be4d4ed25663a601ed6f751dddc3fc3422b
+Raw log SHA-256: 859b867393fcde0adeeb076daa84ebe891aaed015fd978fced880d1e97098997
+Outer timeout: 90 seconds. Processing time: 7.97 seconds. Exit: 0.
+All wellformedness checks were successful.
+
+initial_accept_exists (exists-trace): verified (16 steps)
+prepared_then_published_then_reissued_accept_exists (exists-trace): verified (23 steps)
+revoke_after_prepare_exists (exists-trace): verified (8 steps)
+unavailable_after_prepare_exists (exists-trace): verified (8 steps)
+accept_has_matching_prepared_request_and_holder_proof (all-traces): verified (6 steps)
+accept_uses_published_unsuperseded_dependency (all-traces): verified (439 steps)
+unavailable_does_not_create_acceptance (all-traces): verified (48 steps)
+revoked_does_not_create_acceptance (all-traces): verified (48 steps)
+accept_freezes_the_checked_projection (all-traces): verified (2 steps)

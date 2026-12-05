@@ -1,0 +1,17 @@
+Frozen implementation: 57ce184544a5e4f721bf6c716ad99826da548012
+Research checkout: 14cac3ab6914cce7fd10c375f179f454f81ca5f4
+Source check: git diff --exit-code 57ce184544a5e4f721bf6c716ad99826da548012 -- competition (exit 0)
+
+Command: ../zjj-research-tools/venv/bin/python -m unittest -v competition.tests.test_common_w.SharedWTests.test_three_profiles_share_real_acceptance_and_pending_outbox_transaction
+Exit: 0
+Observed: Ran 1 test in 5.181s, OK
+Raw stderr SHA-256: c31f38950ea3466fa8a4268b302cde3847dd9469255fc6af30f09af8dffd8ac4
+
+Command: ../zjj-research-tools/venv/bin/python -m unittest -v competition.tests.test_operation_transport.OperationTransportTests.test_http_short_renewal_acceptance_and_one_effect
+First exit: 1
+Diagnostic: socket.bind rejected by local sandbox with PermissionError: [Errno 1] Operation not permitted
+First raw stderr SHA-256: e618b95af7c41c6ce567a79684817c2fd17b4b736499f0eae01889b672417aec
+Rerun: same command with local loopback binding permitted
+Rerun exit: 0
+Observed: Ran 1 test in 6.285s, OK
+Rerun raw stderr SHA-256: 6aba5c8137f0715dd7d57757a7f9f456d7b3d01e08964e5322e4029910505de9
