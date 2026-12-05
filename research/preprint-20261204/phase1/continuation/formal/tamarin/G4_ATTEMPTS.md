@@ -53,3 +53,9 @@
 工具同时标记未选引理为 `analysis incomplete`，属于本次调用未执行的项目。日志收录所选引理的证明段及工具摘要，并记录完整 stdout 的 SHA-256。模型使用私有状态交接、给定业务依赖、抽象受保护头部，并在 Permit 加入 IssueRequest 引用。结论限于两个诚实签名路径的存在性。与权威更新相结合的可达性与公开网络对手下的完整 S1–S5 仍需在同等语义中验证。[有复核](../../evidence/g4/honest-chain-required-witness.log) · [无复核](../../evidence/g4/honest-chain-no-review-witness.log)
 
 同一模型另行选取两条全轨迹引理，以相同的外层预算和推导检查预算运行，退出 0，耗时 34.97 秒。无需复核的终止事件有此前同上下文的诚实起点；需要复核的终止事件有此前对应的 V 复核事件。两条各 3 步。两条存在见证的独立成功排除了此模型中终止事件不可达所致的空真。模型终止点对应抽象 guard 成功，与 W 的 ticket、接受 nonce、提交事务和回执并不完全对应。Challenge 的会话号、nonce、attempt_id 和精确保护头部仍缺，且没有公开网络重组语义。故两条 correspondence 仅覆盖诚实阶段交接。[证明日志](../../evidence/g4/honest-chain-correspondence.log)
+
+## 公开网络草案的延长预算
+
+在未修改的 `direct_full.spthy` 上运行 `tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --lemma=required_witness --prove=required_witness --stop-on-trace=BFS +RTS -N2 -RTS formal/tamarin/direct_full.spthy`。外层设定 600 秒，工具实际记录 756.24 秒并因外层信号退出 142。会话在运行期间曾中断，本次没有证据将实际墙钟与配置上限的差异归因于具体组件。推导检查和 sources saturation 完成，搜索到深度 17，结束前没有引理摘要，状态仍为 `INCONCLUSIVE`。
+
+草案的可选分支仍签发 V Review，接收规则的依赖来自输入，且应用的版本、时间和数据库边界未纳入。即使必需分支找到见证，也仅能说明该草案语义中的可达路径。[原始运行日志](../../evidence/g4/direct-network-required-budget.log)
