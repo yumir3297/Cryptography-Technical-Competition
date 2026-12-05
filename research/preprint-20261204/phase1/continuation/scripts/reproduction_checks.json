@@ -327,6 +327,28 @@
       "stdout_equal_file": "@portfolio@/evidence/g7/external-acp-authentication-examples.json"
     },
     {
+      "id": "g7_acceptance_unknown_matrix",
+      "group": "G7",
+      "argv": [
+        "@python@",
+        "@portfolio@/implementation/acceptance_unknown_matrix.py"
+      ],
+      "cwd": "@root@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": [
+        "\"case_count\": 9",
+        "\"passed\": true"
+      ],
+      "stdout_equal_file": "@portfolio@/evidence/g7/acceptance-unknown-matrix.json",
+      "inputs": [
+        "@portfolio@/implementation/acceptance_unknown_matrix.py",
+        "@root@/competition/core/common_w.py",
+        "@root@/competition/core/event_clock.py",
+        "@root@/competition/core/trusted_state.py"
+      ]
+    },
+    {
       "id": "g7_accepted_projection_matrix",
       "group": "G7",
       "argv": [

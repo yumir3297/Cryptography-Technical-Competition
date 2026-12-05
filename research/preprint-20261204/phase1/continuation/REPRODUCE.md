@@ -460,3 +460,7 @@ done
 ```sh
 python research/preprint-20261204/phase1/continuation/implementation/acp_authentication_examples.py "$ACP_CHECKOUT"
 ```
+
+### G7 准备后未知状态与恢复
+
+由仓库根目录和竞赛依赖环境运行 `python research/preprint-20261204/phase1/continuation/implementation/acceptance_unknown_matrix.py`。统一复验用例为 `g7_acceptance_unknown_matrix`。预期三个 Profile 各三种未知状态，失败后业务表与接受 nonce 状态保持一致，恢复后九组正常提交。[结果](evidence/g7/acceptance-unknown-matrix.json)

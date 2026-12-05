@@ -85,3 +85,11 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 七次真实接受全部通过。逐份验签并核对 46 份链上报文，另核对每份签名回执与其 COMMIT 内容摘要一致。COMMIT 的上下文与审批、授权、Permit 和 CommitProof 引用均匹配独立计算结果。各样本新增一条接受和一条 outbox，领取和外部效果均为零。PAY 的 Basis 为 9 项，报文和 COMMIT 分别为 15、17、17 项。IND 的 RELEASE、QUARANTINE 为 18 项，INSPECT 和 MED 默认模板为 21 项。
 
 本批增加 IND 的 QUARANTINE 以及对每条样本的 Basis、全链签名和回执检查。样本为正常路径，未覆盖任务书各类拒绝、未知条件或 MED 的其他模板。公开结果只保留用例、计数和逐项判定，省去随机对象引用和签名内容。[脚本](accepted_projection_matrix.py) · [实测结果](../evidence/g7/accepted-projection-matrix.json)
+
+## 准备后权威信息不可用与恢复
+
+每个 Profile 用完整的合法签名链准备票据和接受挑战，然后在独立临时账本模拟三种故障。第一种暂时移除该操作的否决覆盖行。第二种暂时移除 PAY ORDER 或 IND/MED EVIDENCE 的当前行。第三种沿用现有时钟回归的故障注入方式，在事务内第二次 Guard 核验后延迟，触发正常的时钟样本年龄检查。两类缺失行均从同一账本恢复原字节，模拟短暂不可读。没有生成替代授权记录。
+
+九个样本分别返回预计的 `DENY_COVERAGE_UNKNOWN`、`STATE_UNAVAILABLE` 与 `CLOCK_UNKNOWN`。对照失败前、失败后和恢复后新接受前的九张已接受业务表，包括接受序列、操作、意图、已消费引用、业务可变状态、资源、预留、flight 和 outbox，行集合均保持相等。首次接受 nonce 的消费回滚。恢复后用同一准备票据和新的接受挑战，九个正常控制均提交，各增一条接受和一条 outbox，无领取或外部效果。
+
+这是本地故障注入，覆盖三种选择的未知来源及恢复行为。否决事实存在、信任域远程故障和全部未知原因仍需各自的直接证据。[脚本](acceptance_unknown_matrix.py) · [九组结果](../evidence/g7/acceptance-unknown-matrix.json)
