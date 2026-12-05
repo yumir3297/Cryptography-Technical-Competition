@@ -464,3 +464,7 @@ python research/preprint-20261204/phase1/continuation/implementation/acp_authent
 ### G7 准备后未知状态与恢复
 
 由仓库根目录和竞赛依赖环境运行 `python research/preprint-20261204/phase1/continuation/implementation/acceptance_unknown_matrix.py`。统一复验用例为 `g7_acceptance_unknown_matrix`。预期三个 Profile 各三种未知状态，失败后业务表与接受 nonce 状态保持一致，恢复后九组正常提交。[结果](evidence/g7/acceptance-unknown-matrix.json)
+
+### G7 已知否决与后续批准
+
+从仓库根目录使用竞赛依赖解释器执行 `python research/preprint-20261204/phase1/continuation/implementation/acceptance_deny_matrix.py`。统一复验用例为 `g7_acceptance_deny_matrix`。应看到三个正常控制提交，六个已知否决样本各两次拒绝，业务状态保持一致。[结果](evidence/g7/acceptance-deny-matrix.json)

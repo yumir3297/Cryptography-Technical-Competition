@@ -93,3 +93,9 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 九个样本分别返回预计的 `DENY_COVERAGE_UNKNOWN`、`STATE_UNAVAILABLE` 与 `CLOCK_UNKNOWN`。对照失败前、失败后和恢复后新接受前的九张已接受业务表，包括接受序列、操作、意图、已消费引用、业务可变状态、资源、预留、flight 和 outbox，行集合均保持相等。首次接受 nonce 的消费回滚。恢复后用同一准备票据和新的接受挑战，九个正常控制均提交，各增一条接受和一条 outbox，无领取或外部效果。
 
 这是本地故障注入，覆盖三种选择的未知来源及恢复行为。否决事实存在、信任域远程故障和全部未知原因仍需各自的直接证据。[脚本](acceptance_unknown_matrix.py) · [九组结果](../evidence/g7/acceptance-unknown-matrix.json)
+
+## 已知否决与后续批准
+
+对 PAY、IND、MED 各运行独立正常控制、U 的 EXECUTE 否决及 V 的适用复核用途否决。所有操作先通过现有签名流程与准备入口。使用正常签名代理和发布入口为同一操作依次发布 DENY 与 APPROVE。分别在发布 DENY 后、发布 APPROVE 后用新的持有者接受挑战尝试接受。通过登记公钥独立验签，核对两条发布日志的上下文、用途、判定、精确引用和顺序。
+
+三条正常控制均提交。六个已知否决样本在后续批准前后共十二次返回 `REVIEW_DENY`，区分于缺失否决覆盖的 `DENY_COVERAGE_UNKNOWN`。每次拒绝前后对照九张业务表及 nonce，验证无新增业务接受或消费。六个否决账本的接受、outbox、领取和外部效果计数均为零。结论适用于该操作和 Basis 的完整否决覆盖，未涉及新 Basis 的重新授权或其他发布生命周期。[脚本](acceptance_deny_matrix.py) · [结果](../evidence/g7/acceptance-deny-matrix.json)
