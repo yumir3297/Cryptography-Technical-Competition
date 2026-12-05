@@ -327,6 +327,29 @@
       "stdout_equal_file": "@portfolio@/evidence/g7/external-acp-authentication-examples.json"
     },
     {
+      "id": "g7_role_regrant_acceptance",
+      "group": "G7",
+      "argv": [
+        "@python@",
+        "@portfolio@/implementation/role_regrant_acceptance.py"
+      ],
+      "cwd": "@root@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": [
+        "\"case_count\": 3",
+        "\"passed\": true"
+      ],
+      "stdout_equal_file": "@portfolio@/evidence/g7/role-regrant-acceptance.json",
+      "inputs": [
+        "@portfolio@/implementation/role_regrant_acceptance.py",
+        "@portfolio@/implementation/acceptance_deny_matrix.py",
+        "@portfolio@/implementation/acceptance_unknown_matrix.py",
+        "@root@/competition/core/trusted_state.py",
+        "@root@/competition/core/authorization.py"
+      ]
+    },
+    {
       "id": "g7_acceptance_deny_matrix",
       "group": "G7",
       "argv": [

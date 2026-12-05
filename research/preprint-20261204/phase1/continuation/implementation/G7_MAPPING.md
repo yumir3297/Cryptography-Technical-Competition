@@ -115,3 +115,11 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 | TLC 分离检查与提交，省略复查时允许旧版本接受 | 抽象造成。真实 CommonW 在接受写事务中复查，合法发布先行的十个样本均拒绝旧候选。[抽象轨迹](../evidence/g5-check-commit-Unchecked.raw.log.gz) · [实测](../evidence/g7/policy-acceptance-concurrency-20.json) |
 | Tamarin 动态单依赖准备后状态不可用，禁止新接受 | 语义可映射并有回归。真实三个 Profile 的必要来源暂时缺失均返回 `STATE_UNAVAILABLE` 并回滚。符号模型是一条权威依赖，实测触发在实际来源读取。[模型引理](../evidence/g4/protected-chain-current-authority-prefix.log) · [实测](../evidence/g7/acceptance-unknown-matrix.json) |
 | TLC 回执失败后可恢复并保持冻结记录 | 局部语义可映射。实际进程提交后退出，恢复的回执仍绑定原冻结记录。重复领取的真实竞争另有同一 attempt 证据，两种实测来自独立用例。[回执与领取轨迹](../evidence/g5-lifecycle-ReceiptRecovery.raw.log.gz) · [实现测试](../evidence/g5-lifecycle-implementation.raw.log.gz) |
+
+## 同一 ROLE 的撤销、再授予及重新签发
+
+三个 Profile 分别使用原链准备票据。经 C 真实签名发布，将同一 G 角色记录从第 1 版有效推进至第 2 版撤销，再至第 3 版有效。两个变化各用新的接受挑战检验旧票据，随后为同一业务输入的新操作重新派生并签发。检查三条权威发布日志中的版本、活动标记、独立记录引用及当前行，并核对新 Permit 与冻结 COMMIT 的依赖引用。
+
+撤销后的三组旧票据均返回 `REVOKED`。再授予后 PAY 返回 `DEP_CONFLICT`，IND 和 MED 返回 `BASIS_BINDING`，与资格是否进入 Basis 投影一致。六次拒绝均回滚业务状态及接受 nonce。新签发的三组各提交一次，冻结同一第 3 版资格，每账本仅一条接受和一条 outbox，未领取或触发外部效果。
+
+本组覆盖角色资格更新，密钥撤销墓碑、其他角色和更多状态组合有不同的规则及边界。[脚本](role_regrant_acceptance.py) · [结果](../evidence/g7/role-regrant-acceptance.json)

@@ -472,3 +472,7 @@ python research/preprint-20261204/phase1/continuation/implementation/acp_authent
 ### G7 POLICY 发布与接受的二十次复跑
 
 从仓库根目录使用竞赛依赖环境运行 `python research/preprint-20261204/phase1/continuation/implementation/policy_acceptance_concurrency.py --repetitions 10`。统一用例为 `g7_policy_acceptance_concurrency_20`。预期两个写事务顺序各通过十次，外部效果为零。[逐样本结果](evidence/g7/policy-acceptance-concurrency-20.json)
+
+### G7 ROLE 撤销、再授予与重新接受
+
+从仓库根目录使用竞赛依赖解释器运行 `python research/preprint-20261204/phase1/continuation/implementation/role_regrant_acceptance.py`。统一复验用例为 `g7_role_regrant_acceptance`。三个 Profile 分别应在撤销和再授予后拒绝旧票据，并使用新签发链提交。[结果](evidence/g7/role-regrant-acceptance.json)
