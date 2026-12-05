@@ -42,3 +42,11 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 - 先发布，再生成新候选的签发链、准备并接受。COMMIT 的 21 项依赖见证与读取的权威 revision/ref 一致。
 
 两条路径均 `COMMITTED`，无工具执行调用。真实夹具的发布是 ROLE 更新，TLC 具名见证使用 POLICY 更新。对应的是同一类型的顺序及冻结义务，各自的依赖键与事务实现边界不同。两个顺序是独立串行样本；此前既有并发回归的更新对象是提交链。未对 C 发布与接受同时启动并强制选定胜出的次序。[实测 JSON](../../evidence/g5-common-w-positive-schedules.json)
+
+## 同一账本的共享 POLICY 双接受
+
+在一个临时 `IND-DEMO-1` CommonW 账本中，先通过真实签发、prepare 和 accept 提交操作 A。随后通过既有夹具登记第二个工业单位。C 对同一 POLICY 键签发并发布 revision 2，更新第二个单位的 TASK 策略绑定，再重新签发并提交操作 B。
+
+两个操作各冻结 21 项依赖，A 和 B 的 POLICY 条目分别绑定实际的 revision 1 和 revision 2 及其精确引用。B 的依赖快照与权威读数一致。B 提交后，A 的冻结记录内容保持一致。账本观察到两条接受、两条 outbox、零执行 attempt、零工具执行调用、零结算。
+
+此结果在一个真实事务账本中对应 `TwoAcceptsAcrossPolicy` 的串行形状。夹具另含登记、TASK 发布和签发步骤。C 发布与 CommonW 接受在本次实验中依次执行，实际事务竞争及非原子模型对照仍待验证。[实测 JSON](../../evidence/g5-shared-policy-positive.json)

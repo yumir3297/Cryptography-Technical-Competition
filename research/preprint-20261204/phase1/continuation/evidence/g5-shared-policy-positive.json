@@ -1,0 +1,66 @@
+{
+    "counts": {
+        "accepts": 2,
+        "attempts": 0,
+        "cancellations": 0,
+        "confirmed_simulated_effects": 0,
+        "exec_invocations": 0,
+        "execution_sends_observed": 0,
+        "execution_sends_unobserved_upper_bound": 0,
+        "goal_blocked": 0,
+        "goal_done": 0,
+        "goal_links": 0,
+        "goal_pending": 0,
+        "halts": 0,
+        "outbox": 2,
+        "queries": 0,
+        "settlements": 0
+    },
+    "ledger": "shared CommonW IND-DEMO-1 ledger",
+    "passed": true,
+    "policy_key": [
+        "lab",
+        "tenant-1",
+        "industrial"
+    ],
+    "profile": "IND-DEMO-1",
+    "schedules": {
+        "A_before_C": {
+            "acceptance_state": "COMMITTED",
+            "commit_checked_deps": 21,
+            "commit_frozen_after_C_and_B": true,
+            "operation_id": "FH1G9HYfo07T9Wd7dV-zrA",
+            "policy_key": [
+                "lab",
+                "tenant-1",
+                "industrial"
+            ],
+            "policy_ref": "rhIAot5dar4lJFtOsWzOubd0w3-rWEIuR6ZlIOePnQM",
+            "policy_revision": "1"
+        },
+        "B_after_C": {
+            "acceptance_state": "COMMITTED",
+            "commit_checked_deps": 21,
+            "current_dependency_binding": true,
+            "operation_id": "F3X5O-el7k49gA-EroYETw",
+            "policy_key": [
+                "lab",
+                "tenant-1",
+                "industrial"
+            ],
+            "policy_ref": "kgs6gmUJDEuMyZt62J5Hm0ipnOF7T1NPiu5_iJ1jeAE",
+            "policy_revision": "2"
+        },
+        "C_policy_revision_2": {
+            "policy_key": [
+                "lab",
+                "tenant-1",
+                "industrial"
+            ],
+            "policy_ref": "kgs6gmUJDEuMyZt62J5Hm0ipnOF7T1NPiu5_iJ1jeAE",
+            "policy_revision": "2",
+            "task_ref": "C4bW_y_i0-y9fefMQcgBmaROPO8nMIWk8QFNNfDfa8M"
+        }
+    },
+    "scope": "same temporary CommonW ledger; no effect endpoint called"
+}

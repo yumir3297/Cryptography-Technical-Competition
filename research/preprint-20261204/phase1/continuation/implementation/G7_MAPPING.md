@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | `PolicyThenAccept`：发布、准备、接受 | C 发布当前视图，fixture 重新签发合法链，W prepare/accept 冻结当前依赖。第二个独立 corpus 实际提交，COMMIT 的 21 条依赖与权威当前视图一致。 | 更新为 U 的 ROLE，而模型更新 POLICY。实际历史另有重新签发步骤。 |
 | `AcceptThenPolicy`：准备、接受、发布 | 第一个 corpus 先提交，再由 C 合法发布 U 的 ROLE，revision 由 1 升至 2，既有冻结记录保持完全相等。 | 对应发布/接受时序及冻结边界，POLICY 专属行为仍待验证。 |
-| `TwoAcceptsAcrossPolicy`：同一个依赖在两次接受间更新 | W 各次接受可通过相同机制独立冻结其检查视图。 | 现有夹具分用两个权威库。缺少同一账本、同一 POLICY 键、两个不同操作及两个历史 COMMIT 的联合观测。 |
+| `TwoAcceptsAcrossPolicy`：同一个依赖在两次接受间更新 | 同一 IND 账本和同一 POLICY 键下，两个不同单位的操作先后提交，分别冻结 revision 1、2 及精确引用。第二次提交后首条冻结记录内容一致。 | 实测还包含单位登记、TASK 发布和重新签发。此路径为串行观测。 |
 
-前两条来自[正向夹具记录](../evidence/g5-common-w-positive-schedules.json)，两次都没有调用工具效果端点。第三条见[抽象见证](../evidence/g5-witness-TwoAcceptsAcrossPolicy.log)。
+前两条来自[ROLE 正向夹具](../evidence/g5-common-w-positive-schedules.json)，第三条见[共享 POLICY 正向夹具](../evidence/g5-shared-policy-positive.json)及[抽象见证](../evidence/g5-witness-TwoAcceptsAcrossPolicy.log)。这些记录中的工具执行调用数均为零。
 
 ## 既有回归能力矩阵
 

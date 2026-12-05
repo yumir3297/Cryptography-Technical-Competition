@@ -223,3 +223,11 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 ```sh
 python research/preprint-20261204/phase1/continuation/implementation/scene_dependency_oracle.py
 ```
+
+### G5 同账本共享 POLICY 双接受
+
+从仓库根目录使用已固定依赖的 Python 3.13 环境运行。预期同一 POLICY 键的两个精确引用分别绑定 revision 1 和 2，两个操作均 `COMMITTED`，21 项依赖分别冻结，首次冻结记录在后续提交后内容一致，工具执行调用为零。
+
+```sh
+python research/preprint-20261204/phase1/continuation/implementation/shared_policy_positive.py
+```
