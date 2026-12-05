@@ -47,3 +47,9 @@
 - G8 的现行清单校验已通过。逐命令复验仍是交付入口，完整自动化与其余闸门的运行证据尚未齐备。[复验说明](REPRODUCE.md)
 - G5 新增同一 IND 账本的共享 POLICY 双接受。两条 COMMIT 分别冻结 revision 1 和 2，且第一条在第二次接受后保持原内容。同一次实验的 C 发布和接受为串行操作，实际事务同时竞争及非原子对照仍待验证。[实测 JSON](evidence/g5-shared-policy-positive.json)
 - G7 补充固定版本 onedoor 3 项与 AP2 SDK 4 项原生测试，以及一项 AP2 精确 Checkout 引用正向重建，均通过。ACP-15 为来源映射，AADP V17 的状态机制在固定参考实现中不具备，论文 AP2-02 案例与部署行为仍未复验。[外部执行与映射](implementation/EXTERNAL_SEMANTIC_MAP.md)
+
+## 统一入口复验
+
+新入口读取有 28 项的检查清单，逐项核对退出码、具名 Tamarin 引理、TLC 状态总数或预期见证，以及真实实现和外部对照的运行输出。分三批得到全部 28 项的通过结果。干净 Git 检出通过 17 项，当时两个 CommonW 输出匹配规则未写对，另有三个外部检查因临时检出已清理而阻塞。修正两个规则并按固定版本重建外部环境后，补跑的五项均通过。TLC 因本机 RMI 套接字权限分批执行，共通过六项，Medium 再次得到 512,424 个不同状态。
+
+每项的实际退出码、时间和输出散列已归档。各批的原始 stdout、stderr 和元数据保存在本地研究工具目录 `evidence/g8-catalogue-20261205/`。复验结论限于登记检查。完整研究闸门仍有未完成的性质和案例，G8 保持 `PARTIAL`。[机器可读复验摘要](evidence/g8/catalogue-reproduction.json)
