@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=240",
+    "--stop-on-trace=SEQDFS",
+    "--bound=32",
+    "--lemma=required_review_fresh_accept_exists",
+    "--prove=required_review_fresh_accept_exists",
+    "+RTS",
+    "-N2",
+    "-RTS",
+    "protected_chain_common_w_public_ingress.spthy"
+  ],
+  "model_sha256": "753059260f283022a01b1c8ca332a9a4d4cde16d72dc82598e5f00164f4ca979",
+  "timeout_seconds": 240,
+  "exit": -15,
+  "interrupted": "SIGTERM on outer time limit",
+  "wall_seconds": 240.0,
+  "lemma": "required_review_fresh_accept_exists",
+  "status": "INCONCLUSIVE",
+  "last_observed_phase": "Sources saturation completed",
+  "raw_log_sha256": "05522658971990b2cd04a7b5d6d7e3e5b85f524075caaffa504373f17c093a8a",
+  "evidence_paths": [
+    "evidence/g4/integrated-public-ingress-seqdfs.raw.log.gz"
+  ]
+}

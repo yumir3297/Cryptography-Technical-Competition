@@ -173,3 +173,5 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 以 `protected_chain_common_w.spthy` 为基线，仅把最终持有者提交的声明与签名改为 `Out/In`。有复核和无复核的上游签名链、私有待接受状态、签名验证、全局限制及全部引理均经语义差异检查。相对独立单依赖实验，这一变体保留完整的两条私有上游签名路径及受保护对象溯源。接受规则使用准备时保留的 H 公钥和待接受状态重建声明。实现另在接受事务中检查有效期、现行资格和完整 Guard。
 
 严格运行完成推导及来源饱和。四引理广度优先搜索最后报告深度 4，未输出引理判定。预定 600 秒，实际 639.25 秒时由 SIGINT 结束，退出 130。两条可达性和两条溯源引理均记为 `INCONCLUSIVE`。原私有版的四条已验证结果及单依赖公开入口的九条已验证结果各自保留。真实实现的执行、查询与单次结算，以及认证查询无执行回归均通过。[模型](protected_chain_common_w_public_ingress.spthy) · [摘要](../../evidence/g4/integrated-public-ingress-bfs.log) · [原始输出](../../evidence/g4/integrated-public-ingress-bfs.raw.log.gz) · [实现回归](../../evidence/g4/integrated-public-ingress-positive-controls.log)
+
+对同一模型 SHA 单独选择有复核的存在引理，使用顺序深度优先搜索并将证明深度上限设为 32。严格推导与来源饱和完成，240 秒外层时限导致该进程组收到 SIGTERM。日志没有引理摘要，也没有证据表明达到了配置深度。该引理仍为 `INCONCLUSIVE`。[退出与命令](../../evidence/g4/integrated-public-ingress-seqdfs.json) · [原始输出](../../evidence/g4/integrated-public-ingress-seqdfs.raw.log.gz)
