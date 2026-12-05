@@ -50,3 +50,11 @@ TLC 2.19 完成模型检查，退出 0。报告生成 400,593 状态、44,409 �
 两个操作各冻结 21 项依赖，A 和 B 的 POLICY 条目分别绑定实际的 revision 1 和 revision 2 及其精确引用。B 的依赖快照与权威读数一致。B 提交后，A 的冻结记录内容保持一致。账本观察到两条接受、两条 outbox、零执行 attempt、零工具执行调用、零结算。
 
 此结果在一个真实事务账本中对应 `TwoAcceptsAcrossPolicy` 的串行形状。夹具另含登记、TASK 发布和签发步骤。C 发布与 CommonW 接受在本次实验中依次执行，实际事务竞争及非原子模型对照仍待验证。[实测 JSON](../../evidence/g5-shared-policy-positive.json)
+
+## 同一操作的旧候选退休与重新准备
+
+`MediumReprepare` 复用 Medium 的准备、发布、接受和历史回放规则，并允许对尚未接受且 POLICY 版本已变化的操作退休旧候选。配置含两个操作、四个依赖键、两个版本和最多五条历史事件。类型检查包含退休事件，安全检查分别覆盖依赖闭包、scope、准备快照、复核条件、事件时回放及每操作至多一次接受。SANY 通过。TLC 生成 800,879 个状态，检查 96,176 个不同状态，队列清空，深度 6，退出 0。[安全检查](../../evidence/g5-ReprepareSafety.log)
+
+独立的可达性配置通过检查目标历史的否定，找到 `opA` 在 POLICY 0 时准备、POLICY 发布到 1、退休旧候选、按 1 重新准备、按 1 接受的完整轨迹。最终见证冻结 POLICY 1 和所需 TASK、POLICY 两项，TLC 报告指定否定不变量被违反并退出 12。该次为找到第一条见证后停止。初次配置把表达式直接写在 `CONSTRAINT` 后，TLC 退出 151；最终配置采用具名谓词。[五步见证](../../evidence/g5-ReprepareWitness.log) · [初次配置错误](../../evidence/g5-reprepare-initial.log)
+
+退休是模型中的候选选择，重签、当前提交切换、真实并发和完整事务生命周期仍待验证。[实现边界](SOURCE_BOUNDARIES.md)

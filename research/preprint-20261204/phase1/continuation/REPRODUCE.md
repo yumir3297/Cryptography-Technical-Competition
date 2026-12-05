@@ -303,3 +303,17 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --stop-on-trac
   --lemma=review_exact_provenance --prove=review_exact_provenance \
   +RTS -N2 -RTS formal/tamarin/honest_chain_exact_provenance.spthy
 ```
+
+### G5 同一操作的 POLICY 更新后重新准备
+
+将 `MediumAcceptance.tla`、`MediumReprepare.tla`、`ReprepareSafety.cfg` 和 `ReprepareWitness.cfg` 复制至新的临时目录。在该目录使用现有绝对路径 `TLA_JAR`。
+
+```sh
+java -cp "$TLA_JAR" tla2sany.SANY MediumReprepare.tla
+java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+  -workers 1 -seed 1 -fp 0 -config ReprepareSafety.cfg MediumReprepare
+java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+  -workers 1 -seed 1 -fp 0 -config ReprepareWitness.cfg MediumReprepare
+```
+
+安全配置应退出 0，检查 96,176 个不同状态并清空队列。见证配置应退出 12 且报告 `NoReprepareAfterPolicy` 被违反。核对输出中的五步历史及最终冻结的 POLICY 版本 1。

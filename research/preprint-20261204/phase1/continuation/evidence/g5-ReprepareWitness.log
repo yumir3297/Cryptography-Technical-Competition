@@ -1,0 +1,338 @@
+exit_status=12
+bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350  MediumAcceptance.tla
+8656f9c3d39d06c4c49758f46252aaa7068e855e8450d4e6652591c31e1f74ba  MediumReprepare.tla
+04427751d93cc77ca04d714623e26b3e95bfecf78c9e1153290896da19d17ace  ReprepareWitness.cfg
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 10 cores with 3641MB heap and 64MB offheap memory [pid: 4549] (Mac OS X 26.5.1 aarch64, Amazon.com Inc. 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /private/tmp/zjj-g5-reprepare-final.FbExV5/MediumReprepare.tla
+Parsing file /private/tmp/zjj-g5-reprepare-final.FbExV5/MediumAcceptance.tla
+Parsing file /private/var/folders/xj/5xnds6792gd7s77vmpz8hqtw0000gn/T/Naturals.tla
+Parsing file /private/var/folders/xj/5xnds6792gd7s77vmpz8hqtw0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/xj/5xnds6792gd7s77vmpz8hqtw0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module MediumAcceptance
+Semantic processing of module MediumReprepare
+Starting... (2026-12-05 15:42:46)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 15:42:46.
+Error: Invariant NoReprepareAfterPolicy is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ current = [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = <<>>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 0
+/\ prepared = [opA |-> <<>>, opB |-> <<>>]
+
+State 2: <Prepare line 77, col 3 to line 90, col 27 of module MediumAcceptance>
+/\ current = [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ op |-> "opA",
+     kind |-> "prepare",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 1
+/\ prepared = [ opA |->
+      << [ op |-> "opA",
+           policy |-> 0,
+           reviewRequired |-> FALSE,
+           seq |-> 0,
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>> ]
+
+State 3: <Publish line 36, col 3 to line 44, col 27 of module MediumAcceptance>
+/\ current = [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ op |-> "opA",
+     kind |-> "prepare",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "publish",
+     dep |-> "POLICY",
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 1,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0, 1>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 2
+/\ prepared = [ opA |->
+      << [ op |-> "opA",
+           policy |-> 0,
+           reviewRequired |-> FALSE,
+           seq |-> 0,
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>> ]
+
+State 4: <RetireStale line 5, col 3 to line 10, col 27 of module MediumReprepare>
+/\ current = [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ op |-> "opA",
+     kind |-> "prepare",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "publish",
+     dep |-> "POLICY",
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 1,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "invalidate",
+     dep |-> "POLICY",
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 2,
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0, 1>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 3
+/\ prepared = [opA |-> <<>>, opB |-> <<>>]
+
+State 5: <Prepare line 77, col 3 to line 90, col 27 of module MediumAcceptance>
+/\ current = [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [opA |-> <<>>, opB |-> <<>>]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ op |-> "opA",
+     kind |-> "prepare",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "publish",
+     dep |-> "POLICY",
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 1,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "invalidate",
+     dep |-> "POLICY",
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 2,
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "prepare",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 3,
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0, 1>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 4
+/\ prepared = [ opA |->
+      << [ op |-> "opA",
+           policy |-> 1,
+           reviewRequired |-> FALSE,
+           seq |-> 3,
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>> ]
+
+State 6: <Accept line 93, col 3 to line 109, col 27 of module MediumAcceptance>
+/\ current = [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0]
+/\ accepted = [ opA |->
+      << [ op |-> "opA",
+           policy |-> 1,
+           reviewRequired |-> FALSE,
+           seq |-> 4,
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>> ]
+/\ available = [ TASK |-> <<TRUE>>,
+  POLICY |-> <<TRUE>>,
+  EVIDENCE |-> <<TRUE>>,
+  PROFILE |-> <<TRUE>> ]
+/\ history = << [ op |-> "opA",
+     kind |-> "prepare",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 0,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "publish",
+     dep |-> "POLICY",
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 1,
+     snapshot |-> [TASK |-> 0, POLICY |-> 0, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "invalidate",
+     dep |-> "POLICY",
+     rev |-> 1,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 2,
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "prepare",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 3,
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ],
+   [ op |-> "opA",
+     kind |-> "accept",
+     dep |-> "TASK",
+     rev |-> 0,
+     avail |-> TRUE,
+     review |-> FALSE,
+     seq |-> 4,
+     snapshot |-> [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+     availSnapshot |->
+         [ TASK |-> TRUE,
+           POLICY |-> TRUE,
+           EVIDENCE |-> TRUE,
+           PROFILE |-> TRUE ] ] >>
+/\ reviewRequired = FALSE
+/\ published = [TASK |-> <<0>>, POLICY |-> <<0, 1>>, EVIDENCE |-> <<0>>, PROFILE |-> <<0>>]
+/\ nextSeq = 5
+/\ prepared = [ opA |->
+      << [ op |-> "opA",
+           policy |-> 1,
+           reviewRequired |-> FALSE,
+           seq |-> 3,
+           snapshot |->
+               [TASK |-> 0, POLICY |-> 1, EVIDENCE |-> 0, PROFILE |-> 0],
+           scope |-> "scopeA",
+           deps |-> {"TASK", "POLICY"} ] >>,
+  opB |-> <<>> ]
+
+79458 states generated, 79458 distinct states found, 70267 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 9 (minimum is 6, the maximum 11 and the 95th percentile is 10).
+Finished in 00s at (2026-12-05 15:42:47)

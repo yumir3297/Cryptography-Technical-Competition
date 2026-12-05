@@ -1,0 +1,29 @@
+exit_status=0
+bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350  MediumAcceptance.tla
+8656f9c3d39d06c4c49758f46252aaa7068e855e8450d4e6652591c31e1f74ba  MediumReprepare.tla
+e4bb73af723a2426441085279267b40109892326dd0d34661ac9afbb5bd0f734  ReprepareSafety.cfg
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 10 cores with 3641MB heap and 64MB offheap memory [pid: 4545] (Mac OS X 26.5.1 aarch64, Amazon.com Inc. 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /private/tmp/zjj-g5-reprepare-final.FbExV5/MediumReprepare.tla
+Parsing file /private/tmp/zjj-g5-reprepare-final.FbExV5/MediumAcceptance.tla
+Parsing file /private/var/folders/xj/5xnds6792gd7s77vmpz8hqtw0000gn/T/Naturals.tla
+Parsing file /private/var/folders/xj/5xnds6792gd7s77vmpz8hqtw0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/xj/5xnds6792gd7s77vmpz8hqtw0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module MediumAcceptance
+Semantic processing of module MediumReprepare
+Starting... (2026-12-05 15:42:42)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 15:42:42.
+Progress(6) at 2026-12-05 15:42:45: 626,666 states generated (626,666 s/min), 96,176 distinct states found (96,176 ds/min), 20,399 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.7E-9
+  based on the actual fingerprints:  val = 4.5E-10
+800879 states generated, 96176 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile is 9).
+Finished in 03s at (2026-12-05 15:42:46)
