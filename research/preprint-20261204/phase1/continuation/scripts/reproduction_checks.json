@@ -422,6 +422,142 @@
       ]
     },
     {
+      "id": "tlc_lifecycle_safety",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "Lifecycle.cfg",
+        "AcceptanceLifecycle"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 90,
+      "expected_exit": 0,
+      "require": [
+        "52134 distinct states found, 0 states left on queue"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/Lifecycle.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/Lifecycle.cfg"
+      ]
+    },
+    {
+      "id": "tlc_lifecycle_rollback",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "LifecycleRollback.cfg",
+        "AcceptanceLifecycle"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 90,
+      "expected_exit": 12,
+      "require": [
+        "Invariant NoRollbackWitness is violated"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/LifecycleRollback.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/LifecycleRollback.cfg"
+      ]
+    },
+    {
+      "id": "tlc_lifecycle_receipt_recovery",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "LifecycleReceiptRecovery.cfg",
+        "AcceptanceLifecycle"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 90,
+      "expected_exit": 12,
+      "require": [
+        "Invariant NoReceiptRecoveryWitness is violated"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/LifecycleReceiptRecovery.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/LifecycleReceiptRecovery.cfg"
+      ]
+    },
+    {
+      "id": "tlc_lifecycle_withdrawn_claim",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "LifecycleWithdrawnClaim.cfg",
+        "AcceptanceLifecycle"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 90,
+      "expected_exit": 12,
+      "require": [
+        "Invariant NoWithdrawnClaimWitness is violated"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/LifecycleWithdrawnClaim.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/AcceptanceLifecycle.tla",
+        "@portfolio@/formal/tla/LifecycleWithdrawnClaim.cfg"
+      ]
+    },
+    {
       "id": "tlc_check_commit_unchecked",
       "group": "G5",
       "argv": [

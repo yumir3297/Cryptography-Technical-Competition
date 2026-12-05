@@ -718,6 +718,20 @@
       }
     ]
   },
+  "acceptance_lifecycle": {
+    "model_path": "formal/tla/AcceptanceLifecycle.tla",
+    "model_sha256": "005bfe42a94c07cf34fe1736d9a1028bf77ba0ab6b310e6c729a7ee95bca5972",
+    "status": "VERIFIED_BOUNDED",
+    "scope": "Two operations, one authority dependency and two revisions",
+    "distinct_states": 52134,
+    "evidence_paths": [
+      "evidence/g5-lifecycle-safety.raw.log.gz",
+      "evidence/g5-lifecycle-Rollback.raw.log.gz",
+      "evidence/g5-lifecycle-ReceiptRecovery.raw.log.gz",
+      "evidence/g5-lifecycle-WithdrawnClaim.raw.log.gz",
+      "evidence/g5-lifecycle-implementation.raw.log.gz"
+    ]
+  },
   "counterexamples": [],
   "implementation": {"cases": 37, "baseline_only": false, "skipped": 0, "baseline_exit_code": 0, "supplemental_boundary_cases": 19, "supplemental_exit_code": 0, "g7_additional_defensive_controls": 8, "g7_serialized_positive_samples": 20, "g7_normal_freeze_profiles": 3, "g7_independent_pay_modes": 3, "g7_independent_ind_routes": 2, "g7_independent_med_cases": 1, "new_matrix_cases": 6, "evidence_paths": ["evidence/baseline-unittest-summary.txt", "evidence/g7/pay-dependency-oracle.json", "evidence/g7/scene-dependency-oracle.json"]},
   "external_comparison": [

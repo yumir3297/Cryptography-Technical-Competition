@@ -410,3 +410,7 @@ java -Xmx4g -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config Rechecked.c
 ### G5 POLICY 发布与接受并发
 
 从仓库根目录使用已安装竞赛依赖的解释器运行 `python research/preprint-20261204/phase1/continuation/implementation/policy_acceptance_concurrency.py`。统一复验用例为 `g5_policy_acceptance_concurrency`。预期 3 次 `COMMITTED`、3 次 `STALE`，且所有样本均无外部效果。[结果](evidence/g5-policy-acceptance-concurrency.json)
+
+### G5 提交、回执和领取的生命周期边界
+
+将 `AcceptanceLifecycle.tla` 和 `Lifecycle*.cfg` 复制到临时目录。在该目录使用固定的 `TLA_JAR`，运行 `java -cp "$TLA_JAR" tla2sany.SANY AcceptanceLifecycle.tla`。TLC 命令为 `java -Xmx4g -cp "$TLA_JAR" tlc2.TLC -workers 1 -seed 1 -fp 0 -config Lifecycle.cfg AcceptanceLifecycle`。安全配置预期退出 0。其余三个配置预期退出 12，各自给出否定见证谓词的轨迹。统一复验用例以 `tlc_lifecycle_` 开头。
