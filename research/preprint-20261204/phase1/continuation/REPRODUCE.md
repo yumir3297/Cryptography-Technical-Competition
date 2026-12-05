@@ -381,3 +381,7 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 同一模型的第二轮选取新接受的有序溯源与票据和冻结对应引理，外层上限 450 秒。预期两条均显示 `verified`。[命令与结果](evidence/g4/protected-chain-current-authority-provenance.log)
 
 上述动态模型两轮的原始文件可从 `evidence/g4/protected-chain-current-authority-original.spthy.gz` 解压到临时目录，文件名保存为 `protected_chain_current_authority.spthy`。当前新增观察和引理的版本可用 550 秒外层上限复验，预期八条选中引理均为 `verified`。[当前模型命令与结果](evidence/g4/protected-chain-current-authority-prefix.log)
+
+### G4 IND/MED 静态依赖投影
+
+复制 `formal/tamarin/scene_dependency_projection.spthy` 到新的临时目录，按日志中的命令用固定 Tamarin 和 Maude 运行，外层上限为 180 秒。预期五条存在引理及三条全轨迹引理全部显示 `verified`。[复验命令与结果](evidence/g4/scene-dependency-projection.log)

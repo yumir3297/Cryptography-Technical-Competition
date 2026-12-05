@@ -133,3 +133,9 @@
 当前模型添加五个签发观察和四条新引理。移除这些添加项后与上一版逐字节相同。新引理对有复核和无复核分别检查同次接受中的 Authorization、IssueRequest 和 Permit 引用，要求对应签发按序发生，并核对冻结的 Review 引用或无复核标记。IssueRequest 是接受核验对象，模型的 COMMIT 不单独冻结它的引用。
 
 本轮严格检查通过，八条选中引理均为 `verified`，处理时间 224.77 秒。两条上游溯源各 8 步。准备后撤销和准备后不可用的存在见证各 12 步。两条新接受见证各 10 步，撤销和不可用后的安全引理各 5 步。在同一模型版本上，状态进入路径与新接受排除均有直接运行证据。时间窗口、用途、受众、多复核集合和公开网络仍超出该模型范围。[摘要](../../evidence/g4/protected-chain-current-authority-prefix.log) · [原始输出](../../evidence/g4/protected-chain-current-authority-prefix.raw.log.gz)
+
+## IND 和 MED 的静态依赖投影与复核用途
+
+投影以适用的 POLICY、TASK、UNIT 或 ENCOUNTER、BEHAVIOR 及参与方的 KEY 和 ROLE 为输入。READER 作为独立资格。IND 的 INSPECT 增加 V 及其资格并要求 QUALITY_REVIEW。RELEASE 和 QUARANTINE 不需要复核。MED 的两个模板都要求临床复核并增加 V 的资格。路线、模板和角色来自 `competition/support/scene_contract.py:11–30`，派生和去重见 `competition/profiles/scene_bindings.py:47–77` 和 `competition/support/scene_base.py:30–38`，签名链声明与权威结果的比较见 `competition/core/authorization.py:48–73`。
+
+五条正常路径均可达。签名 Permit 的依赖及复核用途声明与较早的派生事件一致，也等于冻结投影。两条路线和用途约束引理均通过。模型采用预置、有效且已经认证的权威快照，签发和核验读取同一份投影。每个资格分量抽象一条完整依赖，别名的密钥和主体互异，排序与去重由符号项结构代表。模型只表示 Permit 的签名，复核用途作为独立的投影标签，与实际校验 Review 报文用途相对应。证据、身份和决策包的传递校验、PAY 规则、动态撤销、真实 CommonW 事务和公开网络仍需覆盖。结论保留为 S3 的局部符号证据。[摘要](../../evidence/g4/scene-dependency-projection.log) · [原始输出](../../evidence/g4/scene-dependency-projection.raw.log.gz)

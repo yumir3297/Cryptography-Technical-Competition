@@ -1,0 +1,24 @@
+Model: formal/tamarin/scene_dependency_projection.spthy
+Model SHA-256: f528aaa328323858125fc70ffd5464f7dfb7f8722484bb80bc3dc29060d1918a
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Outer timeout: 180 seconds
+Tamarin exit: 0
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=60 --stop-on-trace=BFS --prove +RTS -N2 -RTS scene_dependency_projection.spthy
+
+/* All wellformedness checks were successful. */
+summary of summaries:
+
+analyzed: scene_dependency_projection.spthy
+
+  processing time: 4.92s
+
+  release_exists (exists-trace): verified (5 steps)
+  quarantine_exists (exists-trace): verified (5 steps)
+  inspect_exists (exists-trace): verified (5 steps)
+  med_order_a_exists (exists-trace): verified (5 steps)
+  med_order_b_exists (exists-trace): verified (5 steps)
+  declaration_and_frozen_projection_match_prior_derivation (all-traces): verified (7 steps)
+  industrial_review_purpose_follows_route (all-traces): verified (20 steps)
+  medical_review_purpose_is_clinical (all-traces): verified (4 steps)
+
+==============================================================================

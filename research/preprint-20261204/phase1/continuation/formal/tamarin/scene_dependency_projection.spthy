@@ -1,0 +1,139 @@
+theory SceneDependencyProjection
+begin
+
+builtins: signing, hashing
+
+/*
+ * Static IND/MED projection under honest role registration. A private
+ * publication fixes an already authenticated, active authority snapshot.
+ * Each component below represents its members' complete namespace, key,
+ * revision and ref tuples. Aliases have distinct keys and subjects in this
+ * slice. Component order stands for canonical set order and deduplication.
+ * Currentness, source authentication, and remaining business checks are
+ * assumptions here. The only signed chain member modeled is the Permit.
+ */
+
+rule RegisterGateway:
+  [ Fr(~gateway) ]
+  -->
+  [ !GatewayKey(~gateway), !GatewayPublic(pk(~gateway)) ]
+
+rule Initialize:
+  let base = <'POLICY',~policy,'TASK',~task,'SCENE',~scene,'BEHAVIOR',~behavior>
+      principal = <'H',~keyH,~roleH,~readH,'E',~keyE,~roleE,
+                   'G',~keyG,~roleG,~readG,'X',~keyX,~roleX,~readX,
+                   'U',~keyU,~roleU,~readU>
+      reviewer = <'V',~keyV,~roleV,~readV>
+  in [ Fr(~scope), Fr(~policy), Fr(~task), Fr(~scene), Fr(~behavior),
+       Fr(~keyH), Fr(~roleH), Fr(~readH), Fr(~keyE), Fr(~roleE),
+       Fr(~keyG), Fr(~roleG), Fr(~readG), Fr(~keyX), Fr(~roleX), Fr(~readX),
+       Fr(~keyU), Fr(~roleU), Fr(~readU), Fr(~keyV), Fr(~roleV), Fr(~readV) ]
+  -->
+  [ NewScene(~scope,base,principal,reviewer) ]
+
+rule BindIndRelease:
+  [ NewScene(scope,base,principal,reviewer) ]
+  -->
+  [ SceneInputs('IND-DEMO-1',scope,'RELEASE','DEMO_NORMAL',base,principal,reviewer) ]
+
+rule BindIndQuarantine:
+  [ NewScene(scope,base,principal,reviewer) ]
+  -->
+  [ SceneInputs('IND-DEMO-1',scope,'QUARANTINE','DEMO_DEFECT',base,principal,reviewer) ]
+
+rule BindIndInspect:
+  [ NewScene(scope,base,principal,reviewer) ]
+  -->
+  [ SceneInputs('IND-DEMO-1',scope,'INSPECT','DEMO_UNCERTAIN',base,principal,reviewer) ]
+
+rule BindMedOrderA:
+  [ NewScene(scope,base,principal,reviewer) ]
+  -->
+  [ SceneInputs('MED-DEMO-1',scope,'DEMO-ORDER-A','DEMO_A',base,principal,reviewer) ]
+
+rule BindMedOrderB:
+  [ NewScene(scope,base,principal,reviewer) ]
+  -->
+  [ SceneInputs('MED-DEMO-1',scope,'DEMO-ORDER-B','DEMO_B',base,principal,reviewer) ]
+
+rule PublishIndWithoutReview:
+  let deps = <base,principal>
+  in [ SceneInputs('IND-DEMO-1',scope,action,label,base,principal,reviewer) ]
+  --[ IndUnreviewed(action), Derived('IND-DEMO-1',scope,action,label,deps,'NONE') ]->
+  [ !AuthorityProjection('IND-DEMO-1',scope,action,deps,'NONE') ]
+
+restriction IndUnreviewedRoutes:
+  "All action #i. IndUnreviewed(action)@i ==> (action = 'RELEASE' | action = 'QUARANTINE')"
+
+rule PublishIndInspect:
+  let deps = <base,principal,reviewer>
+  in [ SceneInputs('IND-DEMO-1',scope,'INSPECT','DEMO_UNCERTAIN',base,principal,reviewer) ]
+  --[ Derived('IND-DEMO-1',scope,'INSPECT','DEMO_UNCERTAIN',deps,'QUALITY_REVIEW') ]->
+  [ !AuthorityProjection('IND-DEMO-1',scope,'INSPECT',deps,'QUALITY_REVIEW') ]
+
+rule PublishMed:
+  let deps = <base,principal,reviewer>
+  in [ SceneInputs('MED-DEMO-1',scope,action,label,base,principal,reviewer) ]
+  --[ Derived('MED-DEMO-1',scope,action,label,deps,'CLINICAL_REVIEW') ]->
+  [ !AuthorityProjection('MED-DEMO-1',scope,action,deps,'CLINICAL_REVIEW') ]
+
+rule SignPermit:
+  let packet = <'Permit',profile,scope,action,deps,purpose,~operation>
+  in [ !AuthorityProjection(profile,scope,action,deps,purpose), !GatewayKey(sk), Fr(~operation) ]
+  --[ SignedPermit(profile,scope,action,deps,purpose,~operation) ]->
+  [ PermitPacket(profile,scope,action,deps,purpose,~operation,sign(<'ZJJ-SIG-v1',packet>,sk)) ]
+
+rule CheckProjection:
+  let packet = <'Permit',profile,scope,action,declared,claimed_purpose,operation>
+  in [ PermitPacket(profile,scope,action,declared,claimed_purpose,operation,sig),
+       !AuthorityProjection(profile,scope,action,required,required_purpose),
+       !GatewayPublic(pub) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',packet>,pub),true),
+      Eq(declared,required), Eq(claimed_purpose,required_purpose),
+      Checked(profile,scope,action,declared,claimed_purpose,operation),
+      FrozenProjection(profile,scope,action,required,required_purpose,operation) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma release_exists:
+  exists-trace
+  "Ex scope deps op #i. Checked('IND-DEMO-1',scope,'RELEASE',deps,'NONE',op)@i"
+
+lemma quarantine_exists:
+  exists-trace
+  "Ex scope deps op #i. Checked('IND-DEMO-1',scope,'QUARANTINE',deps,'NONE',op)@i"
+
+lemma inspect_exists:
+  exists-trace
+  "Ex scope deps op #i. Checked('IND-DEMO-1',scope,'INSPECT',deps,'QUALITY_REVIEW',op)@i"
+
+lemma med_order_a_exists:
+  exists-trace
+  "Ex scope deps op #i. Checked('MED-DEMO-1',scope,'DEMO-ORDER-A',deps,'CLINICAL_REVIEW',op)@i"
+
+lemma med_order_b_exists:
+  exists-trace
+  "Ex scope deps op #i. Checked('MED-DEMO-1',scope,'DEMO-ORDER-B',deps,'CLINICAL_REVIEW',op)@i"
+
+lemma declaration_and_frozen_projection_match_prior_derivation:
+  "All profile scope action deps purpose op #a.
+     Checked(profile,scope,action,deps,purpose,op)@a ==>
+       (Ex label #d #s.
+          Derived(profile,scope,action,label,deps,purpose)@d
+          & SignedPermit(profile,scope,action,deps,purpose,op)@s
+          & FrozenProjection(profile,scope,action,deps,purpose,op)@a
+          & #d < #s & #s < #a)"
+
+lemma industrial_review_purpose_follows_route:
+  "All scope action deps purpose op #a.
+     Checked('IND-DEMO-1',scope,action,deps,purpose,op)@a ==>
+       ((action = 'INSPECT' & purpose = 'QUALITY_REVIEW')
+        | ((action = 'RELEASE' | action = 'QUARANTINE') & purpose = 'NONE'))"
+
+lemma medical_review_purpose_is_clinical:
+  "All scope action deps purpose op #a.
+     Checked('MED-DEMO-1',scope,action,deps,purpose,op)@a ==> purpose = 'CLINICAL_REVIEW'"
+
+end
