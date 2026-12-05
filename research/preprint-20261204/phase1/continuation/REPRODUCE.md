@@ -1,5 +1,24 @@
 # Reproduction notes
 
+## 统一复验入口
+
+入口用固定的运行目录和参数执行清单中的对照，运行输出写入独立目录。可以用 `--list` 查看检查项，用 `--group` 或 `--case` 选取检查。采用已安装项目依赖的研究 Python 解释器。每次使用一个外部结果目录，避免把运行生成物写入源码树。
+
+```sh
+phase1=research/preprint-20261204/phase1/continuation
+python "$phase1/scripts/run_checks.py" --list
+python "$phase1/scripts/run_checks.py" --group manifest --case baseline_relation_enumeration_exact \
+  --output "$(mktemp -d)"
+```
+
+运行全部已登记项时，须预先配置 PATH 上的 Node、Tamarin、Maude、Java，以及固定的 `TLA_JAR`。外部测试使用各自固定 Git 提交与隔离 Python 环境，分别通过 `AP2_CHECKOUT`、`AP2_PYTHON`、`ONEDOOR_CHECKOUT`、`ONEDOOR_PYTHON` 指定。依赖版本和独立命令见下文及环境记录。
+
+```sh
+python "$phase1/scripts/run_checks.py" --all --output "$(mktemp -d)"
+```
+
+每个检查项的预期退出码和输出条件独立核对。预期否定的工具探针或用于确认正常调度可达性的见证，只有出现指定结果才通过该检查项。缺少依赖、超时、验证失败分别保留输出及状态，后续检查继续运行。复验结果说明目录内的已登记项是否重现，闸门及总体研究结论仍依据证据范围单独验收。[检查清单](scripts/reproduction_checks.json)
+
 Run from the repository root. The baseline focused suite was invoked with the four-module command below; its captured output is in `zjj-research-tools/evidence/baseline-unittest.log`.
 
 ```bash

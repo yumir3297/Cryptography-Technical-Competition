@@ -1,0 +1,284 @@
+{
+  "cases": [
+    {
+      "id": "manifest_integrity",
+      "group": "manifest",
+      "argv": ["@python@", "@portfolio@/scripts/verify_manifest.py"],
+      "cwd": "@root@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": ["OK: verified [0-9]+ manifest entries and RESULTS references"],
+      "forbid": ["mismatch|FAILED|Traceback"]
+    },
+    {
+      "id": "baseline_relation_enumeration_exact",
+      "group": "baseline",
+      "argv": ["node", "@root@/research/preprint-20261204/phase1/relation_model.js"],
+      "cwd": "@root@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": ["\\\"model\\\""],
+      "stdout_equal_file": "@root@/research/preprint-20261204/phase1/results.json"
+    },
+    {
+      "id": "baseline_unittest_37",
+      "group": "baseline",
+      "argv": ["@python@", "-m", "unittest", "-v", "competition.tests.test_common_authorization", "competition.tests.test_pay_authorization_adapter", "competition.tests.test_scene_authorization_adapter", "competition.tests.test_w_acceptance_races"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["Ran 37 tests", "OK"]
+    },
+    {
+      "id": "tamarin_toy_exists_trace_verified",
+      "group": "G0",
+      "argv": ["tamarin-prover", "--prove", "+RTS", "-N2", "-RTS", "@portfolio@/evidence/smoke/exists_trace.spthy"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["exists_trace\\s+\\(exists-trace\\):\\s+verified"],
+      "forbid": ["falsified|analysis incomplete|attack found"]
+    },
+    {
+      "id": "tamarin_toy_false_assertion_falsified",
+      "group": "G0",
+      "argv": ["tamarin-prover", "--prove", "+RTS", "-N2", "-RTS", "@portfolio@/evidence/smoke/false_assertion.spthy"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["intentionally_false\\s+\\(all-traces\\):\\s+falsified"],
+      "forbid": ["intentionally_false\\s+\\(all-traces\\):\\s+verified"]
+    },
+    {
+      "id": "tamarin_honest_min_named_lemmas",
+      "group": "G4",
+      "argv": ["tamarin-prover", "--quit-on-warning", "--prove", "+RTS", "-N2", "-RTS", "@portfolio@/formal/tamarin/honest_min.spthy"],
+      "cwd": "@portfolio@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["honest_accept_exists\\s+\\(exists-trace\\):\\s+verified", "acceptance_has_matching_honest_issue\\s+\\(all-traces\\):\\s+verified"],
+      "forbid": ["analysis incomplete|falsified"]
+    },
+    {
+      "id": "tamarin_g4_authority_currentness_finite",
+      "group": "G4",
+      "argv": ["tamarin-prover", "--quiet", "--quit-on-warning", "--prove", "+RTS", "-N1", "-RTS", "@portfolio@/formal/tamarin/authority_currentness_finite.spthy"],
+      "cwd": "@portfolio@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["fresh_accept_exists.*verified", "update_reissue_accept_exists.*verified", "prepare_update_reissue_accept_exists.*verified", "recovery_reissue_accept_exists.*verified", "acceptance_uses_latest_authority_version.*verified", "stale_preparation_cannot_accept_old_version.*verified", "unavailable_recovery_order.*verified"],
+      "forbid": ["analysis incomplete|falsified"]
+    },
+    {
+      "id": "tamarin_g4_knowledge_availability_named_lemmas",
+      "group": "G4",
+      "argv": ["tamarin-prover", "--quiet", "--quit-on-warning", "--prove", "--stop-on-trace=BFS", "+RTS", "-N1", "-RTS", "@portfolio@/formal/tamarin/knowledge_availability.spthy"],
+      "cwd": "@portfolio@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["positive_accept_exists.*verified", "definite_deny_exists.*verified", "unavailable_source_fails_closed_exists.*verified", "unavailable_credential_fails_closed_exists.*verified", "unavailable_event_time_fails_closed_exists.*verified", "unavailable_deny_coverage_fails_closed_exists.*verified", "accepted_has_all_independently_logged_known_inputs.*verified", "no_accept_when_definite_deny.*verified", "no_accept_when_source_unavailable.*verified", "no_accept_when_credential_unavailable.*verified", "no_accept_when_event_time_unavailable.*verified", "no_accept_when_deny_coverage_unavailable.*verified"],
+      "forbid": ["analysis incomplete|falsified"]
+    },
+    {
+      "id": "tamarin_g4_wire_correspondence",
+      "group": "G4",
+      "argv": ["tamarin-prover", "--quiet", "--quit-on-warning", "--derivcheck-timeout=180", "--lemma=no_review_accept_has_honest_start", "--prove=no_review_accept_has_honest_start", "--lemma=review_accept_has_honest_v_review", "--prove=review_accept_has_honest_v_review", "+RTS", "-N2", "-RTS", "@portfolio@/formal/tamarin/honest_chain_wire_witness.spthy"],
+      "cwd": "@portfolio@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["(?m)^  no_review_accept_has_honest_start \\(all-traces\\): verified \\(3 steps\\)$", "(?m)^  review_accept_has_honest_v_review \\(all-traces\\): verified \\(3 steps\\)$"],
+      "forbid": ["no_review_accept_has_honest_start \\(all-traces\\): (?:analysis incomplete|falsified)", "review_accept_has_honest_v_review \\(all-traces\\): (?:analysis incomplete|falsified)"]
+      ,"inputs": ["@portfolio@/formal/tamarin/honest_chain_wire_witness.spthy"]
+    },
+    {
+      "id": "tamarin_g4_wire_required_review_exists",
+      "group": "G4",
+      "argv": ["tamarin-prover", "--quiet", "--quit-on-warning", "--derivcheck-timeout=180", "--lemma=required_review_accept_exists", "--prove=required_review_accept_exists", "--stop-on-trace=BFS", "+RTS", "-N2", "-RTS", "@portfolio@/formal/tamarin/honest_chain_wire_witness.spthy"],
+      "cwd": "@portfolio@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["(?m)^  required_review_accept_exists \\(exists-trace\\): verified \\(8 steps\\)$"],
+      "forbid": ["required_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)"]
+      ,"inputs": ["@portfolio@/formal/tamarin/honest_chain_wire_witness.spthy"]
+    },
+    {
+      "id": "tamarin_g4_wire_no_review_exists",
+      "group": "G4",
+      "argv": ["tamarin-prover", "--quiet", "--quit-on-warning", "--derivcheck-timeout=180", "--lemma=no_review_accept_exists", "--prove=no_review_accept_exists", "--stop-on-trace=BFS", "+RTS", "-N2", "-RTS", "@portfolio@/formal/tamarin/honest_chain_wire_witness.spthy"],
+      "cwd": "@portfolio@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["(?m)^  no_review_accept_exists \\(exists-trace\\): verified \\(7 steps\\)$"],
+      "forbid": ["no_review_accept_exists \\(exists-trace\\): (?:analysis incomplete|falsified)"]
+      ,"inputs": ["@portfolio@/formal/tamarin/honest_chain_wire_witness.spthy"]
+    },
+    {
+      "id": "tlc_atomic_sany",
+      "group": "G5",
+      "argv": ["java", "-cp", "@TLA_JAR@", "tla2sany.SANY", "AtomicAcceptance.tla"],
+      "cwd": "@scratch@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": ["SANY2 Version", "Semantic processing of module AtomicAcceptance"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/AtomicAcceptance.tla", "@portfolio@/formal/tla/Small.cfg"]
+    },
+    {
+      "id": "tlc_atomic_small_bounded",
+      "group": "G5",
+      "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "2", "-seed", "1", "-fp", "0", "-config", "Small.cfg", "AtomicAcceptance"],
+      "cwd": "@scratch@",
+      "timeout": 600,
+      "expected_exit": 0,
+      "require": ["Model checking completed\\. No error has been found", "44409 distinct states found", "0 states left on queue", "depth of the complete state graph search is 6"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/AtomicAcceptance.tla", "@portfolio@/formal/tla/Small.cfg"]
+    },
+    {
+      "id": "tlc_medium_bounded",
+      "group": "G5",
+      "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "2", "-seed", "1", "-fp", "0", "-coverage", "1", "-config", "Medium.cfg", "MediumAcceptance"],
+      "cwd": "@scratch@",
+      "timeout": 900,
+      "expected_exit": 0,
+      "require": ["Model checking completed\\. No error has been found", "512424 distinct states found", "0 states left on queue", "depth of the complete state graph search is 6"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/Medium.cfg"]
+    },
+    {
+      "id": "tlc_witness_policy_then_accept",
+      "group": "G5",
+      "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "1", "-seed", "1", "-fp", "0", "-config", "PolicyThenAccept.cfg", "MediumWitness"],
+      "cwd": "@scratch@",
+      "timeout": 300,
+      "expected_exit": 12,
+      "require": ["Error: Invariant NoPolicyThenAccept is violated", "PolicyThenAccept"],
+      "forbid": ["No error has been found"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/PolicyThenAccept.cfg"]
+    },
+    {
+      "id": "tlc_witness_accept_then_policy",
+      "group": "G5",
+      "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "1", "-seed", "1", "-fp", "0", "-config", "AcceptThenPolicy.cfg", "MediumWitness"],
+      "cwd": "@scratch@",
+      "timeout": 300,
+      "expected_exit": 12,
+      "require": ["Error: Invariant NoAcceptThenPolicy is violated", "AcceptThenPolicy"],
+      "forbid": ["No error has been found"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/AcceptThenPolicy.cfg"]
+    },
+    {
+      "id": "tlc_witness_two_accepts_across_policy",
+      "group": "G5",
+      "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "1", "-seed", "1", "-fp", "0", "-config", "TwoAcceptsAcrossPolicy.cfg", "MediumWitness"],
+      "cwd": "@scratch@",
+      "timeout": 300,
+      "expected_exit": 12,
+      "require": ["Error: Invariant NoTwoAcceptsAcrossPolicy is violated", "TwoAcceptsAcrossPolicy"],
+      "forbid": ["No error has been found"],
+      "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/TwoAcceptsAcrossPolicy.cfg"]
+    },
+    {
+      "id": "commonw_positive_schedules",
+      "group": "G5",
+      "argv": ["@python@", "@portfolio@/implementation/common_w_positive_schedule.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["passed\\W*:\\s*true", "committed", "tool_invocations\\W*[:=]\\s*0"]
+    },
+    {
+      "id": "g5_shared_policy_same_ledger",
+      "group": "G5",
+      "argv": ["@python@", "@portfolio@/implementation/shared_policy_positive.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["COMMITTED", "revision.?1", "revision.?2", "21", "tool.*0"]
+    },
+    {
+      "id": "g6_representation_27",
+      "group": "G6",
+      "argv": ["@python@", "@portfolio@/exploration/authenticated_representation_comparison.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["27", "oracle_agreement.?PASS", "UNKNOWN"]
+    },
+    {
+      "id": "g6_multisigner",
+      "group": "G6",
+      "argv": ["@python@", "@portfolio@/exploration/multisigner_representation_comparison.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["20", "signers", "root_outage|UNKNOWN"]
+    },
+    {
+      "id": "g6_projection_inventory",
+      "group": "G6",
+      "argv": ["@python@", "@portfolio@/exploration/projection_inventory.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["(?m)\\A(?:(?:(?!^message=)[^\\n]*\\n)*^message=[^\\n]*authenticated=PASS[^\\n]*\\n){62}", "(?m)^fixture mode=CLEAR profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=15[^\\n]*\\n){6}", "(?m)^fixture mode=FLAG profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=17[^\\n]*\\n){7}", "(?m)^fixture mode=INSUFFICIENT profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=17[^\\n]*\\n){7}"],
+      "forbid": ["(?m)\\A(?:(?:(?!^message=)[^\\n]*\\n)*^message=[^\\n]*authenticated=PASS[^\\n]*\\n){63}"]
+    },
+    {
+      "id": "g7_normal_freeze_oracle",
+      "group": "G7",
+      "argv": ["@python@", "@portfolio@/implementation/normal_freeze_oracle.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["passed\\W*:\\s*true", "PAY-1", "IND-DEMO-1", "MED-DEMO-1", "outbox", "no_effect"]
+    },
+    {
+      "id": "g7_pay_dependency_oracle",
+      "group": "G7",
+      "argv": ["@python@", "@portfolio@/implementation/pay_dependency_oracle.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["passed\\W*:\\s*true", "CLEAR", "FLAG", "INSUFFICIENT", "COMMITTED", "effect_count\\\"\\s*:\\s*0"]
+    },
+    {
+      "id": "g7_scene_dependency_oracle",
+      "group": "G7",
+      "argv": ["@python@", "@portfolio@/implementation/scene_dependency_oracle.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["passed\\W*:\\s*true", "IND", "MED", "COMMITTED"]
+    },
+    {
+      "id": "g7_ap2_checkout_positive",
+      "group": "G7",
+      "argv": ["@AP2_PYTHON@", "@portfolio@/implementation/ap2_checkout_positive.py"],
+      "cwd": "@root@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": ["checkout_chain_violations.*\\[\\]", "payment_chain_violations.*\\[\\]", "merchant_jwt_signature_verified.*true", "checkout_and_open_reference_are_distinct.*true"],
+      "env": {"PYTHONPATH": "@AP2_CHECKOUT@/code/sdk/python"}
+    },
+    {
+      "id": "g7_onedoor_native_pinned",
+      "group": "G7",
+      "argv": ["@ONEDOOR_PYTHON@", "-m", "pytest", "-vv", "-p", "no:cacheprovider", "tests/permit/test_recipient.py::test_a_valid_permit_from_end_to_end_is_verified", "tests/permit/test_recipient.py::test_a_repeated_presentation_with_the_same_content_digest_returns_the_stored_result", "tests/permit/test_recipient.py::test_status_checked_currentness_could_not_be_checked"],
+      "cwd": "@ONEDOOR_CHECKOUT@",
+      "timeout": 300,
+      "expected_exit": 0,
+      "require": ["3 passed"],
+      "env": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "pinned_checkouts": [{"path": "@ONEDOOR_CHECKOUT@", "commit": "38acd847372067d74fbc9ae99b8cab3843778406"}]
+    },
+    {
+      "id": "g7_ap2_native_pinned",
+      "group": "G7",
+      "argv": ["@AP2_PYTHON@", "-m", "pytest", "-vv", "-p", "no:cacheprovider", "code/sdk/python/ap2/tests/payment_mandate_chain_tests.py::test_full_payment_end_to_end", "code/sdk/python/ap2/tests/checkout_mandate_chain_tests.py::test_full_checkout_end_to_end", "code/sdk/python/ap2/tests/issuer_jwt_hash_tests.py::test_issuer_jwt_hash_chain_without_redaction_verifies", "code/sdk/python/ap2/tests/constraints_tests.py::test_payment_reference_match"],
+      "cwd": "@AP2_CHECKOUT@",
+      "timeout": 300,
+      "expected_exit": 0,
+      "require": ["4 passed"],
+      "env": {"PYTHONPATH": "@AP2_CHECKOUT@/code/sdk/python", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "pinned_checkouts": [{"path": "@AP2_CHECKOUT@", "commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43"}]
+    }
+  ]
+}
