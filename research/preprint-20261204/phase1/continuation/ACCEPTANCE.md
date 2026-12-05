@@ -12,6 +12,6 @@ Status is preliminary and evidence-scoped. This file does not certify protocol s
 | G5 TLC | Partial | Small coverage rerun and bounded Medium search completed. Medium reached 512,424 distinct states. Three named permitted schedules reached and two serialized CommonW authority-publication schedules passed in isolated fixtures. Full lifecycle and non-atomic comparison remain outstanding. |
 | G6 Structural exploration | Partial | Exact Basis projection inventory and authenticated offline direct-versus-root experiment complete. PAY Basis-only replacement is non-equivalent for explicit dependency consent. Full relation search and protocol candidate equivalence remain unresolved. |
 | G7 Implementation and external comparison | Partial | Twenty positive ROLE order samples, eight additional lifecycle and operational-failure controls, and three external source mappings. Normal freeze differential passed for all three profiles. Expanded differential matrix and externally executed cases incomplete. |
-| G8 | Partial | Checkpoint packaging begun; remaining evidence and review are outstanding. |
+| G8 Delivery verification | Partial | Report, gate audit, manifest and reusable integrity check available. Full automated execution and complete evidence for G4–G7 remain outstanding. |
 
 Unknown and pending results remain open. A toy TLC result is only a tool-path smoke check and does not establish any property of the target protocol.

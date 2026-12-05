@@ -158,3 +158,16 @@ python research/preprint-20261204/phase1/continuation/implementation/normal_free
 ```
 
 Expect exit 0 and `passed: true` for PAY-1, IND-DEMO-1 and MED-DEMO-1. Each profile uses one fresh temporary store with one committed acceptance, one outbox entry and zero attempts or effects.
+
+## Clean checkout and evidence integrity
+
+Check out the research branch in a fresh directory and record the exact commit. The baseline source commit is in `RESULTS.json`. Create a Python 3.13 venv outside the checkout and install the research packages listed in `evidence/pip-freeze.txt`. Use the versions and tool checksums in `ENVIRONMENT.md`, with Tamarin and Maude on PATH and `TLA_JAR` set to the absolute verified JAR path. The explicit commands above run the individual checks. The original 37-test command uses the local sibling venv path from the first run; substitute the fresh venv interpreter in a new checkout.
+
+From the continuation directory:
+
+```bash
+python3.13 scripts/verify_manifest.py
+shasum -a 256 -c MANIFEST.sha256
+```
+
+This checks artifact content and structured result references. Read each proof summary and model checker result against its expected result. In particular, Tamarin exit 0 can accompany a falsified lemma and is insufficient by itself. To repeat the Medium check with a second fingerprint, use the Medium command above with `-seed 2 -fp 1` and omit `-coverage 1`. The expected distinct count is 512,424 at the same state bound.
