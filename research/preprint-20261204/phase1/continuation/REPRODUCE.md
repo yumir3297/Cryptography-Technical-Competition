@@ -261,7 +261,7 @@ python research/preprint-20261204/phase1/continuation/exploration/multisigner_re
 
 ### G7 外部原生测试
 
-将 [onedoor](https://github.com/shamiksaharcciit-oss/onedoor) 检出到独立目录的 `38acd847372067d74fbc9ae99b8cab3843778406`，将 [AP2](https://github.com/google-agentic-commerce/AP2) 检出到另一目录的 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43`。两者各建立 Python 3.13.16 虚拟环境。把各自运行日志中 `Python 3.13.16` 下一段的包版本列表安装到相应环境。在两份检出的仓库根目录分别执行以下命令。[onedoor 依赖及运行记录](evidence/g7/external-onedoor-native.log) · [AP2 依赖及运行记录](evidence/g7/external-ap2-native.log)
+将 [onedoor](https://github.com/shamiksaharcciit-oss/onedoor) 检出到独立目录的 `38acd847372067d74fbc9ae99b8cab3843778406`，将 [AP2](https://github.com/google-agentic-commerce/AP2) 检出到另一目录的 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43`。两者各建立 Python 3.13.16 虚拟环境。将各自的固定依赖清单安装到相应环境。在两份检出的仓库根目录分别执行以下命令。[onedoor 依赖清单](evidence/g7/external-onedoor-requirements.txt) · [AP2 依赖清单](evidence/g7/external-ap2-requirements.txt) · [onedoor 运行记录](evidence/g7/external-onedoor-native.log) · [AP2 运行记录](evidence/g7/external-ap2-native.log)
 
 onedoor 预期 3 项通过。禁用插件自动加载时，配置中的 pytest-asyncio 选项会产生一条警告。
 

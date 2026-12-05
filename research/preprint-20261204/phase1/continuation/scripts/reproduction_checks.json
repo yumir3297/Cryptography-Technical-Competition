@@ -37,7 +37,8 @@
       "timeout": 180,
       "expected_exit": 0,
       "require": ["exists_trace\\s+\\(exists-trace\\):\\s+verified"],
-      "forbid": ["falsified|analysis incomplete|attack found"]
+      "forbid": ["falsified|analysis incomplete|attack found"],
+      "inputs": ["@portfolio@/evidence/smoke/exists_trace.spthy"]
     },
     {
       "id": "tamarin_toy_false_assertion_falsified",
@@ -47,7 +48,8 @@
       "timeout": 180,
       "expected_exit": 0,
       "require": ["intentionally_false\\s+\\(all-traces\\):\\s+falsified"],
-      "forbid": ["intentionally_false\\s+\\(all-traces\\):\\s+verified"]
+      "forbid": ["intentionally_false\\s+\\(all-traces\\):\\s+verified"],
+      "inputs": ["@portfolio@/evidence/smoke/false_assertion.spthy"]
     },
     {
       "id": "tamarin_honest_min_named_lemmas",
@@ -57,7 +59,8 @@
       "timeout": 600,
       "expected_exit": 0,
       "require": ["honest_accept_exists\\s+\\(exists-trace\\):\\s+verified", "acceptance_has_matching_honest_issue\\s+\\(all-traces\\):\\s+verified"],
-      "forbid": ["analysis incomplete|falsified"]
+      "forbid": ["analysis incomplete|falsified"],
+      "inputs": ["@portfolio@/formal/tamarin/honest_min.spthy"]
     },
     {
       "id": "tamarin_g4_authority_currentness_finite",
@@ -67,7 +70,8 @@
       "timeout": 600,
       "expected_exit": 0,
       "require": ["fresh_accept_exists.*verified", "update_reissue_accept_exists.*verified", "prepare_update_reissue_accept_exists.*verified", "recovery_reissue_accept_exists.*verified", "acceptance_uses_latest_authority_version.*verified", "stale_preparation_cannot_accept_old_version.*verified", "unavailable_recovery_order.*verified"],
-      "forbid": ["analysis incomplete|falsified"]
+      "forbid": ["analysis incomplete|falsified"],
+      "inputs": ["@portfolio@/formal/tamarin/authority_currentness_finite.spthy"]
     },
     {
       "id": "tamarin_g4_knowledge_availability_named_lemmas",
@@ -77,7 +81,8 @@
       "timeout": 600,
       "expected_exit": 0,
       "require": ["positive_accept_exists.*verified", "definite_deny_exists.*verified", "unavailable_source_fails_closed_exists.*verified", "unavailable_credential_fails_closed_exists.*verified", "unavailable_event_time_fails_closed_exists.*verified", "unavailable_deny_coverage_fails_closed_exists.*verified", "accepted_has_all_independently_logged_known_inputs.*verified", "no_accept_when_definite_deny.*verified", "no_accept_when_source_unavailable.*verified", "no_accept_when_credential_unavailable.*verified", "no_accept_when_event_time_unavailable.*verified", "no_accept_when_deny_coverage_unavailable.*verified"],
-      "forbid": ["analysis incomplete|falsified"]
+      "forbid": ["analysis incomplete|falsified"],
+      "inputs": ["@portfolio@/formal/tamarin/knowledge_availability.spthy"]
     },
     {
       "id": "tamarin_g4_wire_correspondence",
@@ -121,6 +126,7 @@
       "expected_exit": 0,
       "require": ["SANY2 Version", "Semantic processing of module AtomicAcceptance"],
       "copy_to_scratch": ["@portfolio@/formal/tla/AtomicAcceptance.tla", "@portfolio@/formal/tla/Small.cfg"]
+      ,"inputs": ["@portfolio@/formal/tla/AtomicAcceptance.tla", "@portfolio@/formal/tla/Small.cfg"]
     },
     {
       "id": "tlc_atomic_small_bounded",
@@ -131,6 +137,7 @@
       "expected_exit": 0,
       "require": ["Model checking completed\\. No error has been found", "44409 distinct states found", "0 states left on queue", "depth of the complete state graph search is 6"],
       "copy_to_scratch": ["@portfolio@/formal/tla/AtomicAcceptance.tla", "@portfolio@/formal/tla/Small.cfg"]
+      ,"inputs": ["@portfolio@/formal/tla/AtomicAcceptance.tla", "@portfolio@/formal/tla/Small.cfg"]
     },
     {
       "id": "tlc_medium_bounded",
@@ -141,6 +148,7 @@
       "expected_exit": 0,
       "require": ["Model checking completed\\. No error has been found", "512424 distinct states found", "0 states left on queue", "depth of the complete state graph search is 6"],
       "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/Medium.cfg"]
+      ,"inputs": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/Medium.cfg"]
     },
     {
       "id": "tlc_witness_policy_then_accept",
@@ -152,6 +160,7 @@
       "require": ["Error: Invariant NoPolicyThenAccept is violated", "PolicyThenAccept"],
       "forbid": ["No error has been found"],
       "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/PolicyThenAccept.cfg"]
+      ,"inputs": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/PolicyThenAccept.cfg"]
     },
     {
       "id": "tlc_witness_accept_then_policy",
@@ -163,6 +172,7 @@
       "require": ["Error: Invariant NoAcceptThenPolicy is violated", "AcceptThenPolicy"],
       "forbid": ["No error has been found"],
       "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/AcceptThenPolicy.cfg"]
+      ,"inputs": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/AcceptThenPolicy.cfg"]
     },
     {
       "id": "tlc_witness_two_accepts_across_policy",
@@ -174,6 +184,7 @@
       "require": ["Error: Invariant NoTwoAcceptsAcrossPolicy is violated", "TwoAcceptsAcrossPolicy"],
       "forbid": ["No error has been found"],
       "copy_to_scratch": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/TwoAcceptsAcrossPolicy.cfg"]
+      ,"inputs": ["@portfolio@/formal/tla/MediumAcceptance.tla", "@portfolio@/formal/tla/MediumWitness.tla", "@portfolio@/formal/tla/TwoAcceptsAcrossPolicy.cfg"]
     },
     {
       "id": "commonw_positive_schedules",
@@ -182,7 +193,7 @@
       "cwd": "@root@",
       "timeout": 180,
       "expected_exit": 0,
-      "require": ["passed\\W*:\\s*true", "committed", "tool_invocations\\W*[:=]\\s*0"]
+      "require": ["\"passed\"\\s*:\\s*true", "(?s)\"acceptance_state\"\\s*:\\s*\"COMMITTED\".*\"acceptance_state\"\\s*:\\s*\"COMMITTED\"", "\"exec_invocations\"\\s*:\\s*0", "\"commit_checked_deps\"\\s*:\\s*21"]
     },
     {
       "id": "g5_shared_policy_same_ledger",
@@ -191,7 +202,7 @@
       "cwd": "@root@",
       "timeout": 180,
       "expected_exit": 0,
-      "require": ["COMMITTED", "revision.?1", "revision.?2", "21", "tool.*0"]
+      "require": ["\"passed\"\\s*:\\s*true", "(?s)\"acceptance_state\"\\s*:\\s*\"COMMITTED\".*\"acceptance_state\"\\s*:\\s*\"COMMITTED\"", "\"policy_revision\"\\s*:\\s*\"1\"", "\"policy_revision\"\\s*:\\s*\"2\"", "(?s)\"commit_checked_deps\"\\s*:\\s*21.*\"commit_checked_deps\"\\s*:\\s*21", "\"current_dependency_binding\"\\s*:\\s*true", "\"commit_frozen_after_C_and_B\"\\s*:\\s*true", "\"exec_invocations\"\\s*:\\s*0"]
     },
     {
       "id": "g6_representation_27",
@@ -201,6 +212,7 @@
       "timeout": 180,
       "expected_exit": 0,
       "require": ["27", "oracle_agreement.?PASS", "UNKNOWN"]
+      ,"inputs": ["@portfolio@/exploration/authenticated_representation_comparison.py"]
     },
     {
       "id": "g6_multisigner",
@@ -210,6 +222,7 @@
       "timeout": 180,
       "expected_exit": 0,
       "require": ["20", "signers", "root_outage|UNKNOWN"]
+      ,"inputs": ["@portfolio@/exploration/multisigner_representation_comparison.py"]
     },
     {
       "id": "g6_projection_inventory",
@@ -220,6 +233,7 @@
       "expected_exit": 0,
       "require": ["(?m)\\A(?:(?:(?!^message=)[^\\n]*\\n)*^message=[^\\n]*authenticated=PASS[^\\n]*\\n){62}", "(?m)^fixture mode=CLEAR profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=15[^\\n]*\\n){6}", "(?m)^fixture mode=FLAG profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=17[^\\n]*\\n){7}", "(?m)^fixture mode=INSUFFICIENT profile=PAY-1[^\\n]*(?:\\n(?!fixture mode=)[^\\n]*){0,8}\\n(?:message=[^\\n]*authenticated=PASS[^\\n]*body_total=17[^\\n]*\\n){7}"],
       "forbid": ["(?m)\\A(?:(?:(?!^message=)[^\\n]*\\n)*^message=[^\\n]*authenticated=PASS[^\\n]*\\n){63}"]
+      ,"inputs": ["@portfolio@/exploration/projection_inventory.py"]
     },
     {
       "id": "g7_normal_freeze_oracle",
