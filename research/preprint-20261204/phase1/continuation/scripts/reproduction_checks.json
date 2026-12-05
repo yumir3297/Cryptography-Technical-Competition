@@ -306,6 +306,42 @@
       "inputs": ["@portfolio@/formal/tamarin/honest_chain_exact_provenance.spthy"]
     },
     {
+      "id": "tamarin_g4_common_w_acceptance_boundary",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=180",
+        "--stop-on-trace=BFS",
+        "--prove",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "common_w_acceptance_boundary.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 300,
+      "expected_exit": 0,
+      "require": [
+        "(?m)^  initial_accept_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  prepared_then_published_then_reissued_accept_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  revoke_after_prepare_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  unavailable_after_prepare_exists \\(exists\\-trace\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  accept_has_matching_prepared_request_and_holder_proof \\(all\\-traces\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  accept_uses_published_unsuperseded_dependency \\(all\\-traces\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  unavailable_does_not_create_acceptance \\(all\\-traces\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  revoked_does_not_create_acceptance \\(all\\-traces\\): verified \\(\\d+ steps\\)$",
+        "(?m)^  accept_freezes_the_checked_projection \\(all\\-traces\\): verified \\(\\d+ steps\\)$"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/common_w_acceptance_boundary.spthy"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/common_w_acceptance_boundary.spthy"
+      ]
+    },
+    {
       "id": "tlc_reprepare_safety_bounded",
       "group": "G5",
       "argv": ["java", "-Xmx4g", "-XX:+UseParallelGC", "-cp", "@TLA_JAR@", "tlc2.TLC", "-workers", "1", "-seed", "1", "-fp", "0", "-config", "ReprepareSafety.cfg", "MediumReprepare"],

@@ -99,3 +99,13 @@
 修订模型使用上下文中的同一 Profile 字段构造保护头。两条 guard 路径都比较期望保护头，并校验全部交接引用等于相应保护头与消息体的 `ZJJ-OBJ-v1` 摘要。Permit 签发事件记录 Permit 自身的摘要。两条存在引理要求各自的 guard 事件携带受保护对象摘要，两条全轨迹引理要求 guard 使用的 Permit、ChallengeRequest、Challenge、CommitProof 摘要来自按序发生的签发事件，同时保持 attempt、session 和 nonce 对应。
 
 严格检查通过，Tamarin 报告 262.29 秒，退出 0。无复核的存在见证和溯源分别为 8 步和 8 步，有复核分别为 9 步和 9 步。原有消息体和起点引理保留，未在本次选中。模型终点是抽象 guard，采用诚实角色、注册密钥和私有交接。规范编码、业务用途、受众、权威依赖推导、公开网络和事务接受仍待覆盖。完整 S2 维持 `INCONCLUSIVE`。[复验命令](../../REPRODUCE.md) · [引理摘要](../../evidence/g4/honest-chain-protected-refs.log) · [原始输出](../../evidence/g4/honest-chain-protected-refs.raw.log.gz)
+
+## CommonW 接受事务的单依赖边界
+
+`common_w_acceptance_boundary.spthy` 将受信权威的发布、准备和新接受建模为同一线性状态上的有序变更。准备生成绑定请求的票据。独立的接受 nonce 绑定票据，持有者签名使用 `COMP-APP-ACCEPT-v1`。接受规则检查当前有效版本和签名，在该步骤冻结已检查的版本及请求，并产生待回执状态。实现映射见 `competition/core/common_w.py:257–283,284–341`，事务序列及回滚见 `competition/core/trusted_state.py:67–74`。
+
+严格良构检查通过，退出 0，四条存在引理和五条全轨迹引理均获验证。正例覆盖初始接受、先准备再发布后用新操作重新签发并接受、准备后撤销，以及准备后不可用。全轨迹结果覆盖匹配的签发、票据、nonce 和持有者证明，接受所用版本存在此前发布且其间未被替代，撤销及不可用后不会新接受。冻结与待回执共现是接受规则的显式编码，验证只确认该规则记录匹配的投影。[结果摘要](../../evidence/g4/common-w-acceptance-boundary.log) · [工具原始输出](../../evidence/g4/common-w-acceptance-boundary.raw.log.gz)
+
+该模型每个权威实例只含一个依赖、一次状态变更、每版本一个候选和至多一次成功接受。上游签名链是私有输入抽象。公开网络、业务依赖闭包、时钟、撤销或不可用后的恢复、重复票据和数据库耐久性仍需独立证据。更新后采用新操作 ID，不覆盖同一操作的短链续期。此边界不建立完整 S1–S5，也不与私有签名链证明拼接为整体安全结论。
+
+初版 SHA-256 为 `7ab903b8336eb1979bfedd3fe37a508ecbdeebe6a21d92726a664343df811a8c`。它在同一操作标识内重新签发，且 Prepare 没有读取线性权威状态。八条引理通过，保留作模型收紧前的证据。复验初版可解压归档，以相同命令运行。[初版模型](../../evidence/g4/common-w-acceptance-boundary-initial.spthy.gz) · [初版原始输出](../../evidence/g4/common-w-acceptance-boundary-initial.raw.log.gz)

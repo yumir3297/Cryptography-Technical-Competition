@@ -1,0 +1,135 @@
+theory CommonWAcceptanceBoundary
+begin
+
+builtins: signing, hashing
+
+/*
+ * One authoritative dependency per instance and one candidate per version.
+ * A new issue after publication uses a new operation identifier.
+ * The instance allows one state change (publish, revoke, or become unavailable).
+ * The accepted transaction consumes the active state and has no repeat branch.
+ * An honest private input abstracts the earlier protocol signing chain.
+ * The accept nonce and its holder proof are distinct from the chain's Challenge
+ * and CommitProof. Clocks, the application guard's business dependency
+ * computation, database durability and the public network are abstracted.
+ */
+
+rule Initialize:
+  let authority = <~profile,~scope,~dependency>
+  in [ Fr(~profile), Fr(~scope), Fr(~dependency), Fr(~record), Fr(~holder_key) ]
+  --[ Published(authority,'initial',~record) ]->
+  [ Current(authority,'initial',~record,'active','ready'),
+    !HolderKey(authority,~holder_key), !HolderPublic(authority,pk(~holder_key)) ]
+
+rule Publish:
+  [ Current(authority,'initial',old,'active',stage), Fr(~record) ]
+  --[ Superseded(authority,'initial',old), Published(authority,'updated',~record) ]->
+  [ Current(authority,'updated',~record,'active','ready') ]
+
+rule Revoke:
+  [ Current(authority,'initial',record,'active',stage) ]
+  --[ Superseded(authority,'initial',record), Revoked(authority,'initial',record) ]->
+  [ Current(authority,'updated',record,'revoked','closed') ]
+
+rule StateUnavailable:
+  [ Current(authority,'initial',record,'active',stage) ]
+  --[ Superseded(authority,'initial',record), Unavailable(authority,'initial',record) ]->
+  [ Current(authority,'updated',record,'unavailable','closed') ]
+
+rule Issue:
+  let ctx = <authority,~op>
+  in [ Current(authority,version,record,'active','ready'), Fr(~op), Fr(~request) ]
+  --[ Issued(ctx,version,record,~request) ]->
+  [ Current(authority,version,record,'active','issued'), GuardInput(ctx,version,record,~request) ]
+
+rule Prepare:
+  let ctx = <authority,op>
+  in [ Current(authority,version,record,'active','issued'),
+       GuardInput(ctx,version,record,request), Fr(~ticket) ]
+  --[ Prepared(ctx,version,record,request,~ticket) ]->
+  [ Current(authority,version,record,'active','prepared'), Ticket(ctx,version,record,request,~ticket) ]
+
+rule ChallengeAccept:
+  [ Ticket(ctx,version,record,request,ticket), Fr(~nonce) ]
+  --[ AcceptNonceIssued(ctx,ticket,~nonce) ]->
+  [ AcceptChallenge(ctx,ticket,~nonce),
+    OpenAcceptance(ctx,version,record,request,ticket,~nonce) ]
+
+rule HolderSignsAccept:
+  let ctx = <authority,op>
+      claim = <ctx,ticket,nonce>
+  in [ AcceptChallenge(ctx,ticket,nonce), !HolderKey(authority,sk) ]
+  --[ HolderSigned(ctx,ticket,nonce) ]->
+  [ HolderProof(ctx,ticket,nonce,sign(<'COMP-APP-ACCEPT-v1',claim>,sk)) ]
+
+rule AcceptAndFreeze:
+  let ctx = <authority,op>
+      claim = <ctx,ticket,nonce>
+      commit = h(<'ZJJ-RECORD-v1','2.6','COMMIT',ctx,version,record,request>)
+  in [ OpenAcceptance(ctx,version,record,request,ticket,nonce),
+       HolderProof(ctx,ticket,nonce,sig), !HolderPublic(authority,pub),
+       Current(authority,version,record,'active','prepared') ]
+  --[ Eq(verify(sig,<'COMP-APP-ACCEPT-v1',claim>,pub),true),
+      FreshAccept(ctx,version,record,request,ticket,nonce),
+      Frozen(ctx,version,record,request,commit), OutboxPending(ctx,commit) ]->
+  [ !AcceptedCommit(ctx,commit), PendingReceipt(ctx,commit) ]
+
+restriction CheckedEquality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma initial_accept_exists:
+  exists-trace
+  "Ex ctx record request ticket nonce #i.
+     FreshAccept(ctx,'initial',record,request,ticket,nonce)@i"
+
+lemma prepared_then_published_then_reissued_accept_exists:
+  exists-trace
+  "Ex authority op1 op2 old new old_req new_req old_ticket ticket nonce #p #u #s #a.
+     Prepared(<authority,op1>,'initial',old,old_req,old_ticket)@p
+     & Published(authority,'updated',new)@u & Issued(<authority,op2>,'updated',new,new_req)@s
+     & FreshAccept(<authority,op2>,'updated',new,new_req,ticket,nonce)@a & not (op1 = op2)
+     & #p < #u & #u < #s & #s < #a"
+
+lemma revoke_after_prepare_exists:
+  exists-trace
+  "Ex authority op record request ticket #p #r.
+     Prepared(<authority,op>,'initial',record,request,ticket)@p
+     & Revoked(authority,'initial',record)@r & #p < #r"
+
+lemma unavailable_after_prepare_exists:
+  exists-trace
+  "Ex authority op record request ticket #p #u.
+     Prepared(<authority,op>,'initial',record,request,ticket)@p
+     & Unavailable(authority,'initial',record)@u & #p < #u"
+
+lemma accept_has_matching_prepared_request_and_holder_proof:
+  "All ctx version record request ticket nonce #i.
+     FreshAccept(ctx,version,record,request,ticket,nonce)@i ==>
+       (Ex #s #p #n #h.
+          Issued(ctx,version,record,request)@s
+          & Prepared(ctx,version,record,request,ticket)@p
+          & AcceptNonceIssued(ctx,ticket,nonce)@n & HolderSigned(ctx,ticket,nonce)@h
+          & #s < #p & #p < #n & #n < #h & #h < #i)"
+
+lemma accept_uses_published_unsuperseded_dependency:
+  "All authority op version record request ticket nonce #i.
+     FreshAccept(<authority,op>,version,record,request,ticket,nonce)@i ==>
+       (Ex #p. Published(authority,version,record)@p & #p < #i
+         & (All #s. Superseded(authority,version,record)@s ==> not (#p < #s & #s < #i)))"
+
+lemma unavailable_does_not_create_acceptance:
+  "All authority op v r version record request ticket nonce #u #i.
+      Unavailable(authority,v,r)@u & FreshAccept(<authority,op>,version,record,request,ticket,nonce)@i
+      ==> not (#u < #i)"
+
+lemma revoked_does_not_create_acceptance:
+  "All authority op v r version record request ticket nonce #u #i.
+      Revoked(authority,v,r)@u & FreshAccept(<authority,op>,version,record,request,ticket,nonce)@i
+      ==> not (#u < #i)"
+
+lemma accept_freezes_the_checked_projection:
+  "All ctx version record request ticket nonce #i.
+     FreshAccept(ctx,version,record,request,ticket,nonce)@i ==>
+       (Ex commit. Frozen(ctx,version,record,request,commit)@i & OutboxPending(ctx,commit)@i)"
+
+end

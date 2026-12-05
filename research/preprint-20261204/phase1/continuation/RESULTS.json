@@ -6,16 +6,114 @@
   "core_security_status": "CORE_SECURITY_INCONCLUSIVE",
   "structural_advantage_status": "NOT_ESTABLISHED",
   "properties": [
-    {"id": "S0", "method": "Tamarin", "threat_mode": "T0", "model_id": "honest_min", "model_path": "formal/tamarin/honest_min.spthy", "model_sha256": "82775a33ac8ef7ccdd0992f220274c9a612f764292dace032edb73fc4995c49f", "status": "INCONCLUSIVE", "assumptions": ["Honest roles and uncompromised keys"], "evidence_paths": ["evidence/honest-min-tamarin.log", "evidence/g4/honest-chain-required-witness.log", "evidence/g4/honest-chain-no-review-witness.log", "evidence/g4/authority-phase-acyclic.log"], "limitations": ["Private honest signed handoff verifies both review branches; separate authority phase verifies update paths; combined public-network lifecycle remains incomplete"]},
+    {"id": "S0", "method": "Tamarin", "threat_mode": "T0", "model_id": "honest_min", "model_path": "formal/tamarin/honest_min.spthy", "model_sha256": "82775a33ac8ef7ccdd0992f220274c9a612f764292dace032edb73fc4995c49f", "status": "INCONCLUSIVE", "assumptions": ["Honest roles and uncompromised keys"], "evidence_paths": ["evidence/honest-min-tamarin.log", "evidence/g4/honest-chain-required-witness.log", "evidence/g4/honest-chain-no-review-witness.log", "evidence/g4/authority-phase-acyclic.log", "evidence/g4/common-w-acceptance-boundary.log"], "limitations": ["Private honest signed handoff verifies both review branches; separate authority phase verifies update paths; combined public-network lifecycle remains incomplete"]},
     {"id": "S1", "method": "Tamarin", "threat_mode": "T0", "status": "INCONCLUSIVE", "scope": "Full context agreement for a new transactional acceptance", "evidence_paths": ["evidence/honest-min-tamarin.log", "evidence/g4/honest-chain-correspondence.log", "evidence/g4/direct-network-required-budget.log", "evidence/g4/direct-network-required-seqdfs.log"], "limitations": ["Private handoff guard provenance and minimal issue-context correspondence do not establish full S1"]},
     {"id": "S2", "method": "Tamarin", "threat_mode": "T0", "status": "INCONCLUSIVE", "scope": "Private honest handoff proves ordered issuance of matching typed message bodies and protected-object digests at AUTHORIZED_GUARD in both review branches, in two model versions", "limitations": ["Symbolic header and typed body abstractions omit concrete canonical encoding, purpose, audience and public-network transactional acceptance"], "evidence_paths": ["evidence/g4/honest-chain-exact-provenance.log", "evidence/g4/honest-chain-exact-provenance.raw.log.gz", "evidence/g4/honest-chain-protected-refs.log", "evidence/g4/honest-chain-protected-refs.raw.log.gz"]},
     {"id": "S3", "status": "INCONCLUSIVE", "scope": "Independent dependency and review-purpose expectations matched the signed Permit and CommonW COMMIT in three PAY, two IND and one MED positive cases", "evidence_paths": ["evidence/g7/pay-dependency-oracle.json", "evidence/g7/scene-dependency-oracle.json", "implementation/G7_MAPPING.md"]},
-    {"id": "S4", "status": "INCONCLUSIVE", "evidence_paths": ["evidence/g4/authority-phase-acyclic.log"], "limitations": ["Tamarin verified accept-time latest publication in an acyclic single-update authority instance; full signed lifecycle and dependency identities omitted"]},
-    {"id": "S5", "status": "INCONCLUSIVE", "evidence_paths": ["evidence/g4/knowledge-availability.log"], "limitations": ["Twelve lemmas verified in finite verdict abstraction; implementation snapshot, authority history, cryptography and clock checks omitted"]},
+    {"id": "S4", "status": "INCONCLUSIVE", "evidence_paths": ["evidence/g4/authority-phase-acyclic.log", "evidence/g4/common-w-acceptance-boundary.log"], "limitations": ["Tamarin verified accept-time latest publication in an acyclic single-update authority instance; full signed lifecycle and dependency identities omitted"]},
+    {"id": "S5", "status": "INCONCLUSIVE", "evidence_paths": ["evidence/g4/knowledge-availability.log", "evidence/g4/common-w-acceptance-boundary.log"], "limitations": ["Twelve lemmas verified in finite verdict abstraction; implementation snapshot, authority history, cryptography and clock checks omitted"]},
     {"id": "S6", "status": "VERIFIED_BOUNDED", "method": "TLC", "model_id": "AtomicAcceptance Small", "model_path": "formal/tla/AtomicAcceptance.tla", "model_sha256": "765dccf2ec9ebb2c6f1ff13b3f4ac6cfec65682e323f86bd80815c73abbbe96e", "evidence_paths": ["evidence/atomic-tlc-small.log", "evidence/atomic-tlc-small-coverage.log", "evidence/g5-medium-tlc.log", "evidence/g5-existing-renewal-race.log", "evidence/g5-common-w-positive-schedules.json", "evidence/g5-shared-policy-positive.json", "evidence/g5-ReprepareSafety.log", "evidence/g5-ReprepareWitness.log", "evidence/g5-witness-TwoAcceptsAcrossPolicy.log"], "limitations": ["Bounded atomic abstractions; Medium checked 512424 distinct states under a five-event history cap. Full S6 remains INCONCLUSIVE"]},
     {"id": "S7", "status": "IMPLEMENTATION_TESTED", "method": "CommonW regression", "scope": "Normal signed acceptance, real receipt process and idempotent retry", "limitations": ["Full S7 across all failure and corruption scenarios remains INCONCLUSIVE"], "evidence_paths": ["evidence/g7/normal-freeze-oracle.json", "evidence/g7/normal-recovery.log", "evidence/g7/request-bound-renewal-baseline.log", "evidence/g7/request-bound-reprepare.json"]}
   ],
   "symbolic_runs": [
+    {
+      "model_id": "CommonWAcceptanceBoundary",
+      "model_path": "formal/tamarin/common_w_acceptance_boundary.spthy",
+      "model_sha256": "6f88af4bb6b02932df1f316986ee5ed3b07b75ab216f9907122410718371f969",
+      "scope": "Honest single-dependency CommonW transaction boundary with one authority transition and a private upstream guard input",
+      "lemmas": [
+        {
+          "id": "initial_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 9,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "prepared_then_published_then_reissued_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 24,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "revoke_after_prepare_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 12,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "unavailable_after_prepare_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 12,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accept_has_matching_prepared_request_and_holder_proof",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 4,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accept_uses_published_unsuperseded_dependency",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 439,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "unavailable_does_not_create_acceptance",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 39,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "revoked_does_not_create_acceptance",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 39,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accept_freezes_the_checked_projection",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 2,
+          "evidence_paths": [
+            "evidence/g4/common-w-acceptance-boundary.log",
+            "evidence/g4/common-w-acceptance-boundary.raw.log.gz"
+          ]
+        }
+      ]
+    },
     {
       "model_id": "HonestChainProtectedRefs",
       "model_path": "formal/tamarin/honest_chain_protected_refs.spthy",

@@ -356,3 +356,14 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --stop-on-trac
   --lemma=review_protected_provenance --prove=review_protected_provenance \
   +RTS -N2 -RTS honest_chain_protected_refs.spthy
 ```
+
+### G4 CommonW 接受事务的单依赖边界
+
+复制 `formal/tamarin/common_w_acceptance_boundary.spthy` 到新的临时目录。在该目录使用固定的 Tamarin 1.12.0 和 Maude 3.5.1，外层上限 300 秒。应看到四条存在引理、五条全轨迹引理均为 `verified`。
+
+```sh
+tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
+  --stop-on-trace=BFS --prove +RTS -N2 -RTS common_w_acceptance_boundary.spthy
+```
+
+统一复验目录中的用例名是 `tamarin_g4_common_w_acceptance_boundary`。

@@ -1,0 +1,25 @@
+Model: formal/tamarin/common_w_acceptance_boundary.spthy
+Model SHA-256: 6f88af4bb6b02932df1f316986ee5ed3b07b75ab216f9907122410718371f969
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Outer timeout: 300 seconds
+Tamarin exit: 0
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --stop-on-trace=BFS --prove +RTS -N2 -RTS common_w_acceptance_boundary.spthy
+
+/* All wellformedness checks were successful. */
+summary of summaries:
+
+analyzed: common_w_acceptance_boundary.spthy
+
+  processing time: 4.22s
+
+  initial_accept_exists (exists-trace): verified (9 steps)
+  prepared_then_published_then_reissued_accept_exists (exists-trace): verified (24 steps)
+  revoke_after_prepare_exists (exists-trace): verified (12 steps)
+  unavailable_after_prepare_exists (exists-trace): verified (12 steps)
+  accept_has_matching_prepared_request_and_holder_proof (all-traces): verified (4 steps)
+  accept_uses_published_unsuperseded_dependency (all-traces): verified (439 steps)
+  unavailable_does_not_create_acceptance (all-traces): verified (39 steps)
+  revoked_does_not_create_acceptance (all-traces): verified (39 steps)
+  accept_freezes_the_checked_projection (all-traces): verified (2 steps)
+
+==============================================================================
