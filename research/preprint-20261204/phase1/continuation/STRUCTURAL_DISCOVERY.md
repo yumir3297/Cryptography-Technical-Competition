@@ -61,3 +61,11 @@
 | MED 默认样本 | `EVIDENCE`、`IDENTITY` |
 
 两次运行的 2,334 字节 JSON 完全一致。源代码为观察差异提供解释，场景适配器检查认证原件及传递引用，相关类型并非受支持的 wire Dep 命名空间。结论限于三个正常样本的 `current` 调用和命名空间。计数含多次校验，不度量端到端延迟。PAY 样本的命名空间相等也不足以证明记录键集合相等。上述结果保留阶段可用性命题，后续需用具体授权审计和领取的配对观察建立故障边界。[场景适配器](../../../../competition/profiles/authorization_scene.py#L1-L7) · [观测脚本](implementation/current_namespace_trace.py) · [结果](evidence/discovery/current-namespace-trace.json)
+
+## 配对验证：审计与新领取的阶段分界
+
+在独立的 IND 和 MED 临时账本中，经正常签发和接受取得已签但待领取的提交。用原有不可用夹具暂时隐藏该操作所需的一个 EVIDENCE 当前行，随后恢复相同内容。故障期间，授权 AUDIT 返回与原领取挑战所绑定的 COMMIT 相同的冻结记录，X 回执通过签名验证且认证该 COMMIT 的摘要。新领取在两组均返回 `STATE_UNAVAILABLE`，九张业务表及该领取 nonce 的消费状态保持原值，未产生 attempt。恢复后第一次领取成功，重试复用同一 attempt，未执行工具。康复后的领取是该配对的正常控制。两次运行的 JSON 逐字节一致。[对照脚本](implementation/audit_claim_availability.py) · [两组结果](evidence/discovery/audit-claim-availability.json)
+
+该证据限于同一个待领取操作的局部 EVIDENCE 不可读。可用的历史证据还依赖保留记录、读者当前资格、可信时钟及取得回执的条件。停用审计自身所需资格、账本整体不可用、可读取的原始签名许可集合，以及第三方离线验证，均有另外的前提。相关根表示的独立 TLC 实验确认了固定授权及冻结投影下的历史读取范围，由此可把对照问题明确为某种证据回答哪些历史查询。真实实现仍使用原直接列表。[G6 根表示证据](G6_RELATION_GROUPS.md#完整根在接受后的证据可用性)
+
+AP2 固定规范中，争议核查已要求把 Checkout/Payment 的原许可和对应回执联结，并校验摘要。其保存与检索机制由部署方确定。AADP 草案也区分执行前状态检查与接收方签名确认。保留同等材料的强对照应采用同样的读者授权、证据范围与故障窗口。广义的历史证据与实时授权分界已有先例。当前两组配对支持本实现的阶段故障边界，尚无优势证据。[AP2 争议核查](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/specification.md#dispute) · [AADP 状态模式与确认](https://datatracker.ietf.org/doc/html/draft-saha-aadp-bound-permit-00#section-7)

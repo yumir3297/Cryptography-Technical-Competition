@@ -1,0 +1,172 @@
+{
+  "tlc_version": "2.19",
+  "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "runs": {
+    "initial": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-safety",
+        "-config",
+        "DependencyCommitEvidenceSafety.cfg",
+        "DependencyCommitEvidence.tla"
+      ],
+      "outer_timeout_seconds": 120,
+      "wall_seconds": 0.73,
+      "start_utc": "2026-12-05T15:05:23.398612+00:00",
+      "end_utc": "2026-12-05T15:05:24.127249+00:00",
+      "exit": 75,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyCommitEvidence.tla": "86c996c64d2ced6b8a57496a69a06f74430595b6bd82c9f73f4c8f240a2182ce",
+        "DependencyCommitEvidenceSafety.cfg": "a834e665ceba5950d8931605cbe31b6afc3f212ebea894bafa0ad336afb6d669"
+      },
+      "raw_sha256": "14168c5afe7fe3dac4b354a9233896ab4567364d20f52d30173fb9df5b85cc75",
+      "peak_rss_bytes": 114130944,
+      "status": "MODEL_ERROR",
+      "archived_initial_model_path": "evidence/g6/dependency-commit-initial.tla.gz",
+      "evidence_paths": [
+        "evidence/g6/dependency-commit-initial.log.gz"
+      ],
+      "archived_sha256": "9b90dbba4a431d05c82849d6393099f4eb31499507650167db800f991135956a"
+    },
+    "sany": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-cp",
+        "$TLA_JAR",
+        "tla2sany.SANY",
+        "DependencyCommitEvidence.tla"
+      ],
+      "outer_timeout_seconds": 120,
+      "wall_seconds": 0.24,
+      "start_utc": "2026-12-05T15:06:54.676966+00:00",
+      "end_utc": "2026-12-05T15:06:54.912237+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyCommitEvidence.tla": "ae3374bb911edd9cc2b73fb4e65c80a17514c249db63ab70425e12645221e7fe"
+      },
+      "raw_sha256": "f72dbe147bdcdfa3fa2bcf41ca6908fd457edba7e1af043b56bf9313f49e5240",
+      "peak_rss_bytes": 71385088,
+      "status": "PARSE_OK",
+      "evidence_paths": [
+        "evidence/g6/dependency-commit-sany.log.gz"
+      ],
+      "archived_sha256": "a6a595d34604eb017817a6285e33290ef5562213e4d973ffe0731cd570b8f05c"
+    },
+    "safety": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-safety",
+        "-config",
+        "DependencyCommitEvidenceSafety.cfg",
+        "DependencyCommitEvidence.tla"
+      ],
+      "outer_timeout_seconds": 120,
+      "wall_seconds": 0.67,
+      "start_utc": "2026-12-05T15:06:54.912515+00:00",
+      "end_utc": "2026-12-05T15:06:55.579534+00:00",
+      "exit": 0,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyCommitEvidence.tla": "ae3374bb911edd9cc2b73fb4e65c80a17514c249db63ab70425e12645221e7fe",
+        "DependencyCommitEvidenceSafety.cfg": "a834e665ceba5950d8931605cbe31b6afc3f212ebea894bafa0ad336afb6d669"
+      },
+      "raw_sha256": "0c0dc59c4904cd2045be8a1cac2656af503afb16a23050d69af0546317dd4e10",
+      "peak_rss_bytes": 121257984,
+      "generated": 435,
+      "distinct": 144,
+      "queue_remaining": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 10,
+      "evidence_paths": [
+        "evidence/g6/dependency-commit-safety.log.gz"
+      ],
+      "archived_sha256": "428b7ff6bd4b9bcd96e19ba070469888fe42fda333d956c08a25837c97058c66"
+    },
+    "witness": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-witness",
+        "-config",
+        "DependencyCommitEvidenceWitness.cfg",
+        "DependencyCommitEvidence.tla"
+      ],
+      "outer_timeout_seconds": 120,
+      "wall_seconds": 0.62,
+      "start_utc": "2026-12-05T15:06:55.580718+00:00",
+      "end_utc": "2026-12-05T15:06:56.200710+00:00",
+      "exit": 12,
+      "expected_exit": 12,
+      "inputs": {
+        "DependencyCommitEvidence.tla": "ae3374bb911edd9cc2b73fb4e65c80a17514c249db63ab70425e12645221e7fe",
+        "DependencyCommitEvidenceWitness.cfg": "9ce56b383aa56878091ceb8448e73b8e7026346c941d6024703491e67c6157f1"
+      },
+      "raw_sha256": "60503e90bfa11f395c8537d68d50ae395b2dd6a72acff56c52404e93ab2312f2",
+      "peak_rss_bytes": 121438208,
+      "generated": 321,
+      "distinct": 121,
+      "queue_remaining": 22,
+      "status": "REACHABLE",
+      "witness_target": "NoHistoricalWitness",
+      "transitions": 7,
+      "trace_actions": [
+        "Prepare",
+        "Accept",
+        "Accept",
+        "Advance",
+        "ToggleRoot",
+        "Read",
+        "Read"
+      ],
+      "evidence_paths": [
+        "evidence/g6/dependency-commit-witness.log.gz"
+      ],
+      "archived_sha256": "b498c7b94c19368bb0625e1f4b80e3770a9767d91467a88a34363b737a0b7647"
+    }
+  }
+}

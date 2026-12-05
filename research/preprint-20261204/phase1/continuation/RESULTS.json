@@ -1082,6 +1082,38 @@
     {"case": "AP2-02", "status": "NATIVE_AND_RECONSTRUCTED_POSITIVE_CONTROLS_TESTED", "source_commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43", "native_tests_passed": 4, "reconstructed_positive_tests_passed": 1, "scope": "Verified merchant Checkout JWT, exact checkout hash and payment transaction ID, distinct open-checkout reference, and both SDK holder bindings; the published case and deployment behavior remain unverified", "evidence_paths": ["implementation/EXTERNAL_SEMANTIC_MAP.md", "evidence/g7/external-ap2-native.log", "evidence/g7/external-ap2-checkout-positive.json"]},
     {"case": "ACP-15", "status": "PUBLISHED_SCHEMA_EXAMPLES_TESTED_ORIGINAL_CASE_UNVERIFIED", "evidence_paths": ["LITERATURE.md", "comparison_matrix.csv", "implementation/EXTERNAL_SEMANTIC_MAP.md", "evidence/g7/external-acp-authentication-examples.json"], "source_commit": "7fdd78df677a94dce04c770644b0fbbb1401272b", "scope": "Delegate Authentication 2026-04-17 published examples and schema conformance, including a rejected Wire result example", "passed_examples": 4, "example_conflicts": 2}
   ],
+  "dependency_commit_evidence": {
+    "status": "EQUIVALENT_FOR_TESTED_PROPERTIES",
+    "model_path": "formal/tla/DependencyCommitEvidence.tla",
+    "model_sha256": "ae3374bb911edd9cc2b73fb4e65c80a17514c249db63ab70425e12645221e7fe",
+    "scope": "Same-pre-state fresh enabledness while root is readable, exact matching retained scope/version projection when both paths commit, immutable projection returned by fixed authorized audit",
+    "distinct_states": 144,
+    "witness_transitions": 7,
+    "limitations": [
+      "One fixed honest issue; two dependencies; one policy publication",
+      "No signature, exact object opening, authenticated receipt, or external auditor feedback modeled",
+      "Unmatched accept histories are outside equivalence"
+    ],
+    "evidence_paths": [
+      "evidence/g6/dependency-commit-evidence.json"
+    ]
+  },
+  "audit_claim_availability": {
+    "status": "REPRODUCED_IMPLEMENTATION_OBSERVATION",
+    "implementation_baseline": "57ce184544a5e4f721bf6c716ad99826da548012",
+    "research_checkout": "ea792455d8a09ceb0f490f814f1d8a26410c4684",
+    "probe_path": "implementation/audit_claim_availability.py",
+    "paired_profiles": [
+      "IND-DEMO-1",
+      "MED-DEMO-1"
+    ],
+    "scope": "Signed pending commit, authorized audit, isolated missing EVIDENCE current row, restoration of that row and no execution",
+    "independent_rerun": "BYTE_IDENTICAL",
+    "raw_sha256": "4cc2c31cb062e70b7e208d7d8f5ee4194624d862a5caa0fff0a83f49eb1b8be1",
+    "evidence_paths": [
+      "evidence/discovery/audit-claim-availability.json"
+    ]
+  },
   "structural_discovery": {
     "inventory_path": "STRUCTURAL_DISCOVERY.md",
     "trigger_evidence_paths": [

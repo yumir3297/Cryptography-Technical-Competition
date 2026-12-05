@@ -561,3 +561,26 @@ cmp "$observed" "$phase1/evidence/discovery/current-namespace-trace.json"
 ```
 
 两次运行均退出 0，规范化 JSON 的 SHA-256 为 `7007531cd475e2022f72073e81b1ee1556ccf820d4a2c167cc0b2a4d241efa37`。[特性与证据边界](STRUCTURAL_DISCOVERY.md)
+
+## 完整根的提交后证据和真实审计配对
+
+把 `formal/tla/DependencyCommitEvidence.tla` 及同名前缀的两个配置复制到新 scratch。从该目录选择固定 `TLA_JAR`：
+
+```sh
+java -cp "$TLA_JAR" tla2sany.SANY DependencyCommitEvidence.tla
+for cfg in DependencyCommitEvidenceSafety DependencyCommitEvidenceWitness; do
+  java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+    -workers 1 -seed 1 -fp 0 -metadir "states-$cfg" -config "$cfg.cfg" DependencyCommitEvidence.tla
+done
+```
+
+安全配置退出 0 并穷尽 144 个状态。见证仅报告 `NoHistoricalWitness`，退出 12，包含两个在版本变化及根不可读后发生的读取。[命令、摘要和日志](evidence/g6/dependency-commit-evidence.json)
+
+真实审计配对从仓库根目录用研究解释器运行。预期退出 0，两个 Profile 的 `observed_code` 均为 `STATE_UNAVAILABLE`，且所有试验谓词均为真。
+
+```sh
+phase1=research/preprint-20261204/phase1/continuation
+observed=$(mktemp)
+python "$phase1/implementation/audit_claim_availability.py" > "$observed"
+cmp "$observed" "$phase1/evidence/discovery/audit-claim-availability.json"
+```
