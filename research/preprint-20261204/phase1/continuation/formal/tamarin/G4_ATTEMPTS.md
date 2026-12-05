@@ -87,3 +87,5 @@
 另用冻结实现复跑 `CommonAuthorizationTests.test_three_complete_signed_chains_use_the_common_gate` 和 `SharedWTests.test_three_profiles_share_real_acceptance_and_pending_outbox_transaction`，两项通过。运行覆盖三个 Profile 的正常签名链和接受事务。此项实测与既有符号消息体证明分别保留。[实现回归输出](../../evidence/g4/protected-header-positive-controls.log)
 
 将同一 SHA-256 的草稿复制到新目录，使用 Tamarin 1.12.0 和 Maude 3.5.1 将推导检查预算提高到 180 秒，外层上限 220 秒。推导检查结束并报告 `G_PermitsNoReview` 无法从前提导出 `permit`，良构检查也报告该变量未绑定。命令退出 1，未启动引理证明。可解压归档草稿，用日志中的命令复查该版本。[运行日志](../../evidence/g4/protected-header-draft-extended.log) · [草稿快照](../../evidence/g4/protected-header-draft.spthy.gz)
+
+冻结实现的两项外部签名端正向对照通过。三个 Profile 的样本中，Review、Authorization、IssueRequest、Permit 和 Challenge 的客户端签名与核心侧签名逐字节一致。MED 新建链覆盖直至 CommitProof 的各类报文，逐份按注册密钥验证保护头和消息体的签名，并断言各角色的外部调用者证明走过签名代理。这些对照验证了协议实现的签名输入及注册密钥映射。该测试没有执行 CommonW 接受事务，也没有运行 Tamarin 引理。[测试命令和输出](../../evidence/g4/protected-header-external-signer-controls.log)
