@@ -1,0 +1,23 @@
+Model: formal/tamarin/direct_full.spthy
+Model SHA-256: ea671c1d45c1f1cea3af37e9f4867356500d0a879fa6ed4ff7fdc84fa4955909
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --prove=required_witness --stop-on-trace=DFS --heuristic=i --bound=40 +RTS -N2 -RTS direct_full.spthy
+Outer timeout: 300 seconds
+Result: INCONCLUSIVE
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory DirectFull] Theory loaded
+[Theory DirectFull] Theory translated
+[Theory DirectFull] Derivation checks started
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Theory DirectFull] Derivation checks ended
+[Theory DirectFull] Theory closed
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Step 3 (Max 5)
+[Saturating Sources] Done
+timed out after 300 seconds

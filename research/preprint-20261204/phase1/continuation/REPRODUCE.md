@@ -480,3 +480,7 @@ python research/preprint-20261204/phase1/continuation/implementation/acp_authent
 ### G7 来源更新后的重新签发与接受
 
 从仓库根目录使用竞赛依赖解释器运行 `python research/preprint-20261204/phase1/continuation/implementation/source_revision_acceptance.py`。统一复验用例为 `g7_source_revision_acceptance`。三个 Profile 应回滚旧票据接受，并使用绑定新来源的链提交。[结果](evidence/g7/source-revision-acceptance.json)
+
+G4 公开网络必需复核见证的 DFS 复查，使用固定 Tamarin 和 Maude，在临时目录中复制 `formal/tamarin/direct_full.spthy` 后按日志命令运行，外层上限为 300 秒。原实验超时，无引理判定。[命令与结果](evidence/g4/direct-network-required-dfs-injective.log)
+
+动态单权威模型的当前 SHA 另有四条引理复验。复制当前 `protected_chain_current_authority.spthy` 到新目录，按日志命令使用 480 秒外层上限，四条选中引理应显示 `verified`。[命令与结果](evidence/g4/protected-chain-current-authority-current-sha.log)

@@ -153,3 +153,11 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 独立脚本直接调用冻结实现的 `history_int_v2`，以显式阈值表计算预期分类，以手工指定的顺序和资格计算应选记录。对照特征值、记录及排序、支持数、差异数、分类和复核用途。1,302 个确定性合成用例均匹配，覆盖支持数 0 至 5 的 63 种 PAY/HOLD 排列、截取五条时的 720 种输入顺序、9 种应排除记录的 512 个组合，以及时间截点和整数特征边界。阈值表在支持数 3、4、5 时分别要求至少 3、4、4 个 HOLD。来源为 `competition/support/pay_records.py:154–172`。
 
 实验只调用分类函数。部分资格筛选样本用于直接覆盖函数分支，包括上游 schema 会拒绝的币种。证据覆盖所列有限样本，不建立任意历史记录上的等价性、发布校验或 S3 的联合符号证明。[对照脚本](../../implementation/pay_history_oracle.py) · [结果](../../evidence/g4/pay-history-oracle.json)
+
+## 公开网络见证的 DFS 排序复查
+
+原 `direct_full.spthy` 使用 DFS、引理深度上限 40 和 `i` 排序单独查找必需复核见证。推导检查与来源饱和完成，预计算多次触及 10 条开放链约束的上限。300 秒外层时限内无引理摘要。未证实搜索实际抵达深度 40，也未建立见证不可达。该模型仍使用早期报文抽象和预设依赖，`required_witness` 维持 `INCONCLUSIVE`。[摘要](../../evidence/g4/direct-network-required-dfs-injective.log) · [原始输出](../../evidence/g4/direct-network-required-dfs-injective.raw.log.gz)
+
+## 当前 SHA 的动态私有链复验
+
+从 Git 提取当前版本的动态单权威模型，核对 SHA-256 为 `5889b8cd8d3fc65434c636443c93a322242acb697de1bc4941f78b6b5232068b`。在严格模式下补跑现版此前未选中的四条接受相关引理。签发和核验顺序、票据与持有者证明同冻结记录的对应、准备后发布并重新签发、接受依赖当前性分别通过 10、4、15、20 个步骤。工具耗时 245.02 秒。与同 SHA 的上游签发实验证据合计，十二条新接受相关引理都有直接证据。模型仍使用私有交接、单个权威依赖和单次状态变更。公开网络与完整 S1–S5 继续为 `INCONCLUSIVE`。[摘要](../../evidence/g4/protected-chain-current-authority-current-sha.log) · [原始输出](../../evidence/g4/protected-chain-current-authority-current-sha.raw.log.gz)

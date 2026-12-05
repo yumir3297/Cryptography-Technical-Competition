@@ -1,0 +1,36 @@
+Model: formal/tamarin/protected_chain_current_authority.spthy
+Model SHA-256: 5889b8cd8d3fc65434c636443c93a322242acb697de1bc4941f78b6b5232068b
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Outer timeout: 480 seconds
+Tamarin exit: 0
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=240 --stop-on-trace=BFS --prove=fresh_accept_has_ordered_checked_objects --prove=fresh_accept_has_prepared_holder_proof_and_freeze --prove=accept_after_preparation_and_successor_publication_exists --prove=fresh_accept_uses_current_signed_dependency +RTS -N2 -RTS protected_chain_current_authority.spthy
+
+/* All wellformedness checks were successful. */
+summary of summaries:
+
+analyzed: protected_chain_current_authority.spthy
+
+  processing time: 245.02s
+
+  no_review_accept_exists (exists-trace): analysis incomplete (1 steps)
+  required_review_accept_exists (exists-trace): analysis incomplete (1 steps)
+  no_review_protected_provenance (all-traces): analysis incomplete (1 steps)
+  no_review_exact_provenance (all-traces): analysis incomplete (1 steps)
+  review_protected_provenance (all-traces): analysis incomplete (1 steps)
+  review_exact_provenance (all-traces): analysis incomplete (1 steps)
+  no_review_accept_has_honest_start (all-traces): analysis incomplete (1 steps)
+  review_accept_has_honest_v_review (all-traces): analysis incomplete (1 steps)
+  no_review_fresh_accept_exists (exists-trace): analysis incomplete (1 steps)
+  required_review_fresh_accept_exists (exists-trace): analysis incomplete (1 steps)
+  fresh_accept_has_ordered_checked_objects (all-traces): verified (10 steps)
+  fresh_accept_has_prepared_holder_proof_and_freeze (all-traces): verified (4 steps)
+  accept_after_preparation_and_successor_publication_exists (exists-trace): verified (15 steps)
+  fresh_accept_uses_current_signed_dependency (all-traces): verified (20 steps)
+  unavailable_authority_precludes_fresh_accept (all-traces): analysis incomplete (1 steps)
+  revoked_authority_precludes_fresh_accept (all-traces): analysis incomplete (1 steps)
+  no_review_accept_has_issued_prefix (all-traces): analysis incomplete (1 steps)
+  reviewed_accept_has_issued_prefix (all-traces): analysis incomplete (1 steps)
+  prepared_then_authority_revoked_exists (exists-trace): analysis incomplete (1 steps)
+  prepared_then_authority_unavailable_exists (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================
