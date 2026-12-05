@@ -498,6 +498,118 @@
       ]
     },
     {
+      "id": "tlc_dependency_representations_safety",
+      "group": "G6",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Safety",
+        "-config",
+        "DependencyRepresentationsSafety.cfg",
+        "DependencyRepresentations"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 90,
+      "expected_exit": 0,
+      "require": [
+        "131072 distinct states found, 0 states left on queue"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/DependencyRepresentations.tla",
+        "@portfolio@/formal/tla/DependencyRepresentationsSafety.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/DependencyRepresentations.tla",
+        "@portfolio@/formal/tla/DependencyRepresentationsSafety.cfg"
+      ]
+    },
+    {
+      "id": "tlc_dependency_representations_root_outage",
+      "group": "G6",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-RootOutage",
+        "-config",
+        "DependencyRepresentationsRootOutage.cfg",
+        "DependencyRepresentations"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 90,
+      "expected_exit": 12,
+      "require": [
+        "Invariant NoRootOutageDifference is violated by the initial state"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/DependencyRepresentations.tla",
+        "@portfolio@/formal/tla/DependencyRepresentationsRootOutage.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/DependencyRepresentations.tla",
+        "@portfolio@/formal/tla/DependencyRepresentationsRootOutage.cfg"
+      ]
+    },
+    {
+      "id": "tlc_dependency_representations_local_baseline",
+      "group": "G6",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-LocalBaseline",
+        "-config",
+        "DependencyRepresentationsLocalBaseline.cfg",
+        "DependencyRepresentations"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 90,
+      "expected_exit": 12,
+      "require": [
+        "Invariant NoLocalOveracceptance is violated",
+        "State 2: <Publish"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/DependencyRepresentations.tla",
+        "@portfolio@/formal/tla/DependencyRepresentationsLocalBaseline.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/DependencyRepresentations.tla",
+        "@portfolio@/formal/tla/DependencyRepresentationsLocalBaseline.cfg"
+      ]
+    },
+    {
       "id": "g6_signed_root_fixture",
       "group": "G6",
       "argv": [
