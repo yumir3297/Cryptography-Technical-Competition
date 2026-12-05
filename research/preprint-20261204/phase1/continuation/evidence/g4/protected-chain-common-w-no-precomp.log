@@ -1,0 +1,28 @@
+Model: formal/tamarin/protected_chain_common_w.spthy
+Model SHA-256: 334fb59478f45b287a5c8fe324c83b41b078374158b5b7d5c5d0ad9da01fc16d
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Outer timeout: 480 seconds
+Tamarin exit: 0
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=240 --stop-on-trace=BFS --lemma=no_review_fresh_accept_exists --prove=no_review_fresh_accept_exists --lemma=required_review_fresh_accept_exists --prove=required_review_fresh_accept_exists --lemma=fresh_accept_has_ordered_checked_objects --prove=fresh_accept_has_ordered_checked_objects --lemma=fresh_accept_has_prepared_holder_proof_and_freeze --prove=fresh_accept_has_prepared_holder_proof_and_freeze +RTS -N2 -RTS protected_chain_common_w.spthy
+
+/* All wellformedness checks were successful. */
+summary of summaries:
+
+analyzed: protected_chain_common_w.spthy
+
+  processing time: 184.76s
+
+  no_review_accept_exists (exists-trace): analysis incomplete (1 steps)
+  required_review_accept_exists (exists-trace): analysis incomplete (1 steps)
+  no_review_protected_provenance (all-traces): analysis incomplete (1 steps)
+  no_review_exact_provenance (all-traces): analysis incomplete (1 steps)
+  review_protected_provenance (all-traces): analysis incomplete (1 steps)
+  review_exact_provenance (all-traces): analysis incomplete (1 steps)
+  no_review_accept_has_honest_start (all-traces): analysis incomplete (1 steps)
+  review_accept_has_honest_v_review (all-traces): analysis incomplete (1 steps)
+  no_review_fresh_accept_exists (exists-trace): verified (5 steps)
+  required_review_fresh_accept_exists (exists-trace): verified (5 steps)
+  fresh_accept_has_ordered_checked_objects (all-traces): verified (6 steps)
+  fresh_accept_has_prepared_holder_proof_and_freeze (all-traces): verified (4 steps)
+
+==============================================================================

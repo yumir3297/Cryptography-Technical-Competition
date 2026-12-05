@@ -115,3 +115,5 @@
 联合模型从两条已核验的诚实签名链直接产生准备票据，保留保护对象引用。接受挑战独立于短链 Challenge。模型将 Profile、scope、操作标识、票据和接受 nonce 放入 `COMP-APP-ACCEPT-v1` 签名输入，由链中同一 H 密钥签名。新接受冻结 Authorization、Review、Permit、CommitProof 引用与依赖投影，并建立待回执状态。它使用固定权威视图，Guard 只核验一次。真实 CommonW 接受事务内的再次核验、时钟和业务规则没有进入本版本。请求摘要也仅承诺已检查的抽象投影。源码对应 `competition/core/common_w.py:257–283,313–331`。
 
 单独的严格良构执行退出 0，全部检查通过。独立证明执行在推导检查后进入来源分析，在 560 秒外层时限内未完成第一轮来源饱和。四条选中引理均未返回判定，标为 `INCONCLUSIVE`。因此现有两个已验证的子模型仍不能支持联合结论。[命令与摘要](../../evidence/g4/protected-chain-common-w.log) · [良构输出](../../evidence/g4/protected-chain-common-w.strict.raw.log.gz) · [证明尝试输出](../../evidence/g4/protected-chain-common-w.proof.raw.log.gz)
+
+在同一联合模型的两个 Guard 输入和三个私有事务交接前提添加 Tamarin 的 `no_precomp` 注记，由求解阶段解析这些事实的来源。删除五处注记后，模型与超时版本逐字节相同。严格良构检查通过，来源饱和完成，总处理时间为 184.76 秒。两条新接受存在引理均为 5 个证明步骤，有序签发与 Guard 溯源为 6 步，准备票据、接受 nonce、持有者签名与冻结引用归属为 4 步。步数来自工具证明摘要。其余八条引理在本轮未选中。固定权威视图、私有交接和单次 Guard 校验仍是本模型的假设，公开网络和完整 S1–S5 仍为 `INCONCLUSIVE`。[原版模型归档](../../evidence/g4/protected-chain-common-w-original.spthy.gz) · [复跑摘要](../../evidence/g4/protected-chain-common-w-no-precomp.log) · [原始工具输出](../../evidence/g4/protected-chain-common-w-no-precomp.raw.log.gz)

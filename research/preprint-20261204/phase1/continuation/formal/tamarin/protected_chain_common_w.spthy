@@ -133,7 +133,7 @@ rule W_AcceptsNoReview:
       qhx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','ChallengeRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
       chx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Challenge','X',h(<'ZJJ-KEY-v1','Ed25519',pkX>)>
       prx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','CommitProof','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
-  in [ NoReviewProof(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,proofref,prh,proof,prsig),
+  in [ NoReviewProof(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,proofref,prh,proof,prsig)[no_precomp],
        !Pub('U',pkU), !Pub('H',pkH), !Pub('G',pkG), !Pub('X',pkX) ]
   --[ AcceptedNoReview(ctx), Eq(holder,'H'), Eq(holder_kid,h(<'ZJJ-KEY-v1','Ed25519',pkH>)),
       AUTHORIZED_GUARD(ctx,permit,qr,challenge,proof,attempt,session,nonce),
@@ -226,7 +226,7 @@ rule W_AcceptsWithReview:
       qhx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','ChallengeRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
       chx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Challenge','X',h(<'ZJJ-KEY-v1','Ed25519',pkX>)>
       prx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','CommitProof','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
-  in [ ReviewProof(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,proofref,prh,proof,prsig), !Pub('V',pkV), !Pub('U',pkU), !Pub('H',pkH), !Pub('G',pkG), !Pub('X',pkX) ]
+  in [ ReviewProof(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,proofref,prh,proof,prsig)[no_precomp], !Pub('V',pkV), !Pub('U',pkU), !Pub('H',pkH), !Pub('G',pkG), !Pub('X',pkX) ]
   --[ AcceptedWithReview(ctx), Eq(holder,'H'), Eq(holder_kid,h(<'ZJJ-KEY-v1','Ed25519',pkH>)),
       AUTHORIZED_GUARD(ctx,permit,qr,challenge,proof,attempt,session,nonce),
       ProtectedGuard(ctx,permitref,qrref,challengeref,proofref,attempt,session,nonce),
@@ -275,14 +275,14 @@ lemma review_accept_has_honest_v_review: "All ctx #i. AcceptedWithReview(ctx)@i 
 
 rule PrepareCheckedPacket:
   let request = h(<'COMP-APP-CALL-v1',ctx,reviews,refs,deps,link>)
-  in [ CheckedPacket(ctx,branch,reviews,pub,deps,refs,link), Fr(~ticket) ]
+  in [ CheckedPacket(ctx,branch,reviews,pub,deps,refs,link)[no_precomp], Fr(~ticket) ]
   --[ PreparedPacket(ctx,branch,request,~ticket) ]->
   [ PreparedPacketState(ctx,branch,reviews,pub,deps,refs,link,request,~ticket) ]
 
 rule MakeAcceptChallenge:
   let ctx = <operation,action,profile,scope,holder,kid,executor>
       claim = <profile,scope,operation,ticket,~accept_nonce>
-  in [ PreparedPacketState(ctx,branch,reviews,pub,deps,refs,link,request,ticket),
+  in [ PreparedPacketState(ctx,branch,reviews,pub,deps,refs,link,request,ticket)[no_precomp],
        Fr(~accept_nonce) ]
   --[ AcceptNonceIssued(ctx,ticket,~accept_nonce) ]->
   [ AcceptChallenge(ctx,claim,pub,ticket,~accept_nonce),
@@ -300,7 +300,7 @@ rule FreezeAndAccept:
       refs = <authorization,issue,permit,request_ref,challenge,proof>
       frozen = <ctx,action,authorization,reviews,permit,proof,deps>
       commit = h(<'ZJJ-RECORD-v1','2.6',profile,'COMMIT',scope,frozen>)
-  in [ PendingAccept(ctx,branch,reviews,pub,deps,refs,link,request,ticket,accept_nonce),
+  in [ PendingAccept(ctx,branch,reviews,pub,deps,refs,link,request,ticket,accept_nonce)[no_precomp],
        HolderAcceptanceProof(ctx,ticket,accept_nonce,sig) ]
   --[ Eq(verify(sig,<'COMP-APP-ACCEPT-v1',claim>,pub),true),
       FreshAccept(ctx,branch,request,ticket,accept_nonce,refs,link),

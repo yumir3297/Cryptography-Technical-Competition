@@ -371,3 +371,5 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 ### G4 受保护签名链与 CommonW 接受联合尝试
 
 从新目录运行复制后的 `protected_chain_common_w.spthy`，使用固定 Tamarin 与 Maude。先按日志中的严格命令检查良构（外层 300 秒），再按同一日志中的证明命令选取四条引理（外层 560 秒）。原实验的严格检查通过，证明超时。证明判定以引理摘要为准。[命令与证据](evidence/g4/protected-chain-common-w.log)
+
+当前模型在五处私有交接前提使用 `no_precomp`。以日志中的同一证明命令运行该模型，外层上限 480 秒。预期四条选中引理均显示 `verified`。解压原版归档可复跑前述超时实验。[当前模型命令与结果](evidence/g4/protected-chain-common-w-no-precomp.log) · [原版模型](evidence/g4/protected-chain-common-w-original.spthy.gz)
