@@ -317,3 +317,11 @@ java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
 ```
 
 安全配置应退出 0，检查 96,176 个不同状态并清空队列。见证配置应退出 12 且报告 `NoReprepareAfterPolicy` 被违反。核对输出中的五步历史及最终冻结的 POLICY 版本 1。
+
+### G6 有限观察语料的关系子集枚举
+
+在仓库根目录使用 Python 3.13。标准输出包括九个抽象场景、全部 1,024 个子集及其冲突类。单看业务判定应有 272 个可区分子集，同时保留审计归属应有 56 个。完整输出的散列及逐条删除场景的敏感性复算已归档。
+
+```sh
+python3.13 research/preprint-20261204/phase1/continuation/exploration/relation_observability_search.py
+```

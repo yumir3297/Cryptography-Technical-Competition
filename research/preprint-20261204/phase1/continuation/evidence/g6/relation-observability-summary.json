@@ -1,0 +1,169 @@
+{
+  "constant_groups": [
+    "operation_context",
+    "issuer_dependency_commitment",
+    "independent_dependency_derivation"
+  ],
+  "corpus_size": 9,
+  "groups": [
+    "operation_context",
+    "source_evidence_decision_input",
+    "authorization_semantics",
+    "specific_approval_attribution",
+    "issuer_dependency_commitment",
+    "independent_dependency_derivation",
+    "coverage_conflict_determination",
+    "denial_scope",
+    "acceptance_currentness",
+    "freeze_receipt_attribution"
+  ],
+  "independent_pairwise_verification": {
+    "business": {
+      "all_subset_flags_match": true,
+      "leave_one_out_minimum_cardinality": {
+        "business_reject_conflict": 3,
+        "business_reject_currentness": 3,
+        "ordinary_publication": 2,
+        "ordinary_publication_pending": 2,
+        "pending_approval": 2,
+        "unknown_source": 2,
+        "verified_normal": 3,
+        "verified_normal_direct_approval": 3,
+        "verified_with_distinct_receipt": 3
+      },
+      "pair_difference_masks": 18
+    },
+    "joint": {
+      "all_subset_flags_match": true,
+      "leave_one_out_minimum_cardinality": {
+        "business_reject_conflict": 4,
+        "business_reject_currentness": 5,
+        "ordinary_publication": 4,
+        "ordinary_publication_pending": 4,
+        "pending_approval": 5,
+        "unknown_source": 5,
+        "verified_normal": 4,
+        "verified_normal_direct_approval": 4,
+        "verified_with_distinct_receipt": 4
+      },
+      "pair_difference_masks": 24
+    }
+  },
+  "raw_output_sha256": "16b5d517f98cd2be3c17e16b490334b4540fc194d5d58df8828857cf52653bce",
+  "source_summary": {
+    "business_cardinality_minimum": 3,
+    "business_distinct_projection_class_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "business_inclusion_minima": [
+      [
+        "authorization_semantics",
+        "coverage_conflict_determination",
+        "acceptance_currentness"
+      ],
+      [
+        "source_evidence_decision_input",
+        "authorization_semantics",
+        "acceptance_currentness"
+      ],
+      [
+        "specific_approval_attribution",
+        "coverage_conflict_determination",
+        "acceptance_currentness"
+      ],
+      [
+        "source_evidence_decision_input",
+        "specific_approval_attribution",
+        "denial_scope",
+        "acceptance_currentness"
+      ]
+    ],
+    "business_minimum_cardinality_subsets": [
+      "0100000110",
+      "0101000100",
+      "0101001000"
+    ],
+    "business_passing_subset_count": 272,
+    "distinct_business_output_labels": [
+      "ACCEPT",
+      "REJECT",
+      "UNKNOWN"
+    ],
+    "distinct_joint_output_labels": [
+      [
+        "ACCEPT",
+        "approval:delegated"
+      ],
+      [
+        "ACCEPT",
+        "approval:direct"
+      ],
+      [
+        "ACCEPT",
+        "publication:ordinary"
+      ],
+      [
+        "ACCEPT",
+        "receipt:archived"
+      ],
+      [
+        "REJECT",
+        "denial:active"
+      ],
+      [
+        "UNKNOWN",
+        ""
+      ]
+    ],
+    "joint_cardinality_minimum": 5,
+    "joint_distinct_projection_class_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "joint_inclusion_minima": [
+      [
+        "source_evidence_decision_input",
+        "authorization_semantics",
+        "specific_approval_attribution",
+        "acceptance_currentness",
+        "freeze_receipt_attribution"
+      ],
+      [
+        "source_evidence_decision_input",
+        "specific_approval_attribution",
+        "coverage_conflict_determination",
+        "acceptance_currentness",
+        "freeze_receipt_attribution"
+      ],
+      [
+        "source_evidence_decision_input",
+        "specific_approval_attribution",
+        "denial_scope",
+        "acceptance_currentness",
+        "freeze_receipt_attribution"
+      ]
+    ],
+    "joint_minimum_cardinality_subsets": [
+      "1100001110",
+      "1101001010",
+      "1110001010"
+    ],
+    "joint_passing_subset_count": 56
+  },
+  "subset_count": 1024
+}
