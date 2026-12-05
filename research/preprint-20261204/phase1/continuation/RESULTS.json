@@ -939,6 +939,27 @@
       "evidence/g5-lifecycle-implementation.raw.log.gz"
     ]
   },
+  "medium_availability": {
+    "status": "VERIFIED_BOUNDED",
+    "model_path": "formal/tla/MediumAvailability.tla",
+    "model_sha256": "47139412dc803d128204762d23bc6dc34a7762d49d0c246c239c0219699ca8a6",
+    "scope": "Three candidates, two scopes, four dependency identities, adjacent POLICY revisions 0 to 2, one review escalation and one EVIDENCE read outage and recovery",
+    "history_bound_checked_as_invariant": 11,
+    "distinct_states": 243572,
+    "queue_remaining": 0,
+    "depth": 12,
+    "witness_transitions": {
+      "joint": 11,
+      "down": 2,
+      "recovery": 4
+    },
+    "limitations": [
+      "No liveness, reprepare or post-accept lifecycle; one availability cycle; review is abstract"
+    ],
+    "evidence_paths": [
+      "evidence/g5-medium-availability.json"
+    ]
+  },
   "medium_policy_progression": {
     "model_path": "formal/tla/MediumPolicyProgression.tla",
     "model_sha256": "59030d65e4f04fc875f42c30bd7e09517bfac5d89229060a128eba72907e69e1",

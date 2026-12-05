@@ -520,3 +520,17 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=45 --prove +RTS -N
 ```
 
 双分支版本使用独立 scratch 中的 `formal/tamarin/protected_chain_common_w_public_ingress.spthy` 副本。四条引理的原始命令、模型摘要和实际中止时间见对应日志。复跑时可用外层子进程超时执行预算，并保留信号、已输出引理以及完整输出。[双分支尝试](evidence/g4/integrated-public-ingress-bfs.log)
+
+## Medium 的 POLICY 进阶与 EVIDENCE 恢复
+
+将 `MediumAcceptance.tla`、`MediumAvailability.tla` 及四个 `MediumAvailability*.cfg` 从 `formal/tla` 复制到新 scratch。在该目录使用固定 `TLA_JAR`，依次执行：
+
+```sh
+java -cp "$TLA_JAR" tla2sany.SANY MediumAvailability.tla
+for case in MediumAvailability MediumAvailabilityWitness MediumAvailabilityDown MediumAvailabilityRecovery; do
+  java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+    -workers 1 -seed 1 -fp 0 -metadir "states-$case" -config "$case.cfg" MediumAvailability.tla
+done
+```
+
+安全检查需退出 0、队列耗尽且报告 243,572 个不同状态。后三项需退出 12，并按顺序仅报告 `NoJointWitness`、`NoDownReady` 和 `NoRecoveredTicket`。元数据收录原始命令、配置及模型摘要、外层预算、返回码、耗时和峰值 RSS。压缩日志将本机路径替换成占位符，保留原始与归档摘要。[复验元数据](evidence/g5-medium-availability.json)

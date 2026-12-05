@@ -1,0 +1,286 @@
+{
+  "model_path": "formal/tla/MediumAvailability.tla",
+  "parent_model_path": "formal/tla/MediumAcceptance.tla",
+  "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "tlc_version": "2.19",
+  "cwd": "fresh scratch with copied model and configuration",
+  "initial_attempt": {
+    "status": "ENVIRONMENT_BLOCKED",
+    "diagnostic": "Java RMI socket denied by sandbox",
+    "raw_sha256": "b3689a9dee00765d88495467a8e06d9c3078e5740f627e5068d49e3b50cea872"
+  },
+  "runs": {
+    "sany": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-cp",
+        "$TLA_JAR",
+        "tla2sany.SANY",
+        "MediumAvailability.tla"
+      ],
+      "outer_timeout_seconds": 30,
+      "wall_seconds": 0.13,
+      "exit": 0,
+      "timed_out": false,
+      "expected_exit": 0,
+      "inputs": {
+        "MediumAvailability.tla": "47139412dc803d128204762d23bc6dc34a7762d49d0c246c239c0219699ca8a6",
+        "MediumAcceptance.tla": "bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350"
+      },
+      "raw_sha256": "4ed024c76b1d37ddfff0c2e1871ccaa51e5799bd7e11beee26be9977087bdbbb",
+      "peak_rss_bytes": 77840384,
+      "status": "PARSE_OK",
+      "archived_sha256": "8d076b9728c0599f7b18a104bfe4e15a08a394ab7ee6cee8c766f216740af80f",
+      "evidence_paths": [
+        "evidence/g5-medium-availability-sany.log.gz"
+      ]
+    },
+    "safety": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-safety",
+        "-config",
+        "MediumAvailability.cfg",
+        "MediumAvailability.tla"
+      ],
+      "outer_timeout_seconds": 600,
+      "wall_seconds": 10.54,
+      "exit": 0,
+      "timed_out": false,
+      "expected_exit": 0,
+      "inputs": {
+        "MediumAvailability.tla": "47139412dc803d128204762d23bc6dc34a7762d49d0c246c239c0219699ca8a6",
+        "MediumAcceptance.tla": "bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350",
+        "MediumAvailability.cfg": "9b6884e0cb835da81714d0fac168649f4220e6d557b564f998d47583c3d08cf5"
+      },
+      "raw_sha256": "48953758ac85373695e596253a913f88f376fc81d6f5756acd6d07d6cf3f8dcb",
+      "peak_rss_bytes": 1652801536,
+      "generated": 243572,
+      "distinct": 243572,
+      "queue_remaining": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 12,
+      "archived_sha256": "1a000b873322301bcd07da09e0863d1810e47e7f1024f8c477d0924df422a6da",
+      "evidence_paths": [
+        "evidence/g5-medium-availability-safety.log.gz"
+      ]
+    },
+    "joint": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-joint",
+        "-config",
+        "MediumAvailabilityWitness.cfg",
+        "MediumAvailability.tla"
+      ],
+      "outer_timeout_seconds": 600,
+      "wall_seconds": 14.55,
+      "exit": 12,
+      "timed_out": false,
+      "expected_exit": 12,
+      "inputs": {
+        "MediumAvailability.tla": "47139412dc803d128204762d23bc6dc34a7762d49d0c246c239c0219699ca8a6",
+        "MediumAcceptance.tla": "bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350",
+        "MediumAvailabilityWitness.cfg": "e0790ab76ccb0b46fe511c8651511d5b30292e67d6367c04214ab7c0b808d455"
+      },
+      "raw_sha256": "71bfcc41300da814d164b9934cc191455cc7de36e6f2a10db12c72107e2c3f83",
+      "peak_rss_bytes": 1722974208,
+      "generated": 231435,
+      "distinct": 231435,
+      "queue_remaining": 49889,
+      "status": "REACHABLE",
+      "witness_target": "NoJointWitness",
+      "transitions": 11,
+      "trace": [
+        {
+          "action": "revoke"
+        },
+        {
+          "action": "prepare",
+          "operation": "opA"
+        },
+        {
+          "action": "accept",
+          "operation": "opA"
+        },
+        {
+          "action": "publish"
+        },
+        {
+          "action": "publish"
+        },
+        {
+          "action": "review"
+        },
+        {
+          "action": "recover"
+        },
+        {
+          "action": "prepare",
+          "operation": "opB"
+        },
+        {
+          "action": "accept",
+          "operation": "opB"
+        },
+        {
+          "action": "prepare",
+          "operation": "opC"
+        },
+        {
+          "action": "accept",
+          "operation": "opC"
+        }
+      ],
+      "archived_sha256": "c67c96e3820bf1f506cc88025898a63d2b1d032d7c6b6ef2babc334507b77726",
+      "evidence_paths": [
+        "evidence/g5-medium-availability-joint.log.gz"
+      ]
+    },
+    "down": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-down",
+        "-config",
+        "MediumAvailabilityDown.cfg",
+        "MediumAvailability.tla"
+      ],
+      "outer_timeout_seconds": 120,
+      "wall_seconds": 0.66,
+      "exit": 12,
+      "timed_out": false,
+      "expected_exit": 12,
+      "inputs": {
+        "MediumAvailability.tla": "47139412dc803d128204762d23bc6dc34a7762d49d0c246c239c0219699ca8a6",
+        "MediumAcceptance.tla": "bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350",
+        "MediumAvailabilityDown.cfg": "8e917d10a31e7b181b8c147460412ff695217f705c70d1f1c6ccfc21bf2c82c8"
+      },
+      "raw_sha256": "eb9b5adca6ee39e62c2296d45c4ec98e7653abfebb2ee2809ef59508271b6210",
+      "peak_rss_bytes": 126779392,
+      "generated": 31,
+      "distinct": 31,
+      "queue_remaining": 24,
+      "status": "REACHABLE",
+      "witness_target": "NoDownReady",
+      "transitions": 2,
+      "trace": [
+        {
+          "action": "prepare",
+          "operation": "opB"
+        },
+        {
+          "action": "revoke"
+        }
+      ],
+      "archived_sha256": "a460b24298a4cd1a664bd5bae630577fcf3dfc421004aaf8323d178bcf7d8d29",
+      "evidence_paths": [
+        "evidence/g5-medium-availability-down.log.gz"
+      ]
+    },
+    "recovery": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-recovery",
+        "-config",
+        "MediumAvailabilityRecovery.cfg",
+        "MediumAvailability.tla"
+      ],
+      "outer_timeout_seconds": 120,
+      "wall_seconds": 0.73,
+      "exit": 12,
+      "timed_out": false,
+      "expected_exit": 12,
+      "inputs": {
+        "MediumAvailability.tla": "47139412dc803d128204762d23bc6dc34a7762d49d0c246c239c0219699ca8a6",
+        "MediumAcceptance.tla": "bd5785cdfbc8e3289544b76207359f68666f7cecd89f3e9f2f171cb4d54f7350",
+        "MediumAvailabilityRecovery.cfg": "7581443104ae47c0f8b091cb3cc761178a2b980bc4db1855976390e8ad531525"
+      },
+      "raw_sha256": "af15387ab59148fd508d26ba5db2f6d553cbe20ed4df8b8d968e20d8a279c18d",
+      "peak_rss_bytes": 175439872,
+      "generated": 676,
+      "distinct": 676,
+      "queue_remaining": 522,
+      "status": "REACHABLE",
+      "witness_target": "NoRecoveredTicket",
+      "transitions": 4,
+      "trace": [
+        {
+          "action": "prepare",
+          "operation": "opB"
+        },
+        {
+          "action": "revoke"
+        },
+        {
+          "action": "recover"
+        },
+        {
+          "action": "accept",
+          "operation": "opB"
+        }
+      ],
+      "archived_sha256": "921d4c0dd8f34282d109b9cebd75a02a3f2c26782594116af7a7229662790453",
+      "evidence_paths": [
+        "evidence/g5-medium-availability-recovery.log.gz"
+      ]
+    }
+  }
+}

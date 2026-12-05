@@ -96,3 +96,17 @@ TLC 2.19 生成 188,352 个状态，访问 52,134 个不同状态，队列为零
 `MediumPolicyProgression.tla` 沿用原 Medium 的准备、接受和历史重放谓词。子图只允许 POLICY 发布、复核条件切换及三个候选的准备和接受。沿用三个操作、两个 scope、四个依赖身份和三个版本值，并将历史上限增加到八条事件。该子图保留可达调度和安全谓词，权威可用性固定，其他依赖不更新，也不纳入生命周期模型的回执及领取。
 
 SANY 通过。安全配置检查全部 89,001 个不同状态，生成 215,863 个状态，队列为零，深度 9，退出 0。见证配置退出 12，违反的是对目标路径的否定谓词。轨迹先准备并接受 opA，再发布 POLICY 版本 1、启用复核条件，随后分别准备并接受 opB、opC。历史重放不变量持续核对各自的接受点版本与复核条件。该复核条件是原 Medium 的抽象布尔量，未绑定具体 Review 报文。七步发布和接受历史加一次复核条件切换共八次转移，实际所用的接受顺序仅为该子图的存在证据。[解析](../../evidence/g5-medium-policy-progression-sany.raw.log.gz) · [安全运行](../../evidence/g5-medium-policy-progression-Safety.raw.log.gz) · [完整见证](../../evidence/g5-medium-policy-progression-Witness.raw.log.gz)
+
+## Medium 的 POLICY 进阶与 EVIDENCE 读取恢复
+
+`MediumAvailability.tla` 复用 Medium 的状态转移和八个原配置不变量。三个候选跨两个 scope，使用四个依赖身份。子图允许 POLICY 依次从 0 发布到 1 和 2、一次复核条件开启、一次 EVIDENCE 不可用及恢复，以及各候选一次准备和一次接受。这些动作保证最多 11 个历史事件，配置将此上限作为不变量核验。EVIDENCE 的暂时不可用复用父模型的布尔可用性动作，不改变版本或签发凭证。有限动作耗尽或固定票据过时后允许终止，故关闭死锁检查。该子图没有活性结论。
+
+SANY 通过。安全配置穷尽 243,572 个不同状态，队列为零，深度 12，退出 0。三个见证配置各只违反预设的否定见证谓词，退出 12。
+
+| 见证 | 步数 | 实际调度 |
+| --- | ---: | --- |
+| 三候选 | 11 | EVIDENCE 不可用时，不依赖它的 opA 在 POLICY 0 下准备并接受。随后发布 POLICY 1 和 2，开启复核并恢复 EVIDENCE。opB 和 opC 分别在 POLICY 2 下准备并接受。 |
+| 依赖项不可用 | 2 | opB 准备后丢失 EVIDENCE 可读性。票据版本、复核条件和其他依赖仍匹配，EVIDENCE 可用性阻止接受。 |
+| 同一票据恢复 | 4 | opB 准备、EVIDENCE 不可用、恢复同一版本、使用原准备快照接受。 |
+
+结果仅覆盖这个子图，不含重准备、真实 Review 报文、已接受操作的回执及领取、或多种依赖同时不可用。冻结实现中，已有 IND 和 MED 的独立 EVIDENCE 暂时不可用及恢复回归，以及单 POLICY 的并发排序夹具。两个实验各有实现证据，三候选联合调度只在模型中得到见证。[逐运行命令、证据及摘要](../../evidence/g5-medium-availability.json) · [实现恢复回归](../../evidence/g7/acceptance-unknown-matrix.json) · [真实并发结果](../../evidence/g7/policy-acceptance-concurrency-20.json)
