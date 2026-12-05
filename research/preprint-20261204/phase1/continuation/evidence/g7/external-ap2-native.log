@@ -1,0 +1,19 @@
+source=https://github.com/google-agentic-commerce/AP2
+commit=e1ea56db72a6385bce3e5c1112b3a56ce60acb43
+exit_status=0
+tracked_source_clean=true
+raw_pytest_output_sha256=d8a05fa099a1f4e14c468cf71134c8a62f350ef13c28f54049411d94c9d7d342
+Python 3.13.16
+
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.0.2, pluggy-1.7.0 -- /private/tmp/zjj-g7-ap2.SPS0Al/.g7-venv/bin/python
+rootdir: /private/tmp/zjj-g7-ap2.SPS0Al
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+code/sdk/python/ap2/tests/payment_mandate_chain_tests.py::test_full_payment_end_to_end PASSED [ 25%]
+code/sdk/python/ap2/tests/checkout_mandate_chain_tests.py::test_full_checkout_end_to_end PASSED [ 50%]
+code/sdk/python/ap2/tests/issuer_jwt_hash_tests.py::test_issuer_jwt_hash_chain_without_redaction_verifies PASSED [ 75%]
+code/sdk/python/ap2/tests/constraints_tests.py::test_payment_reference_match PASSED [100%]
+
+============================== 4 passed in 0.04s ===============================

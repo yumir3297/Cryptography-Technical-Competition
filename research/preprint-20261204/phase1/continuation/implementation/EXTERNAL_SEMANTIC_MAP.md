@@ -1,6 +1,6 @@
 # G7 外部公开案例的语义映射
 
-本节对照公开规范和作者报告的证据等级。各机制的验证角色、权威状态和时间边界分别保留。此次记录为 `SOURCE_MAPPING_ONLY`。
+本节对照公开规范和作者报告的证据等级。下方分别记录文献中的案例映射和本机执行的参考实现测试。各机制的验证角色、权威状态和时间边界分别保留。
 
 | 案例 | 参照来源与证据等级 | 可比性质 | 公平对照与适用边界 |
 | --- | --- | --- | --- |
@@ -8,4 +8,15 @@
 | AP2-02 | Jiang 等 v1 §VI-C 报告 SDK 层证据。 | S1 和 S2 的同一结账语义与精确对象绑定。CommonW 对冻结合成 Action、上下文与实际签名消息的关联是同类检查义务。 | AP2 固定版本规范明确要求 Checkout JWT 的加密摘要绑定。对照以完整规范要求为准。作者 SDK 证据不能用于断言规范版本或当前部署存在相同问题。[论文 §VI-C](https://arxiv.org/html/2609.00060v1#S6.SS3) · [固定 AP2 规范](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/specification.md#payment-mandate) |
 | ACP-15 | Jiang 等 v1 §VI-C 报告 schema/contract 层证据。 | S1 的认证与权威交易上下文一致，外加 S2 的精确引用。 | 增强对照须包含验证者对原认证会话及其权威结账上下文的查验。CommonW 没有同义的 3DS 网络验证角色，因此生产支付及处理方行为的比较为 N/A。[论文 §VI-C](https://arxiv.org/html/2609.00060v1#S6.SS3) |
 
-未运行外部 SDK、第三方服务或案例复现，外部复验验收保持未完成。上述三类映射均未提供同等观察输入、权威事务边界以及匹配的成本证据，H3 继续为 `NOT_ESTABLISHED`。G6 的有限集合结果不足以满足 G7 配对性能实验的安全前置条件。
+## 固定版本的原生测试
+
+两份源码以固定提交检出到隔离目录，使用各自的 Python 3.13.16 虚拟环境。执行的是选定的原生本地测试，未修改其源码。这些测试使用样例密钥与对象。
+
+| 参考实现 | 实际运行 | 对应范围 |
+| --- | --- | --- |
+| AADP onedoor `38acd847372067d74fbc9ae99b8cab3843778406` | 3 项通过。有效许可首次验签成功，同内容再次出示返回保存结果，缺少状态机制时返回不可核验。 | 前两项是有效请求绑定与 V07 重复请求对照，可分别对应本协议 S2 与 S7 的局部义务。第三项与 V18 有相同的不可核验结果，但触发条件是未配置状态机制而非端点不可达。固定版本尚无 V17 所需的过时政策识别，S4 的跨域对照仍缺运行证据。 |
+| AP2 SDK `e1ea56db72a6385bce3e5c1112b3a56ce60acb43` | 4 项通过。正常 Checkout 与 Payment 委托链分别完成校验，未裁剪披露的多跳签发摘要链通过，匹配的条件支付引用通过。 | 支持正常链与匹配条件的局部对照。原生 Checkout 用例使用占位的 checkout hash；所选原生测试未把真实 Checkout JWT 的计算摘要与同一 Payment Mandate 的交易标识端到端对照。 |
+
+onedoor 有一条关于 pytest-asyncio 选项未加载的配置警告。选中测试均为同步测试。运行日志包含具体用例、源提交、Python 版本和实装依赖。[AADP 日志](../evidence/g7/external-onedoor-native.log) · [AP2 日志](../evidence/g7/external-ap2-native.log) · [onedoor 作者实现说明](https://datatracker.ietf.org/doc/html/draft-saha-aadp-bound-permit-00#appendix-B) · [AP2 固定源码](https://github.com/google-agentic-commerce/AP2/tree/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/code/sdk/python/ap2)
+
+ACP-15 仍只有来源映射。两份原生测试未运行第三方服务或真实支付，三类案例的完整复验验收仍未完成。三类映射尚无匹配的权威事务边界和成本证据，H3 继续为 `NOT_ESTABLISHED`。G6 的有限集合结果不足以满足 G7 配对性能实验的安全前置条件。

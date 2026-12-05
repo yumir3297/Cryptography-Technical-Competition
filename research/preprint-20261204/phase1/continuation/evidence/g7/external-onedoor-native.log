@@ -1,0 +1,55 @@
+source=https://github.com/shamiksaharcciit-oss/onedoor
+commit=38acd847372067d74fbc9ae99b8cab3843778406
+exit_status=0
+tracked_source_clean=true
+raw_pytest_output_sha256=eb742c04ee7f17b7d9650ff1369a4f9631cca2ccc2bea8e98e64255b08c6145f
+Python 3.13.16
+
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.0.2, pluggy-1.7.0 -- /private/tmp/zjj-g7-onedoor.WZPKy8/.g7-venv/bin/python
+rootdir: /private/tmp/zjj-g7-onedoor.WZPKy8
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/permit/test_recipient.py::test_a_valid_permit_from_end_to_end_is_verified PASSED [ 33%]
+tests/permit/test_recipient.py::test_a_repeated_presentation_with_the_same_content_digest_returns_the_stored_result PASSED [ 66%]
+tests/permit/test_recipient.py::test_status_checked_currentness_could_not_be_checked PASSED [100%]
+
+=============================== warnings summary ===============================
+.g7-venv/lib/python3.13/site-packages/_pytest/config/__init__.py:1428
+  /private/tmp/zjj-g7-onedoor.WZPKy8/.g7-venv/lib/python3.13/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= palette measurements =============================
+state text on its chip (WCAG AA needs 4.5:1 at this size):
+  --allow   #53a670 on #1e3227   4.58:1   (mockup was 4.18:1)
+  --review  #d18240 on #3a2a18   4.58:1   (mockup was 4.45:1)
+  --refuse  #cc766b on #38201d   4.58:1   (mockup was 3.33:1)
+
+chrome text on the page ground:
+  --ink     on --ground  13.24:1
+  --dim     on --ground   6.04:1
+  --gold    on --ground   7.35:1
+  --faint   on --ground   4.57:1
+
+separation under normal vision:
+  --gold / --allow   dE  59.8
+  --gold / --review  dE  28.3
+  --gold / --refuse  dE  53.2
+  --allow / --review  dE  68.1
+  --allow / --refuse  dE  70.3
+  --review / --refuse  dE  27.9
+
+separation under dichromatic vision - dE now [mockup]:
+  pair                            protanopia      deuteranopia        tritanopia
+  --gold / --allow              36.9 [ 38.0]      49.4 [ 50.9]      44.4 [ 43.9]
+  --gold / --review             22.6 [ 22.6]      16.0 [ 15.6]      17.0 [ 18.2]
+  --gold / --refuse             51.0 [ 49.3]      42.9 [ 36.4]      17.7 [ 32.7]
+  --allow / --review            17.6 [ 18.4]      33.8 [ 35.8]      59.5 [ 59.4]
+  --allow / --refuse            16.3 [ 19.1]       6.5 [ 18.0]      59.0 [ 70.2]
+  --review / --refuse           29.0 [ 26.8]      27.3 [ 20.8]       2.5 [ 15.1]
+  no floor binds here: colour is redundant coding, the chip carries its word
+
+========================= 3 passed, 1 warning in 0.05s =========================

@@ -239,3 +239,26 @@ python research/preprint-20261204/phase1/continuation/implementation/shared_poli
 ```sh
 python research/preprint-20261204/phase1/continuation/exploration/multisigner_representation_comparison.py
 ```
+
+### G7 外部原生测试
+
+将 [onedoor](https://github.com/shamiksaharcciit-oss/onedoor) 检出到独立目录的 `38acd847372067d74fbc9ae99b8cab3843778406`，将 [AP2](https://github.com/google-agentic-commerce/AP2) 检出到另一目录的 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43`。两者各建立 Python 3.13.16 虚拟环境。把各自运行日志中 `Python 3.13.16` 下一段的包版本列表安装到相应环境。在两份检出的仓库根目录分别执行以下命令。[onedoor 依赖及运行记录](evidence/g7/external-onedoor-native.log) · [AP2 依赖及运行记录](evidence/g7/external-ap2-native.log)
+
+onedoor 预期 3 项通过。禁用插件自动加载时，配置中的 pytest-asyncio 选项会产生一条警告。
+
+```sh
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -vv -p no:cacheprovider \
+  tests/permit/test_recipient.py::test_a_valid_permit_from_end_to_end_is_verified \
+  tests/permit/test_recipient.py::test_a_repeated_presentation_with_the_same_content_digest_returns_the_stored_result \
+  tests/permit/test_recipient.py::test_status_checked_currentness_could_not_be_checked
+```
+
+AP2 预期 4 项通过。
+
+```sh
+PYTHONPATH=code/sdk/python PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -vv -p no:cacheprovider \
+  code/sdk/python/ap2/tests/payment_mandate_chain_tests.py::test_full_payment_end_to_end \
+  code/sdk/python/ap2/tests/checkout_mandate_chain_tests.py::test_full_checkout_end_to_end \
+  code/sdk/python/ap2/tests/issuer_jwt_hash_tests.py::test_issuer_jwt_hash_chain_without_redaction_verifies \
+  code/sdk/python/ap2/tests/constraints_tests.py::test_payment_reference_match
+```
