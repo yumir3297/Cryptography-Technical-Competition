@@ -107,3 +107,18 @@ PAY 差项包括 G/X/U 的资格记录；适用复核时增加 V 的资格。实
 在同一已打开的权威事务内，以同一逻辑事件验证两条完整链。四组均得到 `T`，业务观察中的权限判定、上下文、用途、必要依赖与否决见证相同。Review 引用和 Guard 的审计链引用不同。该样本给出了合法审批身份可区分的实证。忽略具体 Review 身份会丢失原签名链对这一份审批的证据归属，即使该次业务判定保持一致。
 
 模型边界为 Guard 和当前可用的权威状态。夹具未执行 CommonW 接受，也未测试混合链、删除关系、历史重签或其他可达样本。引用在完整 S1–S5 下的可替代性与最小性仍为 `INCONCLUSIVE`。[脚本](exploration/exact_review_reference.py) · [四组结果](evidence/g6/exact-review-reference.json)
+
+## 沿真实签名引用恢复依赖集合
+
+在 PAY 三种风险模式、IND 三条路线和 MED 默认模板上，各取一条经过真实 Guard 的完整正向签名链。对每份报文从其已核验的引用出发，核对可到达的报文和该报文上下文中的 Basis 摘要。每份报文都能直接或传递到达同一个 Basis。比较使用依赖项的规范编码，保留完整 namespace、key、revision 和 ref。
+
+冻结同一引用图与其他字段，独立枚举每份报文的列表字段是否作为一个可读取的来源。分别允许和禁止读取 Basis 的依赖列表。枚举覆盖 14 组配置的 1,408 个子集，无剪枝。只有每份报文能从自身和所有可到达的保留来源恢复其原有完整签署集合，子集才计为充分。
+
+| 样本 | 允许读取 Basis 时最少保留的报文列表 | 禁止读取 Basis 时最少保留的报文列表 |
+| --- | --- | --- |
+| PAY CLEAR | Authorization | Authorization |
+| PAY FLAG、INSUFFICIENT | Review | Review |
+| IND RELEASE、QUARANTINE | 0 | Authorization |
+| IND INSPECT、MED 默认模板 | 0 | Review |
+
+表中每行所列最小子集在对应样本中唯一。PAY 的 Basis 只有 9 项，报文列表分别有 15 或 17 项。IND/MED 各样本的 Basis 与报文列表逐项相同。以上是字段可恢复性结论。原报文与签名保持完整，枚举只模拟读取投影。删除字段会改变签名输入与对象引用，实际重签后签名者是否同意完整集合、权威事务能否独立验明当前性，以及依赖对象缺失的影响，均需另行验证。因此 Basis 单独恢复 PAY 完整承诺仍为 `NON_EQUIVALENT`，完整集合根或其他可恢复投影的协议等价性仍为 `INCONCLUSIVE`。[脚本](exploration/retained_dependency_fields.py) · [枚举结果](evidence/g6/retained-dependency-fields.json)
