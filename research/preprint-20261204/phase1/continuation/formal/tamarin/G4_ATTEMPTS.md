@@ -147,3 +147,9 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 严格良构通过，四条可达性引理和三条全轨迹引理获验证。可达性包含三种模式和非空来源贡献进入两个投影。全轨迹检查匹配的已签报文投影、Basis 摘要与冻结的报文投影，检查复核用途与风险结果一致，并要求需复核的路径具有较早签发的对应 Review 引用。既有 CommonW 正向对照重跑成功，输出逐字节等于归档结果。CLEAR 的实际依赖数为 15，FLAG 和 INSUFFICIENT 各为 17。[引理摘要](../../evidence/g4/pay-dependency-projection.log) · [原始工具输出](../../evidence/g4/pay-dependency-projection.raw.log.gz) · [实现对照](../../evidence/g7/pay-dependency-oracle.json)
 
 风险分类作为权威输入，未在符号模型中展开历史过滤、整数阈值和排序。来源依赖抽象为已经校验、当前且 disjoint 的规范化贡献。依赖重合、冲突和传递闭包、动态状态、完整签名链及公开网络不在此模型内。故完整 S3 仍为 `INCONCLUSIVE`。初稿有一个存在量词的时间变量未受事件守卫，严格检查退出 1。修订将事件移到析取外，并加强了已签 Review 事件与实际引用的对应。[初稿](../../evidence/g4/pay-dependency-projection-initial.spthy.gz) · [初稿诊断](../../evidence/g4/pay-dependency-projection-initial.raw.log.gz)
+
+### PAY 历史分类的实现对照
+
+独立脚本直接调用冻结实现的 `history_int_v2`，以显式阈值表计算预期分类，以手工指定的顺序和资格计算应选记录。对照特征值、记录及排序、支持数、差异数、分类和复核用途。1,302 个确定性合成用例均匹配，覆盖支持数 0 至 5 的 63 种 PAY/HOLD 排列、截取五条时的 720 种输入顺序、9 种应排除记录的 512 个组合，以及时间截点和整数特征边界。阈值表在支持数 3、4、5 时分别要求至少 3、4、4 个 HOLD。来源为 `competition/support/pay_records.py:154–172`。
+
+实验只调用分类函数。部分资格筛选样本用于直接覆盖函数分支，包括上游 schema 会拒绝的币种。证据覆盖所列有限样本，不建立任意历史记录上的等价性、发布校验或 S3 的联合符号证明。[对照脚本](../../implementation/pay_history_oracle.py) · [结果](../../evidence/g4/pay-history-oracle.json)

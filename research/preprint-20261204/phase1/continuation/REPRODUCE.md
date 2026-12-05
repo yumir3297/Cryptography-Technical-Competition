@@ -389,3 +389,7 @@ tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
 ### G4 PAY 报文与 Basis 依赖投影
 
 使用固定的 Tamarin 和 Maude，将 `formal/tamarin/pay_dependency_projection.spthy` 复制到新目录。按日志中的命令运行，外层上限为 180 秒。预期四条存在引理和三条全轨迹引理显示 `verified`。统一复验用例为 `tamarin_g4_pay_dependency_projection`。实现正向对照可用 `g7_pay_dependency_oracle` 复跑。[命令与结果](evidence/g4/pay-dependency-projection.log)
+
+### G4 PAY 历史分类的实现对照
+
+从交付目录运行 `python3.13 implementation/pay_history_oracle.py`，使用已安装竞赛依赖的环境。统一复验用例为 `g4_pay_history_oracle`。预期 1,302 个用例和零处差异。[归档结果](evidence/g4/pay-history-oracle.json)
