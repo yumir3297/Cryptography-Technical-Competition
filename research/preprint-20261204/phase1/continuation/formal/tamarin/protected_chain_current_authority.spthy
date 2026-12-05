@@ -76,7 +76,7 @@ rule U_AuthorizesNoReview:
       binding = <hdr,body>
       sig = sign(<'ZJJ-SIG-v1',binding>,skU)
   in [ !Key('U',skU), NoReview(ctx,mh,bh,msgDeps,basisDeps) ]
-  --[ UAuthorized(ctx), Eq(mh,h(<ctx,msgDeps>)), Eq(bh,h(<ctx,basisDeps>)) ]->
+  --[ UAuthorized(ctx), ProtectedAuthorization(ctx,h(<'ZJJ-OBJ-v1',binding>)), Eq(mh,h(<ctx,msgDeps>)), Eq(bh,h(<ctx,basisDeps>)) ]->
   [ NoReviewAuth(ctx,mh,bh,msgDeps,basisDeps,h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
 
 rule H_IssueNoReview:
@@ -88,7 +88,7 @@ rule H_IssueNoReview:
       sig = sign(<'ZJJ-SIG-v1',binding>,skH)
   in [ !Key('H',skH), NoReviewAuth(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig),
        !Pub('U',pkU) ]
-  --[ HIssued(ctx), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true) ]->
+  --[ HIssued(ctx), ProtectedIssueRequest(ctx,h(<'ZJJ-OBJ-v1',binding>)), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true) ]->
   [ NoReviewIssue(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,
                   h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
 
@@ -193,7 +193,7 @@ rule StartWithReview:
       hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Review','V',h(<'ZJJ-KEY-v1','Ed25519',pk(skV)>)>
       bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skV)
   in [ !Key('V',skV), !Pub('H',pkH), Fr(~sid), Fr(~action), IssueCandidate(authority,revision,record)[no_precomp], Fr(~executor), Fr(~basis_deps) ]
-  --[ StartedWithReview(ctx), VReviewed(ctx), StartedFromAuthority(ctx,authority,revision,record), Eq(mh,h(<ctx,deps>)), Eq(bh,h(<ctx,~basis_deps>)) ]->
+  --[ StartedWithReview(ctx), VReviewed(ctx), ProtectedReview(ctx,h(<'ZJJ-OBJ-v1',bind>)), StartedFromAuthority(ctx,authority,revision,record), Eq(mh,h(<ctx,deps>)), Eq(bh,h(<ctx,~basis_deps>)) ]->
   [ Reviewed(ctx,mh,bh,deps,~basis_deps,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
 
 rule U_AuthorizesWithReview:
@@ -202,7 +202,7 @@ rule U_AuthorizesWithReview:
       hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Authorization','U',h(<'ZJJ-KEY-v1','Ed25519',pk(skU)>)>
       bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skU)
   in [ !Key('U',skU), Reviewed(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig), !Pub('V',pkV) ]
-  --[ UAuthorized(ctx), Eq(verify(rsig,<'ZJJ-SIG-v1',<rh,review>>,pkV),true), Eq(review,<'Review',ctx,mh,bh>) ]->
+  --[ UAuthorized(ctx), ProtectedAuthorization(ctx,h(<'ZJJ-OBJ-v1',bind>)), Eq(verify(rsig,<'ZJJ-SIG-v1',<rh,review>>,pkV),true), Eq(review,<'Review',ctx,mh,bh>) ]->
   [ ReviewAuth(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
 
 rule H_IssuesWithReview:
@@ -211,7 +211,7 @@ rule H_IssuesWithReview:
       hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','IssueRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pk(skH)>)>
       bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skH)
   in [ !Key('H',skH), ReviewAuth(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig), !Pub('U',pkU) ]
-  --[ HIssued(ctx), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true) ]->
+  --[ HIssued(ctx), ProtectedIssueRequest(ctx,h(<'ZJJ-OBJ-v1',bind>)), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true) ]->
   [ ReviewIssue(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
 
 rule G_PermitsWithReview:
@@ -406,5 +406,41 @@ lemma revoked_authority_precludes_fresh_accept:
   "All ctx authority stale old revision record #u #a.
      RevokedAuthority(authority,stale,old)@u
      & AuthorityAtAccept(ctx,authority,revision,record)@a ==> not (#u < #a)"
+
+
+lemma no_review_accept_has_issued_prefix:
+  "All ctx req ticket nonce ar ir permit qr challenge proof link #a.
+     FreshAccept(ctx,'no_review',req,ticket,nonce,<ar,ir,permit,qr,challenge,proof>,link)@a ==>
+       (Ex #u #h #g deps commit.
+          ProtectedAuthorization(ctx,ar)@u & ProtectedIssueRequest(ctx,ir)@h
+          & ProtectedIssuedPermit(ctx,permit)@g
+          & CommitFrozen(ctx,ar,'no_reviews',permit,proof,deps,commit)@a
+          & #u < #h & #h < #g & #g < #a)"
+
+lemma reviewed_accept_has_issued_prefix:
+  "All ctx req ticket nonce ar ir permit qr challenge proof link #a.
+     FreshAccept(ctx,'required_review',req,ticket,nonce,<ar,ir,permit,qr,challenge,proof>,link)@a ==>
+       (Ex #v #u #h #g review deps commit.
+          ProtectedReview(ctx,review)@v
+          & ProtectedAuthorization(ctx,ar)@u & ProtectedIssueRequest(ctx,ir)@h
+          & ProtectedIssuedPermit(ctx,permit)@g
+          & CommitFrozen(ctx,ar,review,permit,proof,deps,commit)@a
+          & #v < #u & #u < #h & #h < #g & #g < #a)"
+
+lemma prepared_then_authority_revoked_exists:
+  exists-trace
+  "Ex ctx authority record branch req ticket #s #p #r.
+     StartedFromAuthority(ctx,authority,'initial',record)@s
+     & PreparedPacket(ctx,branch,req,ticket)@p
+     & RevokedAuthority(authority,'initial',record)@r
+     & #s < #p & #p < #r"
+
+lemma prepared_then_authority_unavailable_exists:
+  exists-trace
+  "Ex ctx authority record branch req ticket #s #p #r.
+     StartedFromAuthority(ctx,authority,'initial',record)@s
+     & PreparedPacket(ctx,branch,req,ticket)@p
+     & UnknownAuthority(authority,'initial',record)@r
+     & #s < #p & #p < #r"
 
 end

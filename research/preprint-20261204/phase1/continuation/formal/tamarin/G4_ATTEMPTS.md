@@ -127,3 +127,9 @@
 模型限于每个权威身份一次状态变更、每版本一个候选和至多一次新接受，采用预设诚实角色和私有交接。它检查单个由权威选择的对象，业务闭包、复核用途、重复票据、恢复、时钟和公开网络交付仍在模型之外。完整 S1–S5 在任务书要求的范围内仍为 `INCONCLUSIVE`。
 
 同一 SHA 的第二轮选取新接受的报文顺序溯源，以及准备票据、nonce、持有者证明和冻结记录的对应引理。严格检查通过，两条分别获验证 10 步和 4 步，处理耗时 148.51 秒。两轮的未选中引理保留为各自运行的 `analysis incomplete`。[摘要](../../evidence/g4/protected-chain-current-authority-provenance.log) · [原始输出](../../evidence/g4/protected-chain-current-authority-provenance.raw.log.gz)
+
+### 上游签发引用及撤销、不可用的可达性
+
+当前模型添加五个签发观察和四条新引理。移除这些添加项后与上一版逐字节相同。新引理对有复核和无复核分别检查同次接受中的 Authorization、IssueRequest 和 Permit 引用，要求对应签发按序发生，并核对冻结的 Review 引用或无复核标记。IssueRequest 是接受核验对象，模型的 COMMIT 不单独冻结它的引用。
+
+本轮严格检查通过，八条选中引理均为 `verified`，处理时间 224.77 秒。两条上游溯源各 8 步。准备后撤销和准备后不可用的存在见证各 12 步。两条新接受见证各 10 步，撤销和不可用后的安全引理各 5 步。在同一模型版本上，状态进入路径与新接受排除均有直接运行证据。时间窗口、用途、受众、多复核集合和公开网络仍超出该模型范围。[摘要](../../evidence/g4/protected-chain-current-authority-prefix.log) · [原始输出](../../evidence/g4/protected-chain-current-authority-prefix.raw.log.gz)
