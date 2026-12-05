@@ -85,3 +85,5 @@
 保护头草稿 SHA-256 为 `247d8e88be88dbb76589974176fcf358b1b056369f90b804bd66c69eed38fdbd`。用固定 Tamarin 1.12.0 和 Maude 3.5.1 执行 `tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=30 honest_chain_protected_refs.spthy`，退出 1。工具报告 `G_PermitsNoReview` 的 `permit` 未绑定，推导检查达到 30 秒预算。源码审查另发现，guard 观察事件记录消息体，部分签发观察事件记录对象摘要，尚需统一。草稿副本保存在本地研究工具目录 `evidence/g4-protected-header-draft/`。本次未取得保护头模型的引理结果，完整 S2 仍为 `INCONCLUSIVE`。[严格检查输出](../../evidence/g4/protected-header-draft-strict.log)
 
 另用冻结实现复跑 `CommonAuthorizationTests.test_three_complete_signed_chains_use_the_common_gate` 和 `SharedWTests.test_three_profiles_share_real_acceptance_and_pending_outbox_transaction`，两项通过。运行覆盖三个 Profile 的正常签名链和接受事务。此项实测与既有符号消息体证明分别保留。[实现回归输出](../../evidence/g4/protected-header-positive-controls.log)
+
+将同一 SHA-256 的草稿复制到新目录，使用 Tamarin 1.12.0 和 Maude 3.5.1 将推导检查预算提高到 180 秒，外层上限 220 秒。推导检查结束并报告 `G_PermitsNoReview` 无法从前提导出 `permit`，良构检查也报告该变量未绑定。命令退出 1，未启动引理证明。可解压归档草稿，用日志中的命令复查该版本。[运行日志](../../evidence/g4/protected-header-draft-extended.log) · [草稿快照](../../evidence/g4/protected-header-draft.spthy.gz)
