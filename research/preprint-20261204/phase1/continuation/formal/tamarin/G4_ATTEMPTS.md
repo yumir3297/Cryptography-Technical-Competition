@@ -89,3 +89,13 @@
 将同一 SHA-256 的草稿复制到新目录，使用 Tamarin 1.12.0 和 Maude 3.5.1 将推导检查预算提高到 180 秒，外层上限 220 秒。推导检查结束并报告 `G_PermitsNoReview` 无法从前提导出 `permit`，良构检查也报告该变量未绑定。命令退出 1，未启动引理证明。可解压归档草稿，用日志中的命令复查该版本。[运行日志](../../evidence/g4/protected-header-draft-extended.log) · [草稿快照](../../evidence/g4/protected-header-draft.spthy.gz)
 
 冻结实现的两项外部签名端正向对照通过。三个 Profile 的样本中，Review、Authorization、IssueRequest、Permit 和 Challenge 的客户端签名与核心侧签名逐字节一致。MED 新建链覆盖直至 CommitProof 的各类报文，逐份按注册密钥验证保护头和消息体的签名，并断言各角色的外部调用者证明走过签名代理。这些对照验证了协议实现的签名输入及注册密钥映射。该测试没有执行 CommonW 接受事务，也没有运行 Tamarin 引理。[测试命令和输出](../../evidence/g4/protected-header-external-signer-controls.log)
+
+## 公开网络见证的顺序深度优先复查
+
+对同一 `direct_full.spthy` 单独运行必需复核存在引理，改用顺序深度优先搜索，最大搜索深度设为 32。推导检查和 sources saturation 完成。预计算触及 10 条开放链约束的工具上限。240 秒外层时限内没有返回引理判定，故仍为 `INCONCLUSIVE`。数值 32 是配置上限，本次没有证据确认搜索实际抵达该深度。[命令与摘要](../../evidence/g4/direct-network-required-seqdfs.log) · [工具及超时输出](../../evidence/g4/direct-network-required-seqdfs.raw.log.gz)
+
+## 保护头与消息体联合溯源
+
+修订模型使用上下文中的同一 Profile 字段构造保护头。两条 guard 路径都比较期望保护头，并校验全部交接引用等于相应保护头与消息体的 `ZJJ-OBJ-v1` 摘要。Permit 签发事件记录 Permit 自身的摘要。两条存在引理要求各自的 guard 事件携带受保护对象摘要，两条全轨迹引理要求 guard 使用的 Permit、ChallengeRequest、Challenge、CommitProof 摘要来自按序发生的签发事件，同时保持 attempt、session 和 nonce 对应。
+
+严格检查通过，Tamarin 报告 262.29 秒，退出 0。无复核的存在见证和溯源分别为 8 步和 8 步，有复核分别为 9 步和 9 步。原有消息体和起点引理保留，未在本次选中。模型终点是抽象 guard，采用诚实角色、注册密钥和私有交接。规范编码、业务用途、受众、权威依赖推导、公开网络和事务接受仍待覆盖。完整 S2 维持 `INCONCLUSIVE`。[复验命令](../../REPRODUCE.md) · [引理摘要](../../evidence/g4/honest-chain-protected-refs.log) · [原始输出](../../evidence/g4/honest-chain-protected-refs.raw.log.gz)

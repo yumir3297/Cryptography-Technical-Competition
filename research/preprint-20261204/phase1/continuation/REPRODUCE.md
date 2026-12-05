@@ -343,3 +343,16 @@ python -m unittest -v \
 ```sh
 python research/preprint-20261204/phase1/continuation/implementation/request_bound_reprepare.py
 ```
+
+### G4 受保护对象的私有交接溯源
+
+将 `formal/tamarin/honest_chain_protected_refs.spthy` 复制到新目录，在该目录使用固定的 Tamarin 1.12.0 和 Maude 3.5.1，外层上限 420 秒。两条可达性引理预期分别为 8 步、9 步，两条受保护对象溯源引理按同一分支各为 8 步、9 步。
+
+```sh
+tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --stop-on-trace=BFS \
+  --lemma=no_review_accept_exists --prove=no_review_accept_exists \
+  --lemma=required_review_accept_exists --prove=required_review_accept_exists \
+  --lemma=no_review_protected_provenance --prove=no_review_protected_provenance \
+  --lemma=review_protected_provenance --prove=review_protected_provenance \
+  +RTS -N2 -RTS honest_chain_protected_refs.spthy
+```

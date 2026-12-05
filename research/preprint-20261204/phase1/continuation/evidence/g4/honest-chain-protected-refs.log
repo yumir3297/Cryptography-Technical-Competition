@@ -1,0 +1,24 @@
+Model: formal/tamarin/honest_chain_protected_refs.spthy
+Model SHA-256: 2ce69b06f311109cc9977f1b8452353be4cd71480182714c16ebbf1a75b5402b
+Tools: Tamarin 1.12.0, Maude 3.5.1
+Outer timeout: 420 seconds
+Tamarin exit: 0
+Command: tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 --stop-on-trace=BFS --lemma=no_review_accept_exists --prove=no_review_accept_exists --lemma=required_review_accept_exists --prove=required_review_accept_exists --lemma=no_review_protected_provenance --prove=no_review_protected_provenance --lemma=review_protected_provenance --prove=review_protected_provenance +RTS -N2 -RTS honest_chain_protected_refs.spthy
+
+/* All wellformedness checks were successful. */
+summary of summaries:
+
+analyzed: honest_chain_protected_refs.spthy
+
+  processing time: 262.29s
+
+  no_review_accept_exists (exists-trace): verified (8 steps)
+  required_review_accept_exists (exists-trace): verified (9 steps)
+  no_review_protected_provenance (all-traces): verified (8 steps)
+  no_review_exact_provenance (all-traces): analysis incomplete (1 steps)
+  review_protected_provenance (all-traces): verified (9 steps)
+  review_exact_provenance (all-traces): analysis incomplete (1 steps)
+  no_review_accept_has_honest_start (all-traces): analysis incomplete (1 steps)
+  review_accept_has_honest_v_review (all-traces): analysis incomplete (1 steps)
+
+==============================================================================
