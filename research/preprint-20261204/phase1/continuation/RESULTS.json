@@ -939,6 +939,38 @@
       "evidence/g5-lifecycle-implementation.raw.log.gz"
     ]
   },
+  "dependency_lifecycle": {
+    "status": "VERIFIED_BOUNDED",
+    "method": "Compositional singleton TLC checks and structural projection argument for global and pointwise safety clauses",
+    "joint_search_status": "INCONCLUSIVE",
+    "joint_search_last_progress": {
+      "depth": 17,
+      "generated": 65615730,
+      "distinct": 18109075,
+      "queue_remaining": 8195502
+    },
+    "projection_distinct_states": {
+      "opA": 1449,
+      "opB": 3717,
+      "opC": 3717
+    },
+    "paired_witness_transitions": {
+      "joint": 8,
+      "claim_recovery": 11
+    },
+    "model_path": "formal/tla/DependencyLifecycle.tla",
+    "model_sha256": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+    "projection_argument_path": "formal/tla/README.md",
+    "evidence_paths": [
+      "evidence/g5-dependency-lifecycle.json",
+      "evidence/g5-dependency-lifecycle-controls.log"
+    ],
+    "limitations": [
+      "No cross-operation business writes or resource contention",
+      "Fixed review requirements and modeled receipt prerequisites",
+      "Pairwise witnesses and no liveness or external-effect claim"
+    ]
+  },
   "medium_availability": {
     "status": "VERIFIED_BOUNDED",
     "model_path": "formal/tla/MediumAvailability.tla",

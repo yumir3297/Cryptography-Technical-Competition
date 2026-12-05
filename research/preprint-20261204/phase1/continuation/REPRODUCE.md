@@ -534,3 +534,17 @@ done
 ```
 
 安全检查需退出 0、队列耗尽且报告 243,572 个不同状态。后三项需退出 12，并按顺序仅报告 `NoJointWitness`、`NoDownReady` 和 `NoRecoveredTicket`。元数据收录原始命令、配置及模型摘要、外层预算、返回码、耗时和峰值 RSS。压缩日志将本机路径替换成占位符，保留原始与归档摘要。[复验元数据](evidence/g5-medium-availability.json)
+
+## 多依赖的接受、回执和领取
+
+将 `formal/tla/DependencyLifecycle.tla` 和六个对应 `.cfg` 复制到新 scratch。用固定 `TLA_JAR` 从该目录运行：
+
+```sh
+java -cp "$TLA_JAR" tla2sany.SANY DependencyLifecycle.tla
+for case in DependencyLifecycleWitness DependencyLifecycleClaimRecovery DependencyLifecycle DependencyLifecycleOpA DependencyLifecycleOpB DependencyLifecycleOpC; do
+  java -Xmx4g -XX:+UseParallelGC -cp "$TLA_JAR" tlc2.TLC \
+    -workers 1 -seed 1 -fp 0 -metadir "states-$case" -config "$case.cfg" DependencyLifecycle.tla
+done
+```
+
+两个存在性配置应分别仅报告其预设否定谓词 `NoJointWitness` 和 `NoClaimRecoveryWitness` 被违反，退出 12。三个逐操作安全配置应分别搜索 1,449、3,717、3,717 个不同状态并清空队列，退出 0。原三操作安全配置在独立 600 秒外层时限下保留未耗尽的队列和 SIGTERM 记录。[逐项元数据](evidence/g5-dependency-lifecycle.json)

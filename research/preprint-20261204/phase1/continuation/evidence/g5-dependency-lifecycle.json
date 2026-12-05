@@ -1,0 +1,331 @@
+{
+  "model_path": "formal/tla/DependencyLifecycle.tla",
+  "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "tlc_version": "2.19",
+  "runs": {
+    "sany": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-cp",
+        "$TLA_JAR",
+        "tla2sany.SANY",
+        "DependencyLifecycle.tla"
+      ],
+      "outer_timeout_seconds": 30,
+      "wall_seconds": 0.14,
+      "start_utc": "2026-12-05T14:41:05.677085+00:00",
+      "end_utc": "2026-12-05T14:41:05.818677+00:00",
+      "exit": 0,
+      "timed_out": false,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008"
+      },
+      "raw_sha256": "26a1a7244c637b248d807cc0f075e54b7d07cd58fc54b0c80dce28c540891f6a",
+      "peak_rss_bytes": 77185024,
+      "status": "PARSE_OK",
+      "archived_sha256": "aff04e8a77447cdcf39898d894056ced325fd6592ad1f5f6de2a2e816a9ea9d8",
+      "evidence_paths": [
+        "evidence/g5-dependency-lifecycle-sany.log.gz"
+      ]
+    },
+    "joint": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-joint",
+        "-config",
+        "DependencyLifecycleWitness.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "outer_timeout_seconds": 180,
+      "wall_seconds": 0.84,
+      "start_utc": "2026-12-05T14:41:05.818885+00:00",
+      "end_utc": "2026-12-05T14:41:06.663848+00:00",
+      "exit": 12,
+      "timed_out": false,
+      "expected_exit": 12,
+      "inputs": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecycleWitness.cfg": "e6e14a4fb07753ff1f19bb4cc9f58260d2bf6a167252ca6dc344aefdc19f0e22"
+      },
+      "raw_sha256": "5d7f038d4f28fee85cedd7fe7b1f7755a54b6a337b1f5c36e5d1d27c514b288d",
+      "peak_rss_bytes": 186515456,
+      "generated": 16154,
+      "distinct": 7587,
+      "queue_remaining": 4340,
+      "status": "REACHABLE",
+      "witness_target": "NoJointWitness",
+      "transitions": 8,
+      "trace_actions": [
+        "Prepare",
+        "Accept",
+        "Complete",
+        "Prepare",
+        "Evidence",
+        "ClaimNew",
+        "Evidence",
+        "Accept"
+      ],
+      "archived_sha256": "5e02ac2833507da13dfa2b4b7fe7dc1e0f4f6d242eb3d0e0d5b7e3cc20eb2189",
+      "evidence_paths": [
+        "evidence/g5-dependency-lifecycle-joint.log.gz"
+      ]
+    },
+    "recovery": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-recovery",
+        "-config",
+        "DependencyLifecycleClaimRecovery.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "outer_timeout_seconds": 300,
+      "wall_seconds": 1.84,
+      "start_utc": "2026-12-05T14:41:06.664490+00:00",
+      "end_utc": "2026-12-05T14:41:08.504101+00:00",
+      "exit": 12,
+      "timed_out": false,
+      "expected_exit": 12,
+      "inputs": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecycleClaimRecovery.cfg": "90f7b1a37b4f86803c7b1a7c8fd7404c10dbe4862b703b441da4acbf0a91be0c"
+      },
+      "raw_sha256": "7dd44d23b38e273fe7592fdc1605fce28ff59c993cace5866373188953251b57",
+      "peak_rss_bytes": 437878784,
+      "generated": 172881,
+      "distinct": 63014,
+      "queue_remaining": 29496,
+      "status": "REACHABLE",
+      "witness_target": "NoClaimRecoveryWitness",
+      "transitions": 11,
+      "trace_actions": [
+        "Prepare",
+        "Accept",
+        "Complete",
+        "Prepare",
+        "Accept",
+        "Complete",
+        "Evidence",
+        "ClaimNew",
+        "Evidence",
+        "ClaimNew",
+        "Retry"
+      ],
+      "archived_sha256": "c1c6f5d3a9930326ba26ec4ddb102ae4bbf9e9945b2db00dd6806ce9877045ae",
+      "evidence_paths": [
+        "evidence/g5-dependency-lifecycle-recovery.log.gz"
+      ]
+    },
+    "safety": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-safety",
+        "-config",
+        "DependencyLifecycle.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "outer_timeout_seconds": 600,
+      "wall_seconds": 600.01,
+      "start_utc": "2026-12-05T14:41:08.505199+00:00",
+      "end_utc": "2026-12-05T14:51:08.531845+00:00",
+      "exit": -15,
+      "timed_out": true,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecycle.cfg": "b3b7333800da1c2d66a6b8d8fa2f167d5b4290ba8f2e377a37cc95b2fa5dc62d"
+      },
+      "raw_sha256": "d9bdad9091e18823cc10bc66cf7aa7ba42a9282b6fa69b927f6e5050986a35ea",
+      "status": "INCONCLUSIVE",
+      "last_progress": {
+        "depth": 17,
+        "generated": 65615730,
+        "distinct": 18109075,
+        "queue_remaining": 8195502
+      },
+      "archived_sha256": "4f08432baddae1e2a0409cd1e4b6a8766718d7b07279cea770ef1423e647f373",
+      "evidence_paths": [
+        "evidence/g5-dependency-lifecycle-safety.log.gz"
+      ]
+    },
+    "opA": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-opA",
+        "-config",
+        "DependencyLifecycleOpA.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "outer_timeout_seconds": 60,
+      "wall_seconds": 0.67,
+      "start_utc": "2026-12-05T14:51:41.324071+00:00",
+      "end_utc": "2026-12-05T14:51:41.997190+00:00",
+      "exit": 0,
+      "timed_out": false,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecycleOpA.cfg": "436642d8def870e998696b381fc5b873fcbf1ff971c908c9ea7f8eea8da7766b"
+      },
+      "raw_sha256": "78d7dc4ffe2c460ea6959a30b1c4393e4a9b775cb354ba6b4143b562462c213c",
+      "peak_rss_bytes": 175652864,
+      "generated": 4126,
+      "distinct": 1449,
+      "queue_remaining": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 14,
+      "archived_sha256": "de0e4a0bc006a2162adb690a505fb3164990dfe2f359c535c003e5b47bce746b",
+      "evidence_paths": [
+        "evidence/g5-dependency-lifecycle-opA.log.gz"
+      ]
+    },
+    "opB": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-opB",
+        "-config",
+        "DependencyLifecycleOpB.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "outer_timeout_seconds": 60,
+      "wall_seconds": 0.78,
+      "start_utc": "2026-12-05T14:51:41.997890+00:00",
+      "end_utc": "2026-12-05T14:51:42.774413+00:00",
+      "exit": 0,
+      "timed_out": false,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecycleOpB.cfg": "439937a310d283f11b7c5386be93b3b688035634d5a0f8bfba6057830ae96a1d"
+      },
+      "raw_sha256": "8d1aa6e47b7d0435220289b86000f899e576ed07b9c31047fa18ed4e3cbefe55",
+      "peak_rss_bytes": 188989440,
+      "generated": 10191,
+      "distinct": 3717,
+      "queue_remaining": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 16,
+      "archived_sha256": "d4b1621c9f2a26af065ea5fbc7b48973644a265ac55c04e138dfaa2a5aaf94f7",
+      "evidence_paths": [
+        "evidence/g5-dependency-lifecycle-opB.log.gz"
+      ]
+    },
+    "opC": {
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-opC",
+        "-config",
+        "DependencyLifecycleOpC.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "outer_timeout_seconds": 60,
+      "wall_seconds": 0.78,
+      "start_utc": "2026-12-05T14:51:42.775478+00:00",
+      "end_utc": "2026-12-05T14:51:43.558508+00:00",
+      "exit": 0,
+      "timed_out": false,
+      "expected_exit": 0,
+      "inputs": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecycleOpC.cfg": "9927f1027bcacdd5ad5b00275d63fc9f720644f41f7dc2c3cad04c73e9a0ce70"
+      },
+      "raw_sha256": "055005421737725b883699037c404fd1edeaba6ff136964797da9f810ef663be",
+      "peak_rss_bytes": 186712064,
+      "generated": 10191,
+      "distinct": 3717,
+      "queue_remaining": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 16,
+      "archived_sha256": "5da70bbe708ce628c5012e80c35071689f3a9dcfb9029e528033dc300dd8f46c",
+      "evidence_paths": [
+        "evidence/g5-dependency-lifecycle-opC.log.gz"
+      ]
+    }
+  }
+}
