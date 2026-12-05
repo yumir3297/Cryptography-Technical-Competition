@@ -77,3 +77,11 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 | POLICY 与 TASK 更新后分配新操作 | 先准备旧操作，再通过 C 发布 POLICY 版本 2 和绑定该 POLICY 的 TASK 版本 2。为同一业务单元按新请求分配不同操作标识。新操作一次接受，COMMIT 绑定真实 POLICY 和 TASK 版本与引用。旧请求保持冻结，工具调用、attempt 及结算均为零。 |
 
 这两条独立路径分别覆盖应用支持的短链替换及权威更新后从新请求重新签发。前者保留原长期授权，后者使用不同的操作标识。G5 模型中同标识且替换长期授权的抽象路径仍缺生产等价见证。同时竞争和跨场景矩阵仍待验证。实验初稿报告两项夹具障碍，修订后两案均通过。[复验命令](../REPRODUCE.md) · [最终结果](../evidence/g7/request-bound-reprepare.json) · [初稿结果](../evidence/g7/request-bound-reprepare-initial.json)
+
+## 七条正常路径的依赖投影与冻结对照
+
+覆盖 PAY 三个风险模式、IND 三条路线和 MED 默认模板。每个用例在单独的临时账本中由现有种子与签名代理生成完整授权链。接受前从已认证的权威行求期望投影。PAY 单独构建 Basis 投影，把非资格业务记录、H/E 资格和已解析来源依赖纳入。消息投影另加其他签发者的适用资格。IND/MED 沿用场景的独立期望，两种投影相同。预期函数不调用被测 Guard 或 `derive`，复用规范编码、签名校验和经认证的权威状态读取。
+
+七次真实接受全部通过。逐份验签并核对 46 份链上报文，另核对每份签名回执与其 COMMIT 内容摘要一致。COMMIT 的上下文与审批、授权、Permit 和 CommitProof 引用均匹配独立计算结果。各样本新增一条接受和一条 outbox，领取和外部效果均为零。PAY 的 Basis 为 9 项，报文和 COMMIT 分别为 15、17、17 项。IND 的 RELEASE、QUARANTINE 为 18 项，INSPECT 和 MED 默认模板为 21 项。
+
+本批增加 IND 的 QUARANTINE 以及对每条样本的 Basis、全链签名和回执检查。样本为正常路径，未覆盖任务书各类拒绝、未知条件或 MED 的其他模板。公开结果只保留用例、计数和逐项判定，省去随机对象引用和签名内容。[脚本](accepted_projection_matrix.py) · [实测结果](../evidence/g7/accepted-projection-matrix.json)

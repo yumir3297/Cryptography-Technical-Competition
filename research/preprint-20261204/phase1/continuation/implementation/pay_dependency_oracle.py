@@ -29,7 +29,7 @@ def _identity(row, namespace, key):
     return (namespace, tuple(key), str(row["revision"]), row["ref"])
 
 
-def _expected(run, op):
+def _expected_projections(run, op):
     """Reconstruct R(s,A) from current authority state and PAY wire semantics."""
     action = op["action"]
     scope = action["scope"]
@@ -76,6 +76,7 @@ def _expected(run, op):
             _identity(history, "EXPERIENCE", prefix + [policy_value["partition"]]),
             _identity(behavior, "BEHAVIOR", prefix + [action["principal"]]),
         ]
+        basis = set(expected)
         actors = run.actors[PROFILE]
         role_map = {"E": ("SOURCE", "SOURCE"), "H": ("HOLDER", "IssueRequest"),
                     "G": ("ISSUER", "Permit"), "X": ("EXECUTOR", "Acceptance"),
@@ -86,8 +87,13 @@ def _expected(run, op):
             actor = actors[alias]
             key = [actor.kid]
             role_key = prefix + [actor.name, role]
-            expected.extend((_identity(current("KEY", key), "KEY", key),
-                             _identity(current("ROLE", role_key), "ROLE", role_key)))
+            credentials = (
+                _identity(current("KEY", key), "KEY", key),
+                _identity(current("ROLE", role_key), "ROLE", role_key),
+            )
+            expected.extend(credentials)
+            if alias in ("H", "E"):
+                basis.update(credentials)
 
         # Preserve the source-envelope edge semantics, while resolving each
         # edge against the current authenticated row rather than trusting it.
@@ -112,7 +118,12 @@ def _expected(run, op):
             nested = row["record"]["value"].get("source_envelope")
             if nested and prior is None:
                 queue.extend(nested["body"].get("deps", []))
-    return sorted(set(expected)), required_review
+    return sorted(set(expected)), sorted(basis.union(source_seen.values())), required_review
+
+
+def _expected(run, op):
+    expected, _, required_review = _expected_projections(run, op)
+    return expected, required_review
 
 
 def _deps(values):

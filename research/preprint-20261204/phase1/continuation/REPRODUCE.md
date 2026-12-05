@@ -448,3 +448,7 @@ for variant in Safety RootOutage LocalBaseline; do
     -metadir "states-$variant" -config "DependencyRepresentations$variant.cfg" DependencyRepresentations
 done
 ```
+
+### G7 完整签名链的依赖与提交投影矩阵
+
+从仓库根目录运行 `python research/preprint-20261204/phase1/continuation/implementation/accepted_projection_matrix.py`，使用安装竞赛依赖的解释器。统一用例为 `g7_accepted_projection_matrix`。应看到七条接受路径全部通过，46 份原链报文和七份回执通过校验。[结果](evidence/g7/accepted-projection-matrix.json)

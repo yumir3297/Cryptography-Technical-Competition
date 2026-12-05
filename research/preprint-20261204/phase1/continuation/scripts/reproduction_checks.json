@@ -299,6 +299,32 @@
       ]
     },
     {
+      "id": "g7_accepted_projection_matrix",
+      "group": "G7",
+      "argv": [
+        "@python@",
+        "@portfolio@/implementation/accepted_projection_matrix.py"
+      ],
+      "cwd": "@root@",
+      "timeout": 120,
+      "expected_exit": 0,
+      "require": [
+        "\"case_count\": 7",
+        "\"signed_messages\": 46",
+        "IND-QUARANTINE",
+        "(?s)(?:\"signed_receipt_commit\": true.*?){7}",
+        "\"passed\": true"
+      ],
+      "forbid": [
+        "\"passed\": false"
+      ],
+      "inputs": [
+        "@portfolio@/implementation/accepted_projection_matrix.py",
+        "@portfolio@/implementation/pay_dependency_oracle.py",
+        "@portfolio@/implementation/scene_dependency_oracle.py"
+      ]
+    },
+    {
       "id": "g7_pay_dependency_oracle",
       "group": "G7",
       "argv": ["@python@", "@portfolio@/implementation/pay_dependency_oracle.py"],
