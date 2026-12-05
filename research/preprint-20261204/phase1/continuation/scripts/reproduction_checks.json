@@ -422,6 +422,82 @@
       ]
     },
     {
+      "id": "tlc_medium_policy_progression_safety",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "MediumPolicyProgressionSafety.cfg",
+        "MediumPolicyProgression"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 180,
+      "expected_exit": 0,
+      "require": [
+        "Model checking completed",
+        "89001 distinct states found, 0 states left on queue"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/MediumAcceptance.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgression.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgressionSafety.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/MediumAcceptance.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgression.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgressionSafety.cfg"
+      ]
+    },
+    {
+      "id": "tlc_medium_policy_progression_witness",
+      "group": "G5",
+      "argv": [
+        "java",
+        "-Xmx4g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-config",
+        "MediumPolicyProgressionWitness.cfg",
+        "MediumPolicyProgression"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 180,
+      "expected_exit": 12,
+      "require": [
+        "Invariant NoThreeAcceptedAcrossPolicyAndReview is violated",
+        "State 9: <Accept"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tla/MediumAcceptance.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgression.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgressionWitness.cfg"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tla/MediumAcceptance.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgression.tla",
+        "@portfolio@/formal/tla/MediumPolicyProgressionWitness.cfg"
+      ]
+    },
+    {
       "id": "tlc_lifecycle_safety",
       "group": "G5",
       "argv": [

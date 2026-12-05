@@ -732,6 +732,22 @@
       "evidence/g5-lifecycle-implementation.raw.log.gz"
     ]
   },
+  "medium_policy_progression": {
+    "model_path": "formal/tla/MediumPolicyProgression.tla",
+    "model_sha256": "59030d65e4f04fc875f42c30bd7e09517bfac5d89229060a128eba72907e69e1",
+    "status": "VERIFIED_BOUNDED",
+    "scope": "Medium policy and review scheduling subgraph with eight history events",
+    "generated_states": 215863,
+    "distinct_states": 89001,
+    "queued_states": 0,
+    "search_depth": 9,
+    "three_acceptance_witness_transitions": 8,
+    "evidence_paths": [
+      "evidence/g5-medium-policy-progression-sany.raw.log.gz",
+      "evidence/g5-medium-policy-progression-Safety.raw.log.gz",
+      "evidence/g5-medium-policy-progression-Witness.raw.log.gz"
+    ]
+  },
   "counterexamples": [],
   "implementation": {"cases": 37, "baseline_only": false, "skipped": 0, "baseline_exit_code": 0, "supplemental_boundary_cases": 19, "supplemental_exit_code": 0, "g7_additional_defensive_controls": 8, "g7_serialized_positive_samples": 20, "g7_normal_freeze_profiles": 3, "g7_independent_pay_modes": 3, "g7_independent_ind_routes": 2, "g7_independent_med_cases": 1, "new_matrix_cases": 6, "evidence_paths": ["evidence/baseline-unittest-summary.txt", "evidence/g7/pay-dependency-oracle.json", "evidence/g7/scene-dependency-oracle.json"]},
   "external_comparison": [

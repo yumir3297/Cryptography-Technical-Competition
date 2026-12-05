@@ -90,3 +90,9 @@ TLC 2.19 生成 188,352 个状态，访问 52,134 个不同状态，队列为零
 另外用三个否定见证谓词分别找到提交前回滚、回执失败后完成并领取及重试、撤销后取消且无领取，分别需要 2、6、4 次状态转移。这些配置的退出 12 对应预期存在轨迹。模型将提交后但尚未生成回执的状态用待回执表示，未建模进程重启。冻结实现的提交后实际退出与回执恢复测试通过，八次领取竞争与撤销后的处理测试也通过。源码对应 `competition/core/trusted_state.py:67–74` 和 `competition/core/common_w.py:284–359,407–435`。模型只覆盖一个依赖身份、预设可获得的回执签名和有界故障标记，省略多个依赖、时钟、真实事务同时性、持有者和 worker 认证以及外部效果与结算。
 
 初版混用字符串和记录表示空值，TLC 在初始状态退出 75。改用可空序列后完成检查。[SANY](../../evidence/g5-lifecycle-sany.raw.log.gz) · [安全搜索](../../evidence/g5-lifecycle-safety.raw.log.gz) · [实测](../../evidence/g5-lifecycle-implementation.raw.log.gz) · [初版诊断](../../evidence/g5-lifecycle-initial.raw.log.gz)
+
+## Medium 的三个候选跨 POLICY 发布并接受
+
+`MediumPolicyProgression.tla` 沿用原 Medium 的准备、接受和历史重放谓词。子图只允许 POLICY 发布、复核条件切换及三个候选的准备和接受。沿用三个操作、两个 scope、四个依赖身份和三个版本值，并将历史上限增加到八条事件。该子图保留可达调度和安全谓词，权威可用性固定，其他依赖不更新，也不纳入生命周期模型的回执及领取。
+
+SANY 通过。安全配置检查全部 89,001 个不同状态，生成 215,863 个状态，队列为零，深度 9，退出 0。见证配置退出 12，违反的是对目标路径的否定谓词。轨迹先准备并接受 opA，再发布 POLICY 版本 1、启用复核条件，随后分别准备并接受 opB、opC。历史重放不变量持续核对各自的接受点版本与复核条件。该复核条件是原 Medium 的抽象布尔量，未绑定具体 Review 报文。七步发布和接受历史加一次复核条件切换共八次转移，实际所用的接受顺序仅为该子图的存在证据。[解析](../../evidence/g5-medium-policy-progression-sany.raw.log.gz) · [安全运行](../../evidence/g5-medium-policy-progression-Safety.raw.log.gz) · [完整见证](../../evidence/g5-medium-policy-progression-Witness.raw.log.gz)
