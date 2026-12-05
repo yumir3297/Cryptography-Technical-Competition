@@ -99,3 +99,19 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 对 PAY、IND、MED 各运行独立正常控制、U 的 EXECUTE 否决及 V 的适用复核用途否决。所有操作先通过现有签名流程与准备入口。使用正常签名代理和发布入口为同一操作依次发布 DENY 与 APPROVE。分别在发布 DENY 后、发布 APPROVE 后用新的持有者接受挑战尝试接受。通过登记公钥独立验签，核对两条发布日志的上下文、用途、判定、精确引用和顺序。
 
 三条正常控制均提交。六个已知否决样本在后续批准前后共十二次返回 `REVIEW_DENY`，区分于缺失否决覆盖的 `DENY_COVERAGE_UNKNOWN`。每次拒绝前后对照九张业务表及 nonce，验证无新增业务接受或消费。六个否决账本的接受、outbox、领取和外部效果计数均为零。结论适用于该操作和 Basis 的完整否决覆盖，未涉及新 Basis 的重新授权或其他发布生命周期。[脚本](acceptance_deny_matrix.py) · [结果](../evidence/g7/acceptance-deny-matrix.json)
+
+## 两种确定写入顺序的十次独立复跑
+
+沿用 G5 的真实 CommonW 与 C 发布夹具。每种顺序各建立十个独立 IND 测试账本。两个调用使用真实写事务，以事务入口同步信号确定写入先后。每次比较事务进入顺序、共享发布与提交日志、冻结 POLICY 引用和外部效果计数。
+
+- 接受先行的十次均提交，冻结第 1 版 POLICY，随后发布第 2 版。每账本一条接受和一条 outbox。
+- 发布先行的十次均返回 `STALE`。无该候选的 W_COMMIT、接受或 outbox。
+- 二十次均未领取或触发外部效果。
+
+模型与实现按下列边界对应。抽象反例和合法见证分别记录。
+
+| 模型轨迹 | 实现对应与判定 |
+| --- | --- |
+| TLC 分离检查与提交，省略复查时允许旧版本接受 | 抽象造成。真实 CommonW 在接受写事务中复查，合法发布先行的十个样本均拒绝旧候选。[抽象轨迹](../evidence/g5-check-commit-Unchecked.raw.log.gz) · [实测](../evidence/g7/policy-acceptance-concurrency-20.json) |
+| Tamarin 动态单依赖准备后状态不可用，禁止新接受 | 语义可映射并有回归。真实三个 Profile 的必要来源暂时缺失均返回 `STATE_UNAVAILABLE` 并回滚。符号模型是一条权威依赖，实测触发在实际来源读取。[模型引理](../evidence/g4/protected-chain-current-authority-prefix.log) · [实测](../evidence/g7/acceptance-unknown-matrix.json) |
+| TLC 回执失败后可恢复并保持冻结记录 | 局部语义可映射。实际进程提交后退出，恢复的回执仍绑定原冻结记录。重复领取的真实竞争另有同一 attempt 证据，两种实测来自独立用例。[回执与领取轨迹](../evidence/g5-lifecycle-ReceiptRecovery.raw.log.gz) · [实现测试](../evidence/g5-lifecycle-implementation.raw.log.gz) |

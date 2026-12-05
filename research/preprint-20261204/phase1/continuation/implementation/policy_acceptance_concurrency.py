@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Observe two legitimate CommonW/POLICY schedules on local fixture ledgers."""
 
+import argparse
 import copy
 import json
 import sys
@@ -140,7 +141,16 @@ def run_schedule(first):
 
 
 def main():
-    schedules = [run_schedule(first) for first in ("accept", "publish") for _ in range(3)]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repetitions", type=int, default=3, help="independent ledgers per writer order")
+    args = parser.parse_args()
+    if args.repetitions < 1:
+        parser.error("--repetitions must be at least 1")
+    schedules = [
+        run_schedule(first)
+        for first in ("accept", "publish")
+        for _ in range(args.repetitions)
+    ]
     passed = all(item["passed"] for item in schedules)
     print(json.dumps({"passed": passed, "schedules": schedules}, sort_keys=True))
     return int(not passed)
