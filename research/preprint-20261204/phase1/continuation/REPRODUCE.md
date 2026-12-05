@@ -171,3 +171,26 @@ shasum -a 256 -c MANIFEST.sha256
 ```
 
 This checks artifact content and structured result references. Read each proof summary and model checker result against its expected result. In particular, Tamarin exit 0 can accompany a falsified lemma and is insufficient by itself. To repeat the Medium check with a second fingerprint, use the Medium command above with `-seed 2 -fp 1` and omit `-coverage 1`. The expected distinct count is 512,424 at the same state bound.
+
+The two individually verified honest-chain existence lemmas can be replayed from the continuation directory. Use an outer wall-clock budget of 600 seconds per run.
+
+```bash
+for lemma_name in required_review_accept_exists no_review_accept_exists; do
+  tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
+    --lemma="$lemma_name" --prove="$lemma_name" --stop-on-trace=BFS +RTS -N2 -RTS \
+    formal/tamarin/honest_chain_witness.spthy
+done
+```
+
+Check each selected lemma's `verified` line. Unselected lemmas remain `analysis incomplete` in these runs.
+
+To check the two private honest-chain correspondence lemmas in a separate run:
+
+```bash
+tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=180 \
+  --lemma=no_review_accept_has_honest_start --lemma=review_accept_has_honest_v_review \
+  --prove=no_review_accept_has_honest_start --prove=review_accept_has_honest_v_review \
+  +RTS -N2 -RTS formal/tamarin/honest_chain_witness.spthy
+```
+
+Require both selected lemma summaries to report verified. These properties concern private honest handoff and do not cover the complete public-network protocol.

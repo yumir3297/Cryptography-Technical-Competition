@@ -1,0 +1,413 @@
+ce919852e29ff55a7c14c5426b58f85fa60fa5fc4ba6464849d40b0429daa96d  formal/tamarin/honest_chain_witness.spthy
+start_utc=2026-12-05T01:06:48Z
+end_utc=2026-12-05T01:07:23Z
+exit_status=0
+raw_output_sha256=2df1e300cf6a7848a8f8a4d7aa63ee947f8a94071454d85ea0bc0f62c22f6611
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory HonestChainWitness] Theory loaded
+[Theory HonestChainWitness] Theory translated
+[Theory HonestChainWitness] Derivation checks started
+[Theory HonestChainWitness] Derivation checks ended
+[Theory HonestChainWitness] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory HonestChainWitness
+
+begin
+
+// Function signature and definition of the equational theory E
+lemma no_review_accept_has_honest_start:
+  all-traces
+  "∀ ctx #i.
+    (AcceptedNoReview( ctx ) @ #i) ⇒
+    (∃ #j. (StartedNoReview( ctx ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ ctx #i.
+  (AcceptedNoReview( ctx ) @ #i)
+ ∧
+  ∀ #j. (StartedNoReview( ctx ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( NoReviewProof( ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                      msgDeps, basisDeps,
+                      <'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                       'reviews', 'none'>,
+                      sign(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                            'reviews', 'none'>,
+                           x),
+                      <'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                       h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          'reviews', 'none'>)
+                      >,
+                      sign(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                            h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               'reviews', 'none'>)
+                           >,
+                           x.1),
+                      <'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                       h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          'reviews', 'none'>),
+                       h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             'reviews', 'none'>)
+                         >)
+                      >,
+                      sign(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                            h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               'reviews', 'none'>),
+                            h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  'reviews', 'none'>)
+                              >)
+                           >,
+                           x.2),
+                      <'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                       h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             'reviews', 'none'>),
+                          h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                'reviews', 'none'>)
+                            >)
+                         >)
+                      >,
+                      sign(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                            h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  'reviews', 'none'>),
+                               h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     'reviews', 'none'>)
+                                 >)
+                              >)
+                           >,
+                           x.1),
+                      <'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                       h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             'reviews', 'none'>),
+                          h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                'reviews', 'none'>)
+                            >)
+                         >),
+                       h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                'reviews', 'none'>),
+                             h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   'reviews', 'none'>)
+                               >)
+                            >)
+                         >)
+                      >,
+                      sign(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                            h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  'reviews', 'none'>),
+                               h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     'reviews', 'none'>)
+                                 >)
+                              >),
+                            h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     'reviews', 'none'>),
+                                  h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                        'reviews', 'none'>)
+                                    >)
+                                 >)
+                              >)
+                           >,
+                           x.3),
+                      <'CommitProof', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                       h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             'reviews', 'none'>),
+                          h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                'reviews', 'none'>)
+                            >)
+                         >),
+                       h(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                'reviews', 'none'>),
+                             h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   'reviews', 'none'>)
+                               >)
+                            >),
+                          h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   'reviews', 'none'>),
+                                h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                      'reviews', 'none'>)
+                                  >)
+                               >)
+                            >)
+                         >)
+                      >,
+                      sign(<'CommitProof', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                            h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  'reviews', 'none'>),
+                               h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     'reviews', 'none'>)
+                                 >)
+                              >),
+                            h(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                               h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     'reviews', 'none'>),
+                                  h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                        'reviews', 'none'>)
+                                    >)
+                                 >),
+                               h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                  h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                     h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                        'reviews', 'none'>),
+                                     h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                           'reviews', 'none'>)
+                                       >)
+                                    >)
+                                 >)
+                              >)
+                           >,
+                           x.1)
+       ) ▶₀ #i )
+  case H_ProvesNoReview
+  by contradiction /* from formulas */
+qed
+
+lemma review_accept_has_honest_v_review:
+  all-traces
+  "∀ ctx #i.
+    (AcceptedWithReview( ctx ) @ #i) ⇒
+    (∃ #j.
+      ((StartedWithReview( ctx ) @ #j) ∧ (VReviewed( ctx ) @ #j)) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ ctx #i.
+  (AcceptedWithReview( ctx ) @ #i)
+ ∧
+  ∀ #j.
+   (StartedWithReview( ctx ) @ #j) ∧ (VReviewed( ctx ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( ReviewProof( ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>), msgDeps,
+                    basisDeps, <'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>,
+                    sign(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>, x),
+                    <'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                    sign(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                         x.1),
+                    <'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                     h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                    sign(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                          h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>,
+                         x.2),
+                    <'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                     h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                     h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                    >,
+                    sign(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                          h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                          h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                         >,
+                         x.3),
+                    <'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                        h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                       >)
+                    >,
+                    sign(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                             h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                            >)
+                         >,
+                         x.2),
+                    <'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                        h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                       >),
+                     h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                           h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                 h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                          >)
+                       >)
+                    >,
+                    sign(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                             h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                            >),
+                          h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                                h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                      h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                               >)
+                            >)
+                         >,
+                         x.4),
+                    <'CommitProof', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                     h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                        h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                        h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                       >),
+                     h(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                        h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                           h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                           h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                 h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                          >),
+                        h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                           h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                              h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                 h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                              h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                              h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                 h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                    h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                 h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                             >)
+                          >)
+                       >)
+                    >,
+                    sign(<'CommitProof', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                          h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                             h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                             h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                            >),
+                          h(<'Challenge', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                             h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                                h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                      h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                               >),
+                             h(<'ChallengeRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                h(<'Permit', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                   h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                      h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                   h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>),
+                                   h(<'IssueRequest', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                      h(<'Authorization', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>),
+                                         h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>),
+                                      h(<'Review', ctx, h(<ctx, msgDeps>), h(<ctx, basisDeps>)>)>)
+                                  >)
+                               >)
+                            >)
+                         >,
+                         x.2)
+       ) ▶₀ #i )
+  case H_ProvesWithReview
+  by contradiction /* from formulas */
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal/tamarin/honest_chain_witness.spthy
+
+  processing time: 34.93s
+
+  no_review_accept_exists (exists-trace): analysis incomplete (1 steps)
+  required_review_accept_exists (exists-trace): analysis incomplete (1 steps)
+  no_review_accept_has_honest_start (all-traces): verified (3 steps)
+  review_accept_has_honest_v_review (all-traces): verified (3 steps)
+
+==============================================================================
+real 34.97
+user 52.31
+sys 0.91

@@ -40,3 +40,16 @@
 `honest_chain_witness.spthy` 走 V/U/H/G/H/X/H 到 W，分开必需复核与无需复核。两条路径设置独立的 Basis 和消息依赖占位，并在 W 验证签名及引用。阶段之间由私有线性令牌传递，权威规则选择由起始阶段给定。消息引用用带类型的 body 哈希，省略 protected header，并且候选 Permit 含有 IssueRequest 摘要这一附加约束。该候选只用于诚实路径的可执行性实验；不能替代带公开网络和实际 wire 约束的 S1–S3 验证。
 
 对模型 SHA-256 `ce919852e29ff55a7c14c5426b58f85fa60fa5fc4ba6464849d40b0429daa96d` 执行 `tamarin-prover --quiet --quit-on-warning --prove --stop-on-trace=BFS +RTS -N1 -RTS formal/tamarin/honest_chain_witness.spthy`。默认推导检查超时，退出 1。增大 `--derivcheck-timeout=45` 后完成推导检查并进入 source saturation，80 秒外层时限终止，退出 142。两个复核分支仍无已完成的存在见证，状态 `INCONCLUSIVE`。[默认预算日志](../../evidence/g4/honest-chain-strict-default.log) · [延长预算日志](../../evidence/g4/honest-chain-strict-extended.log)
+
+## 单条可达引理的加长复跑
+
+对同一模型 SHA-256 `ce919852e29ff55a7c14c5426b58f85fa60fa5fc4ba6464849d40b0429daa96d` 分开运行两个存在引理。每次外层限时 600 秒，推导检查预算 180 秒，BFS，2 个 RTS 执行线程，严格警告模式。两个运行均退出 0，且选中的引理明确报告 `verified`。
+
+| 选中引理 | 证明步数 | 实际耗时 |
+| --- | ---: | ---: |
+| `required_review_accept_exists` | 8 | 75.38 s |
+| `no_review_accept_exists` | 7 | 45.92 s |
+
+工具同时标记未选引理为 `analysis incomplete`，属于本次调用未执行的项目。日志收录所选引理的证明段及工具摘要，并记录完整 stdout 的 SHA-256。模型使用私有状态交接、给定业务依赖、抽象受保护头部，并在 Permit 加入 IssueRequest 引用。结论限于两个诚实签名路径的存在性。与权威更新相结合的可达性与公开网络对手下的完整 S1–S5 仍需在同等语义中验证。[有复核](../../evidence/g4/honest-chain-required-witness.log) · [无复核](../../evidence/g4/honest-chain-no-review-witness.log)
+
+同一模型另行选取两条全轨迹引理，以相同的外层预算和推导检查预算运行，退出 0，耗时 34.97 秒。无需复核的终止事件有此前同上下文的诚实起点；需要复核的终止事件有此前对应的 V 复核事件。两条各 3 步。两条存在见证的独立成功排除了此模型中终止事件不可达所致的空真。模型终止点对应抽象 guard 成功，与 W 的 ticket、接受 nonce、提交事务和回执并不完全对应。Challenge 的会话号、nonce、attempt_id 和精确保护头部仍缺，且没有公开网络重组语义。故两条 correspondence 仅覆盖诚实阶段交接。[证明日志](../../evidence/g4/honest-chain-correspondence.log)
