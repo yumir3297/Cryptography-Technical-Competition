@@ -34,3 +34,9 @@ Checkout 与 Payment 的持有者绑定均用预期受众和 nonce 验证。SDK 
 创建请求、待处理响应、认证请求和认证成功响应均通过。三个响应样例中的认证会话 ID 一致，创建样例带有 checkout 会话标识。公开的成功检索样例与 schema 自带的成功检索样例均未通过。二者都在 `allOf[0].additionalProperties` 被拒绝，原因是基础响应定义禁止 `authentication_result` 字段，而扩展定义在另一分支声明它。取出的认证结果对象可单独通过 `AuthenticationResult` 定义。固定 schema 与样例均未改动，失败是发布产物内部的符合性观察。
 
 实验只读取公开规范和示例，不涉及处理方、真实支付或 3DS 结果验证。它未复验 ACP-15 的原案例，也未建立 CommonW 与支付处理方的等价边界。H3 仍为 `NOT_ESTABLISHED`。[运行结果](../evidence/g7/external-acp-authentication-examples.json) · [固定 ACP schema](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/7fdd78df677a94dce04c770644b0fbbb1401272b/spec/2026-04-17/json-schema/schema.delegate_authentication.json) · [固定样例](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/7fdd78df677a94dce04c770644b0fbbb1401272b/examples/2026-04-17/examples.delegate_authentication.json)
+
+## AP2 原生回执与归档引用对照
+
+从固定提交 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43` 的干净 Git 归档运行六项原生测试。三个创建和两个验签正例通过。另一个测试对真实签名的合成 Payment Receipt 提供返回缺失的存储查询回调，SDK 返回 `receipt_reference_not_found_in_store`，符合测试预期。这里的存储是原生测试中的回调，尚未核验完整 Checkout 与 Payment 争议证据包。[六项测试日志](../evidence/g7/external-ap2-receipt-native.log) · [固定 SDK 回执验证](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/code/sdk/python/ap2/sdk/receipt_wrapper.py#L100-L160)
+
+AP2 的争议规范要求验证原 Checkout JWT、闭合 Checkout 与 Payment Mandate 及对应回执。SDK 的 `verify_receipt` 核验回执签名和结构，将查找交给调用者的回调。回调命中只支持引用可定位，不能替代对原许可和完整绑定的重算。对照 CommonW 的阶段故障观察时，应区分未参与历史核验的实时数据不可用和历史核验所依赖的原件不可取得。AP2 与 CommonW 的部署可用性、信任代价及结构优势尚无配对结论。[AP2 争议核验](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/specification.md#dispute) · [CommonW 阶段故障证据](../evidence/discovery/audit-claim-availability.json)

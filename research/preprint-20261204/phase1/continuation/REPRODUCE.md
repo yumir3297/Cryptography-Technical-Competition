@@ -584,3 +584,5 @@ observed=$(mktemp)
 python "$phase1/implementation/audit_claim_availability.py" > "$observed"
 cmp "$observed" "$phase1/evidence/discovery/audit-claim-availability.json"
 ```
+
+AP2 原生回执复验从固定提交的干净归档运行，使用登记的 `AP2_PYTHON` 及归档内 SDK。两个实跑命令、所选测试与退出码见证据。预期五项正常用例和一项引用未找到的对照通过。[原生回执日志](evidence/g7/external-ap2-receipt-native.log)
