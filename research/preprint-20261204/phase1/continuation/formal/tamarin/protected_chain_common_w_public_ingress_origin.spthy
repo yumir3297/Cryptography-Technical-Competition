@@ -1,0 +1,348 @@
+theory ProtectedChainCommonWPublicIngressOrigin
+begin
+
+builtins: signing, hashing
+
+/*
+ * Honest positive-reachability variant of honest_chain_exact_provenance.spthy.
+ * Every typed message is a protected envelope <header,body> with a signature
+ * over <'ZJJ-SIG-v1',<header,body>>.  Header fields are the source-grounded
+ * COMPETITION_PROTO/version/algorithm, typed message name, registered issuer
+ * alias, abstract key id h(<'ZJJ-KEY-v1','Ed25519',pk>), and the profile
+ * from the same typed context carried by the body. The model abstracts byte-level
+ * canonicalization and represents trusted registry entries as persistent key
+ * facts for registered honest roles.  Cross-message references are
+ * h(<'ZJJ-OBJ-v1',<header,body>>) and therefore commit to protected metadata
+ * as well as the typed body.  Policy/dependency derivation, currentness,
+ * publication, clocks and resource checks are outside this model. Only the final
+ * signed holder acceptance claim uses a public network handoff; earlier protocol
+ * messages and pending acceptance state remain private. CommonW is represented by a private prepared packet, one
+ * holder acceptance proof and a new COMMIT with a pending receipt. The guard
+ * is checked once under fixed authority assumptions. The concrete service
+ * instead checks at prepare and again in the acceptance transaction.
+ * A request commitment here uses the guard's checked symbolic references,
+ * while the concrete request digest includes the complete submitted packet.
+ */
+
+rule RegisterHonestKeys:
+  [ Fr(~skV), Fr(~skU), Fr(~skH), Fr(~skG), Fr(~skX) ]
+  --> [ !Key('V',~skV), !Key('U',~skU), !Key('H',~skH), !Key('G',~skG),
+        !Key('X',~skX), !Pub('V',pk(~skV)), !Pub('U',pk(~skU)),
+        !Pub('H',pk(~skH)), !Pub('G',pk(~skG)), !Pub('X',pk(~skX)) ]
+
+rule StartNoReview:
+  let ctx = <~sid,~action,~profile,~scope,'H',h(<'ZJJ-KEY-v1','Ed25519',pkH>),~executor>
+      mh = h(<ctx,~msg_deps>)
+      bh = h(<ctx,~basis_deps>)
+  in
+  [ !Pub('H',pkH), Fr(~sid), Fr(~action), Fr(~profile), Fr(~scope),
+    Fr(~executor), Fr(~msg_deps), Fr(~basis_deps) ]
+  --[ StartedNoReview(ctx) ]->
+  [ NoReview(ctx,mh,bh,~msg_deps,~basis_deps) ]
+
+rule U_AuthorizesNoReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'Authorization',ctx,mh,bh,<'reviews','none'>>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Authorization','U',
+             h(<'ZJJ-KEY-v1','Ed25519',pk(skU)>)>
+      binding = <hdr,body>
+      sig = sign(<'ZJJ-SIG-v1',binding>,skU)
+  in [ !Key('U',skU), NoReview(ctx,mh,bh,msgDeps,basisDeps) ]
+  --[ UAuthorized(ctx), Eq(mh,h(<ctx,msgDeps>)), Eq(bh,h(<ctx,basisDeps>)) ]->
+  [ NoReviewAuth(ctx,mh,bh,msgDeps,basisDeps,h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
+
+rule H_IssueNoReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'IssueRequest',ctx,mh,bh,authref>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','IssueRequest','H',
+             h(<'ZJJ-KEY-v1','Ed25519',pk(skH)>)>
+      binding = <hdr,body>
+      sig = sign(<'ZJJ-SIG-v1',binding>,skH)
+  in [ !Key('H',skH), NoReviewAuth(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig),
+       !Pub('U',pkU) ]
+  --[ HIssued(ctx), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true) ]->
+  [ NoReviewIssue(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,
+                  h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
+
+rule G_PermitsNoReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'Permit',ctx,mh,bh,authref>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Permit','G',
+             h(<'ZJJ-KEY-v1','Ed25519',pk(skG)>)>
+      binding = <hdr,body>
+      sig = sign(<'ZJJ-SIG-v1',binding>,skG)
+  in [ !Key('G',skG), NoReviewIssue(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig),
+       !Pub('U',pkU), !Pub('H',pkH) ]
+  --[ GPermitted(ctx), IssuedPermit(ctx,body), ProtectedIssuedPermit(ctx,h(<'ZJJ-OBJ-v1',binding>)),
+      Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true),
+      Eq(verify(isig,<'ZJJ-SIG-v1',<ih,issue>>,pkH),true) ]->
+  [ NoReviewPermit(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,
+                   h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
+
+rule H_RequestsChallengeNoReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'ChallengeRequest',ctx,mh,bh,permitref,~attempt>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','ChallengeRequest','H',
+             h(<'ZJJ-KEY-v1','Ed25519',pk(skH)>)>
+      binding = <hdr,body>
+      sig = sign(<'ZJJ-SIG-v1',binding>,skH)
+  in [ !Key('H',skH), NoReviewPermit(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig),
+       Fr(~attempt), !Pub('G',pkG) ]
+  --[ HChallengeRequested(ctx), IssuedChallengeRequest(ctx,body,~attempt), ProtectedIssuedChallengeRequest(ctx,h(<'ZJJ-OBJ-v1',binding>),~attempt),
+      Eq(verify(psig,<'ZJJ-SIG-v1',<ph,permit>>,pkG),true) ]->
+  [ NoReviewQR(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,~attempt,
+               h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
+
+rule X_ChallengesNoReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'Challenge',ctx,mh,bh,permitref,qrref,~session,~nonce>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Challenge','X',
+             h(<'ZJJ-KEY-v1','Ed25519',pk(skX)>)>
+      binding = <hdr,body>
+      sig = sign(<'ZJJ-SIG-v1',binding>,skX)
+  in [ !Key('X',skX), NoReviewQR(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig),
+       Fr(~session), Fr(~nonce), !Pub('H',pkH) ]
+  --[ XChallenged(ctx), IssuedChallenge(ctx,body,attempt,~session,~nonce), ProtectedIssuedChallenge(ctx,h(<'ZJJ-OBJ-v1',binding>),attempt,~session,~nonce),
+      Eq(verify(qsig,<'ZJJ-SIG-v1',<qh,qr>>,pkH),true) ]->
+  [ NoReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,~session,~nonce,
+                      h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
+
+rule H_ProvesNoReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'CommitProof',ctx,mh,bh,permitref,challengeref,attempt,session,nonce>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','CommitProof','H',
+             h(<'ZJJ-KEY-v1','Ed25519',pk(skH)>)>
+      binding = <hdr,body>
+      sig = sign(<'ZJJ-SIG-v1',binding>,skH)
+  in [ !Key('H',skH), NoReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig), !Pub('X',pkX) ]
+  --[ HProved(ctx), IssuedCommitProof(ctx,body,attempt,session,nonce), ProtectedIssuedCommitProof(ctx,h(<'ZJJ-OBJ-v1',binding>),attempt,session,nonce),
+      Eq(verify(csig,<'ZJJ-SIG-v1',<ch,challenge>>,pkX),true) ]->
+  [ NoReviewProof(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,
+                  h(<'ZJJ-OBJ-v1',binding>),hdr,body,sig) ]
+
+rule W_AcceptsNoReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      expectedAuth = <'Authorization',ctx,mh,bh,<'reviews','none'>>
+      expectedIssue = <'IssueRequest',ctx,mh,bh,authref>
+      expectedPermit = <'Permit',ctx,mh,bh,authref>
+      expectedQR = <'ChallengeRequest',ctx,mh,bh,permitref,attempt>
+      expectedChallenge = <'Challenge',ctx,mh,bh,permitref,qrref,session,nonce>
+      expectedProof = <'CommitProof',ctx,mh,bh,permitref,challengeref,attempt,session,nonce>
+      ahx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Authorization','U',h(<'ZJJ-KEY-v1','Ed25519',pkU>)>
+      ihx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','IssueRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
+      phx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Permit','G',h(<'ZJJ-KEY-v1','Ed25519',pkG>)>
+      qhx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','ChallengeRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
+      chx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Challenge','X',h(<'ZJJ-KEY-v1','Ed25519',pkX>)>
+      prx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','CommitProof','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
+  in [ NoReviewProof(ctx,mh,bh,msgDeps,basisDeps,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,proofref,prh,proof,prsig)[no_precomp],
+       !Pub('U',pkU), !Pub('H',pkH), !Pub('G',pkG), !Pub('X',pkX) ]
+  --[ AcceptedNoReview(ctx), Eq(holder,'H'), Eq(holder_kid,h(<'ZJJ-KEY-v1','Ed25519',pkH>)),
+      AUTHORIZED_GUARD(ctx,permit,qr,challenge,proof,attempt,session,nonce),
+      ProtectedGuard(ctx,permitref,qrref,challengeref,proofref,attempt,session,nonce),
+      Eq(ah,ahx), Eq(authref,h(<'ZJJ-OBJ-v1',<ah,auth>>)),
+      Eq(ih,ihx), Eq(iref,h(<'ZJJ-OBJ-v1',<ih,issue>>)),
+      Eq(ph,phx), Eq(permitref,h(<'ZJJ-OBJ-v1',<ph,permit>>)),
+      Eq(qh,qhx), Eq(qrref,h(<'ZJJ-OBJ-v1',<qh,qr>>)),
+      Eq(ch,chx), Eq(challengeref,h(<'ZJJ-OBJ-v1',<ch,challenge>>)),
+      Eq(prh,prx), Eq(proofref,h(<'ZJJ-OBJ-v1',<prh,proof>>)),
+      Eq(verify(asig,<'ZJJ-SIG-v1',<ahx,expectedAuth>>,pkU),true),
+      Eq(verify(isig,<'ZJJ-SIG-v1',<ihx,expectedIssue>>,pkH),true),
+      Eq(verify(psig,<'ZJJ-SIG-v1',<phx,expectedPermit>>,pkG),true),
+      Eq(verify(qsig,<'ZJJ-SIG-v1',<qhx,expectedQR>>,pkH),true),
+      Eq(verify(csig,<'ZJJ-SIG-v1',<chx,expectedChallenge>>,pkX),true),
+      Eq(verify(prsig,<'ZJJ-SIG-v1',<prx,expectedProof>>,pkH),true),
+      Eq(mh,h(<ctx,msgDeps>)), Eq(bh,h(<ctx,basisDeps>)),
+      Eq(auth,expectedAuth), Eq(issue,expectedIssue), Eq(permit,expectedPermit), Eq(qr,expectedQR), Eq(challenge,expectedChallenge), Eq(proof,expectedProof) ]-> [ CheckedPacket(ctx,'no_review','no_reviews',pkH,msgDeps,<authref,iref,permitref,qrref,challengeref,proofref>,<attempt,session,nonce>) ]
+
+/* Required-review branch: the same protected envelope discipline, with the
+ * review envelope included in the Authorization/IssueRequest/Permit refs. */
+rule StartWithReview:
+  let ctx = <~sid,~action,~profile,~scope,'H',h(<'ZJJ-KEY-v1','Ed25519',pkH>),~executor>
+      mh = h(<ctx,~msg_deps>) bh = h(<ctx,~basis_deps>)
+      body = <'Review',ctx,mh,bh>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',~profile,'Ed25519','Review','V',h(<'ZJJ-KEY-v1','Ed25519',pk(skV)>)>
+      bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skV)
+  in [ !Key('V',skV), !Pub('H',pkH), Fr(~sid), Fr(~action), Fr(~profile), Fr(~scope), Fr(~executor), Fr(~msg_deps), Fr(~basis_deps) ]
+  --[ StartedWithReview(ctx), VReviewed(ctx), Eq(mh,h(<ctx,~msg_deps>)), Eq(bh,h(<ctx,~basis_deps>)) ]->
+  [ Reviewed(ctx,mh,bh,~msg_deps,~basis_deps,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
+
+rule U_AuthorizesWithReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'Authorization',ctx,mh,bh,reviewref>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Authorization','U',h(<'ZJJ-KEY-v1','Ed25519',pk(skU)>)>
+      bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skU)
+  in [ !Key('U',skU), Reviewed(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig), !Pub('V',pkV) ]
+  --[ UAuthorized(ctx), Eq(verify(rsig,<'ZJJ-SIG-v1',<rh,review>>,pkV),true), Eq(review,<'Review',ctx,mh,bh>) ]->
+  [ ReviewAuth(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
+
+rule H_IssuesWithReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'IssueRequest',ctx,mh,bh,authref,reviewref>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','IssueRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pk(skH)>)>
+      bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skH)
+  in [ !Key('H',skH), ReviewAuth(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig), !Pub('U',pkU) ]
+  --[ HIssued(ctx), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true) ]->
+  [ ReviewIssue(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
+
+rule G_PermitsWithReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'Permit',ctx,mh,bh,authref,reviewref>
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Permit','G',h(<'ZJJ-KEY-v1','Ed25519',pk(skG)>)>
+      bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skG)
+  in [ !Key('G',skG), ReviewIssue(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig), !Pub('V',pkV), !Pub('U',pkU), !Pub('H',pkH) ]
+  --[ GPermitted(ctx), IssuedPermit(ctx,body), ProtectedIssuedPermit(ctx,h(<'ZJJ-OBJ-v1',bind>)), Eq(verify(rsig,<'ZJJ-SIG-v1',<rh,review>>,pkV),true), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true), Eq(verify(isig,<'ZJJ-SIG-v1',<ih,issue>>,pkH),true) ]->
+  [ ReviewPermit(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
+
+/* The tail is shared structurally with the no-review branch; all refs are
+ * protected-object hashes and W checks the exact expected protected tuples. */
+rule H_RequestsChallengeWithReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'ChallengeRequest',ctx,mh,bh,permitref,~attempt> hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','ChallengeRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pk(skH)>)> bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skH)
+  in [ !Key('H',skH), ReviewPermit(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig), Fr(~attempt), !Pub('G',pkG) ]
+  --[ HChallengeRequested(ctx), IssuedChallengeRequest(ctx,body,~attempt), ProtectedIssuedChallengeRequest(ctx,h(<'ZJJ-OBJ-v1',bind>),~attempt), Eq(verify(psig,<'ZJJ-SIG-v1',<ph,permit>>,pkG),true) ]->
+  [ ReviewQR(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,~attempt,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
+
+rule X_ChallengesWithReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'Challenge',ctx,mh,bh,permitref,qrref,~session,~nonce> hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Challenge','X',h(<'ZJJ-KEY-v1','Ed25519',pk(skX)>)> bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skX)
+  in [ !Key('X',skX), ReviewQR(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig), Fr(~session), Fr(~nonce), !Pub('H',pkH) ]
+  --[ XChallenged(ctx), IssuedChallenge(ctx,body,attempt,~session,~nonce), ProtectedIssuedChallenge(ctx,h(<'ZJJ-OBJ-v1',bind>),attempt,~session,~nonce), Eq(verify(qsig,<'ZJJ-SIG-v1',<qh,qr>>,pkH),true) ]->
+  [ ReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,~session,~nonce,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
+
+rule H_ProvesWithReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      body = <'CommitProof',ctx,mh,bh,permitref,challengeref,attempt,session,nonce> hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','CommitProof','H',h(<'ZJJ-KEY-v1','Ed25519',pk(skH)>)> bind = <hdr,body> sig = sign(<'ZJJ-SIG-v1',bind>,skH)
+  in [ !Key('H',skH), ReviewChallenge(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig), !Pub('X',pkX) ]
+  --[ HProved(ctx), IssuedCommitProof(ctx,body,attempt,session,nonce), ProtectedIssuedCommitProof(ctx,h(<'ZJJ-OBJ-v1',bind>),attempt,session,nonce), Eq(verify(csig,<'ZJJ-SIG-v1',<ch,challenge>>,pkX),true) ]->
+  [ ReviewProof(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,h(<'ZJJ-OBJ-v1',bind>),hdr,body,sig) ]
+
+/* W's review-path checks are deliberately explicit, including the issuer/key
+ * and profile-bound headers, while the body equalities retain exact semantics. */
+rule W_AcceptsWithReview:
+  let ctx = <sid,action,profile,scope,holder,holder_kid,executor>
+      rhx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Review','V',h(<'ZJJ-KEY-v1','Ed25519',pkV>)>
+      ahx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Authorization','U',h(<'ZJJ-KEY-v1','Ed25519',pkU>)>
+      ihx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','IssueRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
+      phx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Permit','G',h(<'ZJJ-KEY-v1','Ed25519',pkG>)>
+      qhx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','ChallengeRequest','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
+      chx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','Challenge','X',h(<'ZJJ-KEY-v1','Ed25519',pkX>)>
+      prx = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519','CommitProof','H',h(<'ZJJ-KEY-v1','Ed25519',pkH>)>
+  in [ ReviewProof(ctx,mh,bh,msgDeps,basisDeps,reviewref,rh,review,rsig,authref,ah,auth,asig,iref,ih,issue,isig,permitref,ph,permit,psig,attempt,qrref,qh,qr,qsig,session,nonce,challengeref,ch,challenge,csig,proofref,prh,proof,prsig)[no_precomp], !Pub('V',pkV), !Pub('U',pkU), !Pub('H',pkH), !Pub('G',pkG), !Pub('X',pkX) ]
+  --[ AcceptedWithReview(ctx), Eq(holder,'H'), Eq(holder_kid,h(<'ZJJ-KEY-v1','Ed25519',pkH>)),
+      AUTHORIZED_GUARD(ctx,permit,qr,challenge,proof,attempt,session,nonce),
+      ProtectedGuard(ctx,permitref,qrref,challengeref,proofref,attempt,session,nonce),
+      Eq(rh,rhx), Eq(reviewref,h(<'ZJJ-OBJ-v1',<rh,review>>)),
+      Eq(ah,ahx), Eq(authref,h(<'ZJJ-OBJ-v1',<ah,auth>>)),
+      Eq(ih,ihx), Eq(iref,h(<'ZJJ-OBJ-v1',<ih,issue>>)),
+      Eq(ph,phx), Eq(permitref,h(<'ZJJ-OBJ-v1',<ph,permit>>)),
+      Eq(qh,qhx), Eq(qrref,h(<'ZJJ-OBJ-v1',<qh,qr>>)),
+      Eq(ch,chx), Eq(challengeref,h(<'ZJJ-OBJ-v1',<ch,challenge>>)),
+      Eq(prh,prx), Eq(proofref,h(<'ZJJ-OBJ-v1',<prh,proof>>)),
+      Eq(verify(rsig,<'ZJJ-SIG-v1',<rh,review>>,pkV),true), Eq(verify(asig,<'ZJJ-SIG-v1',<ah,auth>>,pkU),true), Eq(verify(isig,<'ZJJ-SIG-v1',<ih,issue>>,pkH),true), Eq(verify(psig,<'ZJJ-SIG-v1',<ph,permit>>,pkG),true), Eq(verify(qsig,<'ZJJ-SIG-v1',<qh,qr>>,pkH),true), Eq(verify(csig,<'ZJJ-SIG-v1',<ch,challenge>>,pkX),true), Eq(verify(prsig,<'ZJJ-SIG-v1',<prh,proof>>,pkH),true), Eq(mh,h(<ctx,msgDeps>)), Eq(bh,h(<ctx,basisDeps>)), Eq(review,<'Review',ctx,mh,bh>), Eq(auth,<'Authorization',ctx,mh,bh,reviewref>), Eq(issue,<'IssueRequest',ctx,mh,bh,authref,reviewref>), Eq(permit,<'Permit',ctx,mh,bh,authref,reviewref>), Eq(qr,<'ChallengeRequest',ctx,mh,bh,permitref,attempt>), Eq(challenge,<'Challenge',ctx,mh,bh,permitref,qrref,session,nonce>), Eq(proof,<'CommitProof',ctx,mh,bh,permitref,challengeref,attempt,session,nonce>) ]-> [ CheckedPacket(ctx,'required_review',reviewref,pkH,msgDeps,<authref,iref,permitref,qrref,challengeref,proofref>,<attempt,session,nonce>) ]
+
+restriction Equality: "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma no_review_accept_exists:
+  exists-trace
+  "Ex ctx permit qr challenge proof attempt session nonce #i.
+     AcceptedNoReview(ctx)@i & ProtectedGuard(ctx,permit,qr,challenge,proof,attempt,session,nonce)@i"
+lemma required_review_accept_exists:
+  exists-trace
+  "Ex ctx permit qr challenge proof attempt session nonce #i.
+     AcceptedWithReview(ctx)@i & ProtectedGuard(ctx,permit,qr,challenge,proof,attempt,session,nonce)@i"
+lemma no_review_protected_provenance:
+  "All ctx permit qr challenge proof attempt session nonce #i.
+     ProtectedGuard(ctx,permit,qr,challenge,proof,attempt,session,nonce)@i & AcceptedNoReview(ctx)@i ==>
+       (Ex #p #q #c #r. ProtectedIssuedPermit(ctx,permit)@p
+          & ProtectedIssuedChallengeRequest(ctx,qr,attempt)@q
+          & ProtectedIssuedChallenge(ctx,challenge,attempt,session,nonce)@c
+          & ProtectedIssuedCommitProof(ctx,proof,attempt,session,nonce)@r
+          & #p < #q & #q < #c & #c < #r & #r < #i)"
+lemma no_review_exact_provenance:
+  "All ctx permit qr challenge proof attempt session nonce #i. AUTHORIZED_GUARD(ctx,permit,qr,challenge,proof,attempt,session,nonce)@i & AcceptedNoReview(ctx)@i ==> (Ex #p #q #c #r. IssuedPermit(ctx,permit)@p & IssuedChallengeRequest(ctx,qr,attempt)@q & IssuedChallenge(ctx,challenge,attempt,session,nonce)@c & IssuedCommitProof(ctx,proof,attempt,session,nonce)@r & #p < #q & #q < #c & #c < #r & #r < #i)"
+lemma review_protected_provenance:
+  "All ctx permit qr challenge proof attempt session nonce #i.
+     ProtectedGuard(ctx,permit,qr,challenge,proof,attempt,session,nonce)@i & AcceptedWithReview(ctx)@i ==>
+       (Ex #p #q #c #r. ProtectedIssuedPermit(ctx,permit)@p
+          & ProtectedIssuedChallengeRequest(ctx,qr,attempt)@q
+          & ProtectedIssuedChallenge(ctx,challenge,attempt,session,nonce)@c
+          & ProtectedIssuedCommitProof(ctx,proof,attempt,session,nonce)@r
+          & #p < #q & #q < #c & #c < #r & #r < #i)"
+lemma review_exact_provenance:
+  "All ctx permit qr challenge proof attempt session nonce #i. AUTHORIZED_GUARD(ctx,permit,qr,challenge,proof,attempt,session,nonce)@i & AcceptedWithReview(ctx)@i ==> (Ex #p #q #c #r. IssuedPermit(ctx,permit)@p & IssuedChallengeRequest(ctx,qr,attempt)@q & IssuedChallenge(ctx,challenge,attempt,session,nonce)@c & IssuedCommitProof(ctx,proof,attempt,session,nonce)@r & #p < #q & #q < #c & #c < #r & #r < #i)"
+lemma no_review_accept_has_honest_start: "All ctx #i. AcceptedNoReview(ctx)@i ==> (Ex #j. StartedNoReview(ctx)@j & #j < #i)"
+lemma review_accept_has_honest_v_review: "All ctx #i. AcceptedWithReview(ctx)@i ==> (Ex #j. StartedWithReview(ctx)@j & VReviewed(ctx)@j & #j < #i)"
+
+
+rule PrepareCheckedPacket:
+  let request = h(<'COMP-APP-CALL-v1',ctx,reviews,refs,deps,link>)
+  in [ CheckedPacket(ctx,branch,reviews,pub,deps,refs,link)[no_precomp], Fr(~ticket) ]
+  --[ PreparedPacket(ctx,branch,request,~ticket) ]->
+  [ PreparedPacketState(ctx,branch,reviews,pub,deps,refs,link,request,~ticket) ]
+
+rule MakeAcceptChallenge:
+  let ctx = <operation,action,profile,scope,holder,kid,executor>
+      claim = <profile,scope,operation,ticket,~accept_nonce>
+  in [ PreparedPacketState(ctx,branch,reviews,pub,deps,refs,link,request,ticket)[no_precomp],
+       Fr(~accept_nonce) ]
+  --[ AcceptNonceIssued(ctx,ticket,~accept_nonce) ]->
+  [ AcceptChallenge(ctx,claim,pub,ticket,~accept_nonce),
+    PendingAccept(ctx,branch,reviews,pub,deps,refs,link,request,ticket,~accept_nonce) ]
+
+rule HolderSignsAcceptance:
+  let sig = sign(<'COMP-APP-ACCEPT-v1',claim>,sk)
+  in [ AcceptChallenge(ctx,claim,pk(sk),ticket,accept_nonce), !Key('H',sk) ]
+  --[ HolderSignedAcceptance(ctx,ticket,accept_nonce), HolderClaimOutput(claim,sig,pk(sk)) ]->
+  [ Out(<claim,sig>) ]
+
+rule FreezeAndAccept:
+  let ctx = <operation,action,profile,scope,holder,kid,executor>
+      claim = <profile,scope,operation,ticket,accept_nonce>
+      refs = <authorization,issue,permit,request_ref,challenge,proof>
+      frozen = <ctx,action,authorization,reviews,permit,proof,deps>
+      commit = h(<'ZJJ-RECORD-v1','2.6',profile,'COMMIT',scope,frozen>)
+  in [ PendingAccept(ctx,branch,reviews,pub,deps,refs,link,request,ticket,accept_nonce)[no_precomp],
+       In(<claim,sig>) ]
+  --[ Eq(verify(sig,<'COMP-APP-ACCEPT-v1',claim>,pub),true),
+      FreshAccept(ctx,branch,request,ticket,accept_nonce,refs,link), AcceptedSignedClaim(claim,sig,pub),
+      CommitFrozen(ctx,authorization,reviews,permit,proof,deps,commit) ]->
+  [ !Committed(ctx,commit), PendingReceipt(ctx,commit) ]
+
+lemma no_review_fresh_accept_exists:
+  exists-trace
+  "Ex ctx request ticket nonce refs link #a.
+     FreshAccept(ctx,'no_review',request,ticket,nonce,refs,link)@a"
+
+lemma required_review_fresh_accept_exists:
+  exists-trace
+  "Ex ctx request ticket nonce refs link #a.
+     FreshAccept(ctx,'required_review',request,ticket,nonce,refs,link)@a"
+
+lemma fresh_accept_has_ordered_checked_objects:
+  "All ctx branch request ticket accept_nonce ar ir permit qr challenge proof attempt session nonce #i.
+     FreshAccept(ctx,branch,request,ticket,accept_nonce,
+                 <ar,ir,permit,qr,challenge,proof>,<attempt,session,nonce>)@i ==>
+       (Ex #p #q #c #r #g.
+          ProtectedIssuedPermit(ctx,permit)@p
+          & ProtectedIssuedChallengeRequest(ctx,qr,attempt)@q
+          & ProtectedIssuedChallenge(ctx,challenge,attempt,session,nonce)@c
+          & ProtectedIssuedCommitProof(ctx,proof,attempt,session,nonce)@r
+          & ProtectedGuard(ctx,permit,qr,challenge,proof,attempt,session,nonce)@g
+          & #p < #q & #q < #c & #c < #r & #r < #g & #g < #i)"
+
+lemma fresh_accept_has_prepared_holder_proof_and_freeze:
+  "All ctx branch request ticket nonce ar ir permit qr challenge proof link #i.
+     FreshAccept(ctx,branch,request,ticket,nonce,<ar,ir,permit,qr,challenge,proof>,link)@i ==>
+       (Ex #p #n #h reviews deps commit.
+          PreparedPacket(ctx,branch,request,ticket)@p
+          & AcceptNonceIssued(ctx,ticket,nonce)@n & HolderSignedAcceptance(ctx,ticket,nonce)@h
+          & CommitFrozen(ctx,ar,reviews,permit,proof,deps,commit)@i
+          & #p < #n & #n < #h & #h < #i)"
+
+/* Diagnostic: origin of the exact signed claim and verification key only;
+ * this does not derive the complete context from the claim. */
+lemma accepted_signed_claim_origin:
+  "All claim sig pub #i. AcceptedSignedClaim(claim,sig,pub)@i ==>
+    (Ex #j. HolderClaimOutput(claim,sig,pub)@j & #j < #i)"
+
+end

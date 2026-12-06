@@ -175,3 +175,9 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 严格运行完成推导及来源饱和。四引理广度优先搜索最后报告深度 4，未输出引理判定。预定 600 秒，实际 639.25 秒时由 SIGINT 结束，退出 130。两条可达性和两条溯源引理均记为 `INCONCLUSIVE`。原私有版的四条已验证结果及单依赖公开入口的九条已验证结果各自保留。真实实现的执行、查询与单次结算，以及认证查询无执行回归均通过。[模型](protected_chain_common_w_public_ingress.spthy) · [摘要](../../evidence/g4/integrated-public-ingress-bfs.log) · [原始输出](../../evidence/g4/integrated-public-ingress-bfs.raw.log.gz) · [实现回归](../../evidence/g4/integrated-public-ingress-positive-controls.log)
 
 对同一模型 SHA 单独选择有复核的存在引理，使用顺序深度优先搜索并将证明深度上限设为 32。严格推导与来源饱和完成，240 秒外层时限导致该进程组收到 SIGTERM。日志没有引理摘要，也没有证据表明达到了配置深度。该引理仍为 `INCONCLUSIVE`。[退出与命令](../../evidence/g4/integrated-public-ingress-seqdfs.json) · [原始输出](../../evidence/g4/integrated-public-ingress-seqdfs.raw.log.gz)
+
+## 整合模型的签名来源诊断
+
+在双分支公开接受入口中记录持有者的公开输出以及 W 验证通过的声明、签名和公钥。删去两个观察事件、诊断引理并还原理论名称即可逐字节恢复原模型，已有规则前后件、限制和引理均继续使用。新公式只要求接受的相同声明、签名与公钥有较早持有者输出。签署声明不含完整业务上下文。Tamarin 的普通签名理论只在匹配的消息及公私钥关系下使验签化简成功。等式限制与原模型相同。[签名理论](https://tamarin-prover.com/manual/master/book/004_cryptographic-messages.html#sec:equational-theories)
+
+独立选择该全轨迹引理运行严格 DFS。良构检查进入后续阶段，推导完成，来源饱和结束。360 秒外层时限由 SIGTERM 终止，未输出引理摘要，记为 `INCONCLUSIVE`。这次未将新公式作为 `sources` 或后续证明前提，也未重新判定原四条引理。[诊断模型](protected_chain_common_w_public_ingress_origin.spthy) · [命令和结果](../../evidence/g4/integrated-public-claim-origin-dfs.json)

@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=240",
+    "--stop-on-trace=DFS",
+    "--lemma=accepted_signed_claim_origin",
+    "--prove=accepted_signed_claim_origin",
+    "+RTS",
+    "-N2",
+    "-RTS",
+    "protected_chain_common_w_public_ingress_origin.spthy"
+  ],
+  "selected": "accepted_signed_claim_origin",
+  "outer_timeout_seconds": 360,
+  "exit": -15,
+  "start_utc": "2026-12-06T03:01:18.356641+00:00",
+  "end_utc": "2026-12-06T03:07:18.343736+00:00",
+  "wall_seconds": 360.01,
+  "model_sha256": "e81085ec75d45cd82684974056484cbcc9b184d88a6fa4668292b75e38e92ed9",
+  "raw_sha256": "8b299c031d4f03a2a9763a95e2f2c5aaedcf09dda1ef092afe2f3f115c66beb5",
+  "status": "INCONCLUSIVE",
+  "termination": "SIGTERM at outer time limit",
+  "last_observed_phase": "Sources saturation completed",
+  "model_path": "formal/tamarin/protected_chain_common_w_public_ingress_origin.spthy",
+  "evidence_paths": [
+    "evidence/g4/integrated-public-claim-origin-dfs.log.gz"
+  ]
+}
