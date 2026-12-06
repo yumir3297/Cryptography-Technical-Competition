@@ -137,3 +137,7 @@ PAY 和 IND 的旧链返回 `ASSESSMENT_MISMATCH`，MED 返回 `BINDING`，均�
 第三项在本地模拟 X 签署超时时完成提交，回执保持 PENDING。恢复实际签署后得到 SIGNED 回执并成功首次领取。最后对三个操作分别重新授权领取和审计，三个重试分别复用各自 attempt，三个历史 COMMIT 保持原值，三个 X 回执均验签并绑定对应冻结引用。三次独立运行的规范 JSON 字节一致，账本有三条提交、outbox 和 attempt，工具执行、查询、结算计数均为零。[脚本](three_policy_lifecycles.py) · [结果](../evidence/g7/three-policy-lifecycles.json)
 
 这是三版本模型见证的实现对应。模型的 POLICY 0–2 映射到实际版本 1–3，模型的共享 EVIDENCE 状态映射到本实验另一操作的特定源行不可读。真实步骤额外使用不同业务 unit、task、角色资格、可信时间、授权审计及签名回执。所测流程是串行调度，结论限于该 IND 账本和故障窗口。[模型见证](../formal/tla/README.md#三版本的联合生命周期见证)
+
+## 从同一 Guard 报文包到冻结 COMMIT
+
+七个正常样本先独立核对 46 个信封的签名及 61 条精确引用，再经真实准备和新接受核对同一请求摘要、最后一次 Guard 的 `chain_refs`、冻结报文、`checked_deps`、COMMIT 的选择性引用以及 X 签回执对 COMMIT 摘要的绑定。七组分别只产生一次提交与待领取 outbox，未调用工具。两次独立运行输出逐字节一致。另在同一 IND 账本的 POLICY 1、2、3 三个接受上，将每次冻结报文和最终 Guard 引用与实际申请作等值核对，原三版本结果逐字节一致。[七组线报文结果](../evidence/g7/guard-bundle-acceptance.json) · [三版本记录](../evidence/g7/three-policy-lifecycles.json)

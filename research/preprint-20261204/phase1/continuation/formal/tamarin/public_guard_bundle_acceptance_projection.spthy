@@ -1,0 +1,168 @@
+theory PublicGuardBundleAcceptanceProjection
+begin
+
+builtins: signing, hashing
+
+/* Acceptance projection. Import a joined packet under an honest H key.
+ * The structural provenance of each packet is verified separately.
+ * Only the acceptance suffix determines whether it can be committed.
+ */
+rule GenerateHonestKey:
+  [ Fr(~sk) ] --> [ !HonestKey(pk(~sk),~sk), Out(pk(~sk)) ]
+
+rule RegisterKey:
+  [ !HonestKey(pub,sk), In(<profile,scope,role,issuer,pub>) ] -->
+  [ !BrokerKey(profile,scope,role,issuer,sk) ]
+
+/* Preserve public wire signatures and their distinct signing domain. */
+rule BrokerSignsWireDomain:
+  let sig = sign(<'ZJJ-SIG-v1',binding>,sk)
+  in [ !BrokerKey(profile,scope,role,issuer,sk), In(binding) ]
+  --[ WireSignatureOutput(binding,sig,pk(sk)) ]->
+  [ Out(<binding,sig>) ]
+
+rule ObserveWireVerification:
+  [ !HonestKey(pub,sk), In(<binding,sig>) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',binding>,pub),true),
+      VerifiedWireSignature(binding,sig,pub) ]->
+  [ ]
+
+rule ImportJoinedBundle:
+  let ctx = <operation,action,principal,holder,hkid,executor,policy,basis>
+      hkid = h(<'ZJJ-KEY-v1','Ed25519',pk(sk)>)
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+  in [ !BrokerKey(profile,scope,'H',holder,sk), In(packet), Fr(~join) ]
+  --[ BundleJoined(~join,profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof) ]->
+  [ !JoinedBundle(~join,packet,pk(sk)) ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma verified_wire_signature_has_origin:
+  "All binding sig pub #i. VerifiedWireSignature(binding,sig,pub)@i
+    ==> (Ex #s. WireSignatureOutput(binding,sig,pub)@s & #s < #i)"
+
+/* Common acceptance suffix. One live preparation slot per authority version. */
+rule InitializeAuthority:
+  let authority = <profile,scope,~identity>
+  in [ In(<profile,scope>), Fr(~identity), Fr(~record) ]
+  --[ Published(authority,'initial',~record) ]->
+  [ Current(authority,'initial',~record,'active','ready'),
+    Out(<authority,'initial',~record>) ]
+
+rule PublishSuccessor:
+  [ Current(authority,'initial',old,'active',stage), Fr(~record) ]
+  --[ Superseded(authority,'initial',old), Published(authority,'updated',~record) ]->
+  [ Current(authority,'updated',~record,'active','ready'),
+    Out(<authority,'updated',~record>) ]
+
+rule RevokeAuthority:
+  [ Current(authority,'initial',record,'active',stage) ]
+  --[ Superseded(authority,'initial',record), Revoked(authority,'initial',record) ]->
+  [ Current(authority,'updated',record,'revoked','closed') ]
+
+rule AuthorityUnavailable:
+  [ Current(authority,'initial',record,'active',stage) ]
+  --[ Superseded(authority,'initial',record), Unavailable(authority,'initial',record) ]->
+  [ Current(authority,'updated',record,'unavailable','closed') ]
+
+rule PrepareBundle:
+  let authority = <profile,scope,identity>
+      deps = <authority,revision,record>
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+      request = h(<'COMP-APP-CALL-v1',packet>)
+  in [ !JoinedBundle(join,packet,holderPub)[no_precomp],
+       Current(authority,revision,record,'active','ready')[no_precomp], Fr(~ticket) ]
+  --[ PreparedBundle(join,packet,request,~ticket) ]->
+  [ Current(authority,revision,record,'active','prepared'),
+    BundleTicket(join,packet,holderPub,request,~ticket) ]
+
+rule ChallengeAccept:
+  let ctx = <operation,action,principal,holder,hkid,executor,policy,basis>
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+      claim = <profile,scope,operation,ticket,~nonce>
+  in [ BundleTicket(join,packet,holderPub,request,ticket)[no_precomp], Fr(~nonce) ]
+  --[ AcceptanceNonce(join,request,ticket,~nonce) ]->
+  [ HolderAcceptChallenge(profile,scope,holder,holderPub,claim),
+    OpenBundleAcceptance(join,packet,holderPub,request,ticket,~nonce) ]
+
+rule HolderSignsAccept:
+  let sig = sign(<'COMP-APP-ACCEPT-v1',claim>,sk)
+  in [ HolderAcceptChallenge(profile,scope,holder,pk(sk),claim),
+       !BrokerKey(profile,scope,'H',holder,sk) ]
+  --[ HolderClaimOutput(claim,sig,pk(sk)) ]->
+  [ Out(<claim,sig>) ]
+
+rule AcceptAndFreeze:
+  let ctx = <operation,action,principal,holder,hkid,executor,policy,basis>
+      authority = <profile,scope,identity>
+      deps = <authority,revision,record>
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+      claim = <profile,scope,operation,ticket,nonce>
+      frozen = <ctx,auth,rr,permit,proof,deps>
+      commit = h(<'ZJJ-RECORD-v1','2.6',profile,'COMMIT',scope,frozen>)
+  in [ OpenBundleAcceptance(join,packet,holderPub,request,ticket,nonce)[no_precomp],
+       !JoinedBundle(join,packet,holderPub)[no_precomp],
+       In(<claim,sig>), Current(authority,revision,record,'active','prepared')[no_precomp] ]
+  --[ Eq(verify(sig,<'COMP-APP-ACCEPT-v1',claim>,holderPub),true),
+      AcceptedSignedClaim(claim,sig,holderPub),
+      FreshBundleAccept(join,packet,request,ticket,nonce),
+      FrozenBundleProjection(ctx,auth,rr,permit,proof,deps,commit),
+      AuthorityAtBundleAccept(join,authority,revision,record),
+      PendingReceipt(commit) ]->
+  [ ]
+
+lemma accepted_bundle_has_exact_join_and_preparation:
+  "All join profile scope ctx deps mode rr auth issue permit qr challenge proof request ticket nonce #i.
+    FreshBundleAccept(join,<profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>,request,ticket,nonce)@i
+    ==> (Ex #j #p #n.
+       BundleJoined(join,profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof)@j
+     & PreparedBundle(join,<profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>,request,ticket)@p
+     & AcceptanceNonce(join,request,ticket,nonce)@n & #j < #p & #p < #n & #n < #i)"
+
+lemma accepted_bundle_freezes_same_authorization_projection:
+  "All join profile scope ctx deps mode rr auth issue permit qr challenge proof request ticket nonce #i.
+    FreshBundleAccept(join,<profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>,request,ticket,nonce)@i
+    ==> (Ex commit. FrozenBundleProjection(ctx,auth,rr,permit,proof,deps,commit)@i & PendingReceipt(commit)@i)"
+
+lemma accepted_bundle_uses_unsuperseded_dependency:
+  "All join authority revision record #i. AuthorityAtBundleAccept(join,authority,revision,record)@i
+    ==> (Ex #p. Published(authority,revision,record)@p & #p < #i
+      & (All #s. Superseded(authority,revision,record)@s ==> not (#p < #s & #s < #i)))"
+
+lemma accepted_holder_claim_has_origin:
+  "All claim sig pub #i. AcceptedSignedClaim(claim,sig,pub)@i
+    ==> (Ex #s. HolderClaimOutput(claim,sig,pub)@s & #s < #i)"
+
+lemma initial_no_review_bundle_accept_exists:
+  exists-trace
+  "Ex j p s ctx id record a i g q x h req t n #f.
+    FreshBundleAccept(j,<p,s,ctx,<<p,s,id>,'initial',record>,'none','no_reviews',a,i,g,q,x,h>,req,t,n)@f"
+
+lemma successor_review_bundle_accept_exists:
+  exists-trace
+  "Ex j p s ctx id old new purpose v a i g q x h req t n #u #f.
+    Superseded(<p,s,id>,'initial',old)@u
+    & FreshBundleAccept(j,<p,s,ctx,<<p,s,id>,'updated',new>,<'required',purpose>,<'one_review',v>,a,i,g,q,x,h>,req,t,n)@f
+    & #u < #f"
+
+lemma revoked_authority_precludes_bundle_accept:
+  "All authority rev record join currentRev currentRecord #r #a.
+     Revoked(authority,rev,record)@r
+     & AuthorityAtBundleAccept(join,authority,currentRev,currentRecord)@a ==> not (#r < #a)"
+
+lemma unavailable_authority_precludes_bundle_accept:
+  "All authority rev record join currentRev currentRecord #u #a.
+     Unavailable(authority,rev,record)@u
+     & AuthorityAtBundleAccept(join,authority,currentRev,currentRecord)@a ==> not (#u < #a)"
+
+lemma prepared_then_published_then_new_bundle_accept_exists:
+  exists-trace
+  "Ex p s id old new j1 j2 ctx1 ctx2 mode1 rr1 a1 i1 g1 qr1 c1 h1
+      mode2 rr2 a2 i2 g2 qr2 c2 h2 req1 req2 t1 t2 nonce #b #u #f.
+     PreparedBundle(j1,<p,s,ctx1,<<p,s,id>,'initial',old>,mode1,rr1,a1,i1,g1,qr1,c1,h1>,req1,t1)@b
+     & Published(<p,s,id>,'updated',new)@u
+     & FreshBundleAccept(j2,<p,s,ctx2,<<p,s,id>,'updated',new>,mode2,rr2,a2,i2,g2,qr2,c2,h2>,req2,t2,nonce)@f
+     & not (ctx1 = ctx2) & #b < #u & #u < #f"
+
+end

@@ -503,6 +503,159 @@
       ]
     },
     {
+      "model_id": "PublicGuardBundleAcceptanceProjection",
+      "model_path": "formal/tamarin/public_guard_bundle_acceptance_projection.spthy",
+      "model_sha256": "b3e2ed990b039798eebd3abcafd43809f966bc39e0d076cc3a8887c87b6349f5",
+      "scope": "Imported public Guard packet, two public signature domains and one changing authoritative dependency per instance",
+      "lemmas": [
+        {
+          "id": "verified_wire_signature_has_origin",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 5,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accepted_bundle_has_exact_join_and_preparation",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 3,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accepted_bundle_freezes_same_authorization_projection",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 2,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accepted_bundle_uses_unsuperseded_dependency",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 18,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accepted_holder_claim_has_origin",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 15,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "initial_no_review_bundle_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 13,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "successor_review_bundle_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 15,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "revoked_authority_precludes_bundle_accept",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 16,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "unavailable_authority_precludes_bundle_accept",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 16,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        },
+        {
+          "id": "prepared_then_published_then_new_bundle_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 19,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-projection-cross-domain.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "PublicGuardBundleAcceptance",
+      "model_path": "formal/tamarin/public_guard_bundle_acceptance.spthy",
+      "model_sha256": "2be5a9e1eb32a1df3d7f9d956bef0ef2b6426d12a6501eaa2fcb14cb9f79a640",
+      "direct_tool_status": "PARTIAL",
+      "scope": "Public wire-signature and Guard linkage followed by public holder submission and one-dependency dynamic acceptance",
+      "trace_transfer": {
+        "status": "ESTABLISHED_BY_MANUAL_TRACE_TRANSFER",
+        "formulas": [
+          "accepted_bundle_has_exact_join_and_preparation",
+          "accepted_bundle_freezes_same_authorization_projection",
+          "accepted_bundle_uses_unsuperseded_dependency",
+          "accepted_holder_claim_has_origin",
+          "revoked_authority_precludes_bundle_accept",
+          "unavailable_authority_precludes_bundle_accept"
+        ],
+        "verified_wire_origin_via_passive_projection": true,
+        "evidence_paths": [
+          "evidence/g4/public-guard-bundle-acceptance.json",
+          "formal/tamarin/G4_ATTEMPTS.md"
+        ]
+      },
+      "lemmas": [
+        {
+          "id": "accepted_bundle_has_exact_join_and_preparation",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 3,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-linkage.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accepted_bundle_freezes_same_authorization_projection",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 2,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-linkage.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    {
       "model_id": "PublicGuardBundleLinkage",
       "model_path": "formal/tamarin/public_guard_bundle_linkage.spthy",
       "model_sha256": "c8b57a9f0b2e2a5a18532c6bfdbdffd4d19ed9c7bdeba058c106ec8883b9e3ea",
@@ -1243,7 +1396,7 @@
     {"id": "G7", "status": "PARTIAL"},
     {"id": "G8", "status": "PARTIAL"}
   ],
-  "reproduction": {"registered_checks": 81, "passed_checks": 81, "clean_checkout_commit": "ec7714f5eb5a287add2206c469c262a280757677", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json", "evidence/g8/clean-catalogue-64.json", "evidence/g8/clean-catalogue-64-sandbox-attempts.json", "evidence/g8/clean-catalogue-81.json"], "current_catalogue_checks": 89, "guard_bundle_clean_replay_evidence_paths": ["evidence/g8/public-guard-bundle-clean-replay.json"], "latest_clean_delta_passed": 7, "latest_clean_delta_commit": "7721ab854b430184c94ee0eb976a66a595a94d16", "historical_only_entries": 79, "latest_delta_evidence_paths": ["evidence/g8/clean-catalogue-delta-86.json"], "extension_batch_passed": 17, "extension_batch_evidence_paths": ["evidence/g8/catalogue-81-extension.json"], "g4_extension_passed": 5},
+  "reproduction": {"registered_checks": 81, "passed_checks": 81, "clean_checkout_commit": "ec7714f5eb5a287add2206c469c262a280757677", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json", "evidence/g8/clean-catalogue-64.json", "evidence/g8/clean-catalogue-64-sandbox-attempts.json", "evidence/g8/clean-catalogue-81.json"], "current_catalogue_checks": 92, "guard_bundle_clean_replay_evidence_paths": ["evidence/g8/public-guard-bundle-clean-replay.json"], "latest_clean_delta_passed": 7, "latest_clean_delta_commit": "7721ab854b430184c94ee0eb976a66a595a94d16", "historical_only_entries": 79, "latest_delta_evidence_paths": ["evidence/g8/clean-catalogue-delta-86.json"], "extension_batch_passed": 17, "extension_batch_evidence_paths": ["evidence/g8/catalogue-81-extension.json"], "g4_extension_passed": 5},
   "check_commit_comparison": {
     "model_path": "formal/tla/AcceptanceCheckCommit.tla",
     "model_sha256": "bb27ee53b4d8671978c3de743167acda1160b4b94f403bd169855146a5bbf5b6",

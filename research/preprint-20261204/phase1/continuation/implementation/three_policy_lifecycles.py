@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from shared_policy_positive import PROFILE, _accept, _current, _deps_match_current, _operation_row
 from acceptance_unknown_matrix import availability_fault, state
+from guard_bundle_edges import check_edge_sets
 
 from competition.core.trusted_state import prefix
 from competition.profiles.w_scenarios import register_ind_unit
@@ -42,6 +43,9 @@ def publish_policy_and_issue(run, seed, revision):
 def read_committed(run, operation, revision):
     frozen = _operation_row(run, operation_id(operation))
     deps = frozen["commit"]["value"]["checked_deps"]
+    refs, _ = check_edge_sets(operation, run.actors[PROFILE])
+    require(frozen["op"] == operation and frozen["guard"]["chain_refs"] == refs,
+            "FIXTURE_FROZEN_GUARD_BUNDLE")
     require(_deps_match_current(run, frozen["commit"]["value"]), "FIXTURE_DEPENDENCIES")
     policy = next(dep for dep in deps if dep["namespace"] == "POLICY")
     require((policy["key"], policy["revision"]) == (prefix(PROFILE), str(revision)),

@@ -656,3 +656,13 @@ python3.13 scripts/run_checks.py --case tamarin_public_guard_envelope_origin
 ```bash
 python scripts/run_checks.py --case tamarin_public_guard_bundle_linkage --case g7_guard_bundle_edges
 ```
+
+## G4 公开联接的动态接受
+
+使用固定 Tamarin 1.12.0 与 Maude 3.5.1。接受投影的十条引理应全部报告 `verified`。两个真实接受用例应逐字节匹配归档 JSON。完整整合运行与接受投影各有日志。[证据索引](evidence/g4/public-guard-bundle-acceptance.json)
+
+```bash
+python scripts/run_checks.py --case tamarin_public_guard_bundle_acceptance \
+  --case tamarin_public_guard_bundle_acceptance_integrated_linkage \
+  --case g7_guard_bundle_acceptance --case g7_three_policy_lifecycles
+```
