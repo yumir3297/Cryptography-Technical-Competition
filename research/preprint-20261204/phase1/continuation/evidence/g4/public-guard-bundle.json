@@ -1,0 +1,146 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "runs": {
+    "strict-integrated": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=60",
+        "--prove",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "public_guard_bundle.spthy"
+      ],
+      "outer_seconds": 120,
+      "wall_seconds": 120.58,
+      "exit_code": -15,
+      "model_sha256": "3aa1cf9fc59696284d0b88d3014f889136d7972d28f4bfd24f3196a6c49a491a",
+      "evidence_paths": [
+        "evidence/g4/public-guard-bundle-strict-integrated.raw.log.gz"
+      ],
+      "raw_log_sha256": "50a15e91e78eb209694233c6e9fb8ff11fe536d3636969af8bb39a6ab9506989",
+      "archived_log_sha256": "d721a9370a7ddb1d76d093efc15e12c63aa99ceb8c2fff23abce88896bda2ae5",
+      "verified_lemmas": []
+    },
+    "linkage-provenance": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=90",
+        "--stop-on-trace=DFS",
+        "--prove=prefix_references_were_checked",
+        "--prove=required_prefix_uses_checked_review",
+        "--prove=bundle_uses_same_prefix_and_checked_tail",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_bundle_linkage.spthy"
+      ],
+      "outer_seconds": 120,
+      "wall_seconds": 38.16,
+      "exit_code": 0,
+      "model_sha256": "c8b57a9f0b2e2a5a18532c6bfdbdffd4d19ed9c7bdeba058c106ec8883b9e3ea",
+      "evidence_paths": [
+        "evidence/g4/public-guard-bundle-linkage-provenance.raw.log.gz"
+      ],
+      "raw_log_sha256": "6c5154bd9980efbbfa19dd57c1e6e69904c7a15187a21a92ab659b421c017c39",
+      "archived_log_sha256": "676bcdd3a0b1a3b425a4266a604f5af8f182ee662ca17f2c135ac598876272e7",
+      "verified_lemmas": [
+        {
+          "id": "prefix_references_were_checked",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 10
+        },
+        {
+          "id": "required_prefix_uses_checked_review",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 3
+        },
+        {
+          "id": "bundle_uses_same_prefix_and_checked_tail",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 6
+        }
+      ]
+    },
+    "linkage-witnesses": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=90",
+        "--stop-on-trace=DFS",
+        "--prove=no_review_bundle_exists",
+        "--prove=required_review_bundle_exists",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_bundle_linkage.spthy"
+      ],
+      "outer_seconds": 110,
+      "wall_seconds": 51.57,
+      "exit_code": 0,
+      "model_sha256": "c8b57a9f0b2e2a5a18532c6bfdbdffd4d19ed9c7bdeba058c106ec8883b9e3ea",
+      "evidence_paths": [
+        "evidence/g4/public-guard-bundle-linkage-witnesses.raw.log.gz"
+      ],
+      "raw_log_sha256": "92940ac7b69a4fe53dcc61dc28c782cb7892eb7bfd44c9d3138fbb9e96e1ddde",
+      "archived_log_sha256": "30b33279356cc531a5ce56207b6e6319be0b6fb9941a893df8c99f17f6f128a4",
+      "verified_lemmas": [
+        {
+          "id": "no_review_bundle_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 17
+        },
+        {
+          "id": "required_review_bundle_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 19
+        }
+      ]
+    },
+    "linkage-initial": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=30",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_bundle_linkage.spthy"
+      ],
+      "wall_seconds": 30.07,
+      "exit_code": 1,
+      "model_sha256": "bd25bdfe5921bb09a7a578da45e6996a0988bd7c7b61ce1f826e29a5abc6f95a",
+      "evidence_paths": [
+        "evidence/g4/public-guard-bundle-linkage.raw.log.gz",
+        "evidence/g4/public-guard-bundle-linkage.spthy.gz"
+      ],
+      "raw_log_sha256": "30525eac81b6ccd7840315aaab85b2f34ec6f8425067e18615d66cbf9cef4e51",
+      "archived_log_sha256": "76f72f11953130c100374254824bd791626f4303b58c6c98a88fd773e5e0bae0",
+      "verified_lemmas": []
+    }
+  },
+  "same_join_rules_and_formulas_up_to_search_annotations": true,
+  "native_replay": {
+    "count": 2,
+    "byte_identical": true,
+    "sha256": "823c544b48407a12652adfc939566fd74462591eb2b7942b539ed428580d5926",
+    "evidence_paths": [
+      "evidence/g7/guard-bundle-edges.json"
+    ]
+  }
+}

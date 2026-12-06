@@ -1,0 +1,161 @@
+theory PublicGuardBundle
+begin
+
+builtins: signing, hashing
+
+/*
+ * Public signed-envelope projection composed with the structural checks in
+ * CommonGuard._verify. Guard inputs are selected from checked envelopes.
+ * Scope, context, expected dependencies and review policy are verifier inputs.
+ * An expected roster is fixed for each join. Body times are opaque metadata.
+ * Review coverage is instantiated for the zero- and one-purpose cases.
+ */
+
+rule WireTypes:
+  [ ] -->
+  [ !GuardType('V','Review'), !GuardType('U','Authorization'),
+    !GuardType('H','IssueRequest'), !GuardType('G','Permit'),
+    !GuardType('H','ChallengeRequest'), !GuardType('X','Challenge'),
+    !GuardType('H','CommitProof'),
+    !OtherBrokerType('H','StatusQuery'), !OtherBrokerType('X','Acceptance'),
+    !OtherBrokerType('X','Result') ]
+
+rule GenerateHonestKey:
+  [ Fr(~sk) ] --> [ !HonestKey(pk(~sk),~sk), Out(pk(~sk)) ]
+
+rule RegisterKey:
+  [ !HonestKey(pub,sk), In(<profile,scope,role,issuer,pub>) ] -->
+  [ !BrokerKey(profile,scope,role,issuer,sk),
+    !RegisteredKey(profile,scope,role,issuer,pub) ]
+
+rule BrokerSignsGuardType:
+  let pub = pk(sk)
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519',kind,issuer,
+             h(<'ZJJ-KEY-v1','Ed25519',pub>)>
+      binding = <hdr,<scope,content>>
+      ref = h(<'ZJJ-OBJ-v1',binding>)
+      sig = sign(<'ZJJ-SIG-v1',binding>,sk)
+  in [ !BrokerKey(profile,scope,role,issuer,sk), !GuardType(role,kind),
+       In(content) ]
+  --[ BrokerSigned(role,kind,pub,binding,ref,sig) ]->
+  [ Out(<binding,sig>) ]
+
+rule BrokerSignsOtherType:
+  let pub = pk(sk)
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519',kind,issuer,
+             h(<'ZJJ-KEY-v1','Ed25519',pub>)>
+      binding = <hdr,<scope,content>>
+      sig = sign(<'ZJJ-SIG-v1',binding>,sk)
+  in [ !BrokerKey(profile,scope,role,issuer,sk), !OtherBrokerType(role,kind),
+       In(content) ]
+  -->
+  [ Out(<binding,sig>) ]
+
+rule GuardVerifiesEnvelope:
+  let hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519',kind,issuer,
+             h(<'ZJJ-KEY-v1','Ed25519',pub>)>
+      binding = <hdr,<scope,content>>
+      ref = h(<'ZJJ-OBJ-v1',binding>)
+  in [ !RegisteredKey(profile,scope,role,issuer,pub), !GuardType(role,kind),
+       In(<binding,sig>) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',binding>,pub),true),
+      GuardChecked(role,kind,pub,binding,ref,sig),
+      CheckedReference(role,kind,ref) ]->
+  [ !CheckedEnvelope(profile,scope,role,kind,issuer,pub,content,ref) ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+/*
+ * Set encoding for the fixed arities used below:
+ * no_reviews and <one_review,ref> represent zero or one review reference.
+ * <refs,rr,auth> represents the review references plus the authorization;
+ * the two-member tail sets use distinct protected message kinds.
+ */
+rule SelectNoReview:
+  [ In(<profile,scope,ctx,deps>) ] -->
+  [ !ReviewInput(profile,scope,ctx,deps,'none','no_reviews') ]
+
+rule SelectRequiredReview:
+  [ In(<profile,scope,ctx,deps,purpose,v,pv,h,g,x>),
+    !CheckedEnvelope(profile,scope,'V','Review',v,pv,
+      <deps,<h,g,x>,'empty_refs',<ctx,purpose,'APPROVE'>,reviewMeta>,review) ]
+  --[ SelectedReview(profile,scope,ctx,deps,purpose,review) ]->
+  [ !RequiredReviewInput(profile,scope,ctx,deps,purpose,
+                         <'one_review',review>,<h,g,x>) ]
+
+rule UseNoReview:
+  [ !ReviewInput(profile,scope,ctx,deps,'none','no_reviews'),
+    In(<h,g,x>) ] -->
+  [ !ReviewGroup(profile,scope,ctx,deps,'none','no_reviews',<h,g,x>) ]
+
+rule UseRequiredReview:
+  [ !RequiredReviewInput(profile,scope,ctx,deps,purpose,rr,aud) ] -->
+  [ !ReviewGroup(profile,scope,ctx,deps,<'required',purpose>,rr,aud) ]
+
+rule JoinPrefix:
+  let ctx = <operation,action,principal,h,hkid,x,policy,basis>
+      hkid = h(<'ZJJ-KEY-v1','Ed25519',ph>)
+      roster = <u,pu,h,ph,g,pg,x,px>
+  in [ !ReviewGroup(profile,scope,ctx,deps,mode,rr,<h,g,x>),
+       !CheckedEnvelope(profile,scope,'U','Authorization',u,pu,
+         <deps,<h,g,x>,rr,<ctx,rr,'EXECUTE','APPROVE'>,authMeta>,auth),
+       !CheckedEnvelope(profile,scope,'H','IssueRequest',h,ph,
+         <deps,g,<'refs',rr,auth>,<ctx,rr,auth>,issueMeta>,issue),
+       !CheckedEnvelope(profile,scope,'G','Permit',g,pg,
+         <deps,<h,x>,<'refs',rr,auth>,<ctx,rr,auth,'1',expires>,<expires,permitMeta>>,permit),
+       !RegisteredKey(profile,scope,'X',x,px), Fr(~join) ]
+  --[ PrefixJoined(~join,profile,scope,ctx,deps,mode,rr,auth,issue,permit) ]->
+  [ CheckedPrefix(~join,profile,scope,ctx,deps,mode,rr,roster,auth,issue,permit) ]
+
+rule JoinTail:
+  let ctx = <operation,action,principal,h,hkid,x,policy,basis>
+      roster = <u,pu,h,ph,g,pg,x,px>
+  in [ CheckedPrefix(join,profile,scope,ctx,deps,mode,rr,roster,auth,issue,permit),
+       !CheckedEnvelope(profile,scope,'H','ChallengeRequest',h,ph,
+         <deps,x,permit,<'COMMIT',operation,permit,action,attempt>,requestMeta>,request),
+       !CheckedEnvelope(profile,scope,'X','Challenge',x,px,
+         <deps,h,<permit,request>,<'COMMIT',operation,permit,action,h,hkid,session,nonce,request>,
+          challengeMeta>,challenge),
+       !CheckedEnvelope(profile,scope,'H','CommitProof',h,ph,
+         <deps,x,<permit,challenge>,<ctx,permit,challenge,session,nonce,attempt>,proofMeta>,proof) ]
+  --[ BundleJoined(join,profile,scope,ctx,deps,mode,rr,auth,issue,permit,request,challenge,proof) ]->
+  [ ]
+
+lemma prefix_references_were_checked:
+  "All join profile scope ctx deps mode rr auth issue permit #i.
+    PrefixJoined(join,profile,scope,ctx,deps,mode,rr,auth,issue,permit)@i ==>
+      (Ex #u #h #g. CheckedReference('U','Authorization',auth)@u
+                  & CheckedReference('H','IssueRequest',issue)@h
+                  & CheckedReference('G','Permit',permit)@g
+                  & #u < #i & #h < #i & #g < #i)"
+
+lemma required_prefix_uses_checked_review:
+  "All join profile scope ctx deps purpose review auth issue permit #i.
+    PrefixJoined(join,profile,scope,ctx,deps,<'required',purpose>,<'one_review',review>,
+                 auth,issue,permit)@i ==>
+      (Ex #v #r. CheckedReference('V','Review',review)@v
+                & SelectedReview(profile,scope,ctx,deps,purpose,review)@r
+                & #v < #r & #r < #i)"
+
+lemma bundle_uses_same_prefix_and_checked_tail:
+  "All join profile scope ctx deps mode rr auth issue permit request challenge proof #i.
+    BundleJoined(join,profile,scope,ctx,deps,mode,rr,auth,issue,permit,request,challenge,proof)@i ==>
+      (Ex #p #q #x #h.
+         PrefixJoined(join,profile,scope,ctx,deps,mode,rr,auth,issue,permit)@p
+       & CheckedReference('H','ChallengeRequest',request)@q
+       & CheckedReference('X','Challenge',challenge)@x
+       & CheckedReference('H','CommitProof',proof)@h
+       & #p < #i & #q < #i & #x < #i & #h < #i)"
+
+lemma no_review_bundle_exists:
+  exists-trace
+  "Ex j p s ctx deps a i g q x h #t.
+    BundleJoined(j,p,s,ctx,deps,'none','no_reviews',a,i,g,q,x,h)@t"
+
+lemma required_review_bundle_exists:
+  exists-trace
+  "Ex j p s ctx deps purpose v a i g q x h #t.
+    BundleJoined(j,p,s,ctx,deps,<'required',purpose>,<'one_review',v>,a,i,g,q,x,h)@t"
+
+end

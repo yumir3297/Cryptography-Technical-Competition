@@ -503,6 +503,138 @@
       ]
     },
     {
+      "model_id": "PublicGuardBundleLinkage",
+      "model_path": "formal/tamarin/public_guard_bundle_linkage.spthy",
+      "model_sha256": "c8b57a9f0b2e2a5a18532c6bfdbdffd4d19ed9c7bdeba058c106ec8883b9e3ea",
+      "scope": "Structural join of previously checked public envelopes, with supplied context, dependency projection and zero or one required review purpose",
+      "lemmas": [
+        {
+          "id": "prefix_references_were_checked",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 10,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-linkage-provenance.raw.log.gz"
+          ]
+        },
+        {
+          "id": "required_prefix_uses_checked_review",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 3,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-linkage-provenance.raw.log.gz"
+          ]
+        },
+        {
+          "id": "bundle_uses_same_prefix_and_checked_tail",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 6,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-linkage-provenance.raw.log.gz"
+          ]
+        },
+        {
+          "id": "no_review_bundle_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 17,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-linkage-witnesses.raw.log.gz"
+          ]
+        },
+        {
+          "id": "required_review_bundle_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 19,
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-linkage-witnesses.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "PublicGuardBundle",
+      "model_path": "formal/tamarin/public_guard_bundle.spthy",
+      "model_sha256": "3aa1cf9fc59696284d0b88d3014f889136d7972d28f4bfd24f3196a6c49a491a",
+      "direct_tool_status": "INCONCLUSIVE",
+      "scope": "Public signature verification and structural bundle join; direct search reached its 120-second outer limit",
+      "trace_transfer": {
+        "status": "ESTABLISHED_BY_MANUAL_TRACE_TRANSFER",
+        "formulas": [
+          "prefix_references_were_checked",
+          "required_prefix_uses_checked_review",
+          "bundle_uses_same_prefix_and_checked_tail"
+        ],
+        "tool_origin_source": "PublicGuardEnvelopeOrigin",
+        "positive_branch_reachability": "CONSTRUCTIVE_MANUAL_WITNESS",
+        "evidence_paths": [
+          "formal/tamarin/G4_ATTEMPTS.md",
+          "evidence/g4/public-guard-envelope-origin.json",
+          "evidence/g4/public-guard-bundle.json"
+        ]
+      },
+      "lemmas": [
+        {
+          "id": "prefix_references_were_checked",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "Direct integrated run reached the 120-second outer limit with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-strict-integrated.raw.log.gz"
+          ]
+        },
+        {
+          "id": "required_prefix_uses_checked_review",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "Direct integrated run reached the 120-second outer limit with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-strict-integrated.raw.log.gz"
+          ]
+        },
+        {
+          "id": "bundle_uses_same_prefix_and_checked_tail",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "Direct integrated run reached the 120-second outer limit with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-strict-integrated.raw.log.gz"
+          ]
+        },
+        {
+          "id": "no_review_bundle_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "reason": "Direct integrated run reached the 120-second outer limit with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-strict-integrated.raw.log.gz"
+          ]
+        },
+        {
+          "id": "required_review_bundle_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "reason": "Direct integrated run reached the 120-second outer limit with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle.json",
+            "evidence/g4/public-guard-bundle-strict-integrated.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    {
       "model_id": "PublicGuardEnvelopeOrigin",
       "model_path": "formal/tamarin/public_guard_envelope_origin.spthy",
       "model_sha256": "6fb33de18a17d605cc72e434730671bdcce4c1094afcb3217ea778adf025c909",
@@ -1111,7 +1243,7 @@
     {"id": "G7", "status": "PARTIAL"},
     {"id": "G8", "status": "PARTIAL"}
   ],
-  "reproduction": {"registered_checks": 81, "passed_checks": 81, "clean_checkout_commit": "ec7714f5eb5a287add2206c469c262a280757677", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json", "evidence/g8/clean-catalogue-64.json", "evidence/g8/clean-catalogue-64-sandbox-attempts.json", "evidence/g8/clean-catalogue-81.json"], "current_catalogue_checks": 87, "latest_clean_delta_passed": 7, "latest_clean_delta_commit": "7721ab854b430184c94ee0eb976a66a595a94d16", "historical_only_entries": 79, "latest_delta_evidence_paths": ["evidence/g8/clean-catalogue-delta-86.json"], "extension_batch_passed": 17, "extension_batch_evidence_paths": ["evidence/g8/catalogue-81-extension.json"], "g4_extension_passed": 5},
+  "reproduction": {"registered_checks": 81, "passed_checks": 81, "clean_checkout_commit": "ec7714f5eb5a287add2206c469c262a280757677", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json", "evidence/g8/clean-catalogue-64.json", "evidence/g8/clean-catalogue-64-sandbox-attempts.json", "evidence/g8/clean-catalogue-81.json"], "current_catalogue_checks": 89, "latest_clean_delta_passed": 7, "latest_clean_delta_commit": "7721ab854b430184c94ee0eb976a66a595a94d16", "historical_only_entries": 79, "latest_delta_evidence_paths": ["evidence/g8/clean-catalogue-delta-86.json"], "extension_batch_passed": 17, "extension_batch_evidence_paths": ["evidence/g8/catalogue-81-extension.json"], "g4_extension_passed": 5},
   "check_commit_comparison": {
     "model_path": "formal/tla/AcceptanceCheckCommit.tla",
     "model_sha256": "bb27ee53b4d8671978c3de743167acda1160b4b94f403bd169855146a5bbf5b6",

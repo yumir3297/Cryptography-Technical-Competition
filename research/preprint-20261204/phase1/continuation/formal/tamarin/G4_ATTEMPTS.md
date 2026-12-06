@@ -218,3 +218,27 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 | `executor_challenge_can_be_checked` | 可达，7 步。X 的 Challenge 核验可达。 |
 
 投影把每个成功验签的实现步骤对应到单个核验事件。将规范 body 的 scope 之外内容编码为对应的符号项，保留同一受保护对象的结构相等。假设数字签名在符号签名等式下解释，登记键身份可信，规范字节与散列的理想化解释成立。真实签名调用仍需满足身份、权限、schema 和可信时钟的限制。该实验仅建立单报文签名来源和摘要身份。完整接受的多个报文之间的引用等式、各角色的审批意图和签发顺序仍需要整合证据。7 个真实正常接受的 46 个签名报文复跑字节级结果一致。[真实回归](../../evidence/g7/accepted-projection-matrix.json)
+
+## 公开 Guard 的精确联接与报文来源
+
+`PublicGuardBundle` 将公开验签事件与整包联接条件放入同一模型。逐报文验签保留原来源模型的角色、类型、密钥、签名域及受保护引用。零或一个复核用途按所给预期分支检查，目的为 `EXECUTE` 的 Authorization 及适用的 Review 必须是 `APPROVE`。IssueRequest 和 Permit 各自引用同一 Authorization 及复核集合。Permit 与 ChallengeRequest、Challenge、CommitProof 之间按真实线格式联接，检查操作、动作承诺、持有者密钥、attempt、session 和 nonce，并在六种必需报文与任选 Review 中对齐所给依赖和接收人。受保护时间等剩余字段继续参与引用承诺；时间、凭据、否决和依赖重算有各自的实现前提。[整合模型](public_guard_bundle.spthy) · [Guard 源码](../../../../../../competition/core/authorization.py#L55-L82)
+
+整合模型的严格 Tamarin 运行完成推导检查和来源饱和，在 120 秒外层预算收到 SIGTERM，尚无引理摘要。采用联接投影避开独立验签与联接的重复搜索。初版投影在 30 秒推导预算退出；后续版本仅为联接前提添加 `no_precomp` 搜索注记，并把推导检查预算扩展至 90 秒。
+
+### 联接投影结果的适用条件
+
+整合迹中的每个成功验签在同一步记录 `GuardChecked`、`CheckedReference` 并写入精确 `CheckedEnvelope`。删除新增的 `CheckedReference` 观察与联接规则后，保留验签观察的迹可限制为已验证的单报文来源模型。签署规则、登记、验签前提与限制均一致，联接规则也从未产生可使网络得知新报文的输出。因此，原签名来源引理适用于每个联接所用的验签结果。
+
+把整合验签映射为联接投影的 `ImportCheckedEnvelope`。保留同一登记主体、公钥、角色、类型、scope 与公开输入中的 body，重建相同的受保护引用。公钥及 body 作为网络可取得的值，均可供给投影的登记和导入规则。签名及验签条件可从投影删去，因为投影只用于上界覆盖整合模型的可达联接。投影保留局部检查与两次联接的先后和同一步观察，且两者的联接规则及引理在去除搜索注记后完全一致。投影验证的三条全迹公式由此经人工迹包含适用于整合模型的联接观察。[联接投影](public_guard_bundle_linkage.spthy) · [单报文来源记录](../../evidence/g4/public-guard-envelope-origin.json)
+
+| 公式 | 联接投影的严格工具结果 |
+| --- | --- |
+| `prefix_references_were_checked` | 10 步。Authorization、IssueRequest、Permit 的精确引用均对应先前核验。 |
+| `required_prefix_uses_checked_review` | 3 步。选定的 Review 先通过核验，再按同一上下文、依赖和用途中加入前缀。 |
+| `bundle_uses_same_prefix_and_checked_tail` | 6 步。完整联接保留同一前缀，ChallengeRequest、Challenge、CommitProof 的引用均对应较早核验。 |
+
+整合模型的正向路径也可手工构造。登记各角色的诚实键后，选定适用分支与共享上下文。必要时公开一份精确的 V Review，再顺次让 U 签署 Authorization、H 签署 IssueRequest、G 签署 Permit，按已知对象摘要组装后续三份报文。原样提交各签名信封，单报文验签记录供两次联接消费。该构造给出两条分支的人工可达性论证。它与投影的工具见证分别记录。全迹结论保证签发先于对应报文核验，从而先于联接；报文之间的签发先后和签发者内部审批语义仍需独立证明。
+
+对七个真实正常包独立复核所有受保护引用、payload 引用及 46 个签名，再对照真实 Guard 返回的 `chain_refs`。共核对 61 条边，其中三例零复核各 7 条，四例一份复核各 10 条。两次运行输出逐字节一致。[真实引用核对](../../evidence/g7/guard-bundle-edges.json) · [脚本](../../implementation/guard_bundle_edges.py)
+
+同一联接投影 SHA 的第二批严格运行专查两个存在见证，分别得到零复核 17 步、必需一份 Review 19 步的结果。投影允许从公共输入导入待联接材料，故见证的验签含义仍由整合迹构造及真实签名样本提供。五条投影引理均有原始工具摘要。[命令与日志索引](../../evidence/g4/public-guard-bundle.json)

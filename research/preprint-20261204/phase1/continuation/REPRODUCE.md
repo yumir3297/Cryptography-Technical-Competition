@@ -648,3 +648,11 @@ python scripts/run_checks.py --case g7_three_policy_lifecycles
 ```bash
 python3.13 scripts/run_checks.py --case tamarin_public_guard_envelope_origin
 ```
+
+## G4 公开 Guard 整包联接和真实引用
+
+使用固定 Tamarin 1.12.0 与 Maude 3.5.1，从 continuation 目录运行联接投影全迹检查和真实引用核对。整合模型的命令、超时记录及手工迁移前提见证据记录。[归档](evidence/g4/public-guard-bundle.json)
+
+```bash
+python scripts/run_checks.py --case tamarin_public_guard_bundle_linkage --case g7_guard_bundle_edges
+```
