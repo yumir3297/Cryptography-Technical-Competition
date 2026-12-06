@@ -1,0 +1,284 @@
+{
+  "clean_checkout_commit": "ec7714f5eb5a287add2206c469c262a280757677",
+  "catalog_sha256": "821919c712082634bf454cddd89f0f7155086d4a20bb64d96a66efef87d9011a",
+  "registered_checks": 81,
+  "batch_checks": 17,
+  "batch_passed": 17,
+  "checks": [
+    {
+      "id": "tamarin_g4_common_w_public_ingress",
+      "group": "G4",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:07.946048Z",
+      "end_utc": "2026-12-06T02:31:16.208640Z",
+      "require_matches": {
+        "(?m)^\\s*accept_freezes_the_checked_projection \\(all-traces\\): verified \\(2 steps\\)\\s*$": true,
+        "(?m)^\\s*accept_has_matching_prepared_request_and_holder_proof \\(all-traces\\): verified \\(6 steps\\)\\s*$": true,
+        "(?m)^\\s*accept_uses_published_unsuperseded_dependency \\(all-traces\\): verified \\(439 steps\\)\\s*$": true,
+        "(?m)^\\s*initial_accept_exists \\(exists-trace\\): verified \\(16 steps\\)\\s*$": true,
+        "(?m)^\\s*prepared_then_published_then_reissued_accept_exists \\(exists-trace\\): verified \\(23 steps\\)\\s*$": true,
+        "(?m)^\\s*revoke_after_prepare_exists \\(exists-trace\\): verified \\(8 steps\\)\\s*$": true,
+        "(?m)^\\s*revoked_does_not_create_acceptance \\(all-traces\\): verified \\(48 steps\\)\\s*$": true,
+        "(?m)^\\s*unavailable_after_prepare_exists \\(exists-trace\\): verified \\(8 steps\\)\\s*$": true,
+        "(?m)^\\s*unavailable_does_not_create_acceptance \\(all-traces\\): verified \\(48 steps\\)\\s*$": true,
+        "All wellformedness checks were successful": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "5277db66e2691fc06f3325c04822999cde6e4119dedfce1844a3731f63eb032b",
+      "stderr_sha256": "ff6901cf40c02eae78d46b03c8657705b9af7ae7a8eea866d51dddd69941cbd0"
+    },
+    {
+      "id": "tlc_medium_availability_safety",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:16.209230Z",
+      "end_utc": "2026-12-06T02:31:27.634571Z",
+      "require_matches": {
+        "(?m)^243572 states generated, 243572 distinct states found, 0 states left on queue\\.$": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 12": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "5edcd1a65a7d4acd0d81dd2ae6c196681b1119fd21a933f9c04b8049c7198e10",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_medium_availability_witness",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 12,
+      "expected_exit": 12,
+      "start_utc": "2026-12-06T02:31:27.635330Z",
+      "end_utc": "2026-12-06T02:31:42.188933Z",
+      "require_matches": {
+        "(?m)^State 1: <Initial predicate>": true,
+        "Error: Invariant NoJointWitness is violated": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "a7ee710c1da1039e7a64c1313f3fd47ce650419283d341c6af25e85af8935630",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_medium_availability_down",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 12,
+      "expected_exit": 12,
+      "start_utc": "2026-12-06T02:31:42.190022Z",
+      "end_utc": "2026-12-06T02:31:42.880816Z",
+      "require_matches": {
+        "(?m)^State 1: <Initial predicate>": true,
+        "Error: Invariant NoDownReady is violated": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "3eb47426eeab54e0304cbd989d99a0b4c5aece44d78b373615d0f95dc57b1757",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_medium_availability_recovery",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 12,
+      "expected_exit": 12,
+      "start_utc": "2026-12-06T02:31:42.883518Z",
+      "end_utc": "2026-12-06T02:31:43.631159Z",
+      "require_matches": {
+        "(?m)^State 1: <Initial predicate>": true,
+        "Error: Invariant NoRecoveredTicket is violated": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "7cc6754bc6330172317e583eb07b744721a5bcacfc255bbe86d9174549b5bd7a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_dependency_lifecycle_opa",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:43.632885Z",
+      "end_utc": "2026-12-06T02:31:44.380217Z",
+      "require_matches": {
+        "(?m)^4126 states generated, 1449 distinct states found, 0 states left on queue\\.$": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 14": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "774b19e5f3c3632ef2f92c51c84cbe98ebed1d747fe57855756c8464cf0ad73b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_dependency_lifecycle_opb",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:44.382076Z",
+      "end_utc": "2026-12-06T02:31:45.178638Z",
+      "require_matches": {
+        "(?m)^10191 states generated, 3717 distinct states found, 0 states left on queue\\.$": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 16": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "6ae3c69f7a54a6b3bd2cc6a32551773c5105fe7cb8c39c468fd8643705d7f5ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_dependency_lifecycle_opc",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:45.180474Z",
+      "end_utc": "2026-12-06T02:31:45.966470Z",
+      "require_matches": {
+        "(?m)^10191 states generated, 3717 distinct states found, 0 states left on queue\\.$": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 16": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "d5b4cebcc02bb5027ef1c5602631d8089f38ca3940619db63bc27e71278dc5a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_dependency_lifecycle_witness",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 12,
+      "expected_exit": 12,
+      "start_utc": "2026-12-06T02:31:45.967435Z",
+      "end_utc": "2026-12-06T02:31:46.812009Z",
+      "require_matches": {
+        "(?m)^State 1: <Initial predicate>": true,
+        "Error: Invariant NoJointWitness is violated": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "52f6ede1d3dba3574fb40741c97ab22108307f87436db02086897800e1e17dc8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_dependency_lifecycle_claimrecovery",
+      "group": "G5",
+      "status": "PASS",
+      "exit": 12,
+      "expected_exit": 12,
+      "start_utc": "2026-12-06T02:31:46.813492Z",
+      "end_utc": "2026-12-06T02:31:48.635588Z",
+      "require_matches": {
+        "(?m)^State 1: <Initial predicate>": true,
+        "Error: Invariant NoClaimRecoveryWitness is violated": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "d019c42c5ab68ff7de8de871484d6d3f5225239b8fd00e39159d24c9af5f9a7e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_dependency_commit_safety",
+      "group": "G6",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:48.637022Z",
+      "end_utc": "2026-12-06T02:31:49.324414Z",
+      "require_matches": {
+        "(?m)^435 states generated, 144 distinct states found, 0 states left on queue\\.$": true,
+        "Model checking completed\\. No error has been found": true,
+        "depth of the complete state graph search is 10": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "b0097ead515271bbf13ba2e13555413a19d0cde13e306c2fdebd7f8f1c7be52b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tlc_dependency_commit_witness",
+      "group": "G6",
+      "status": "PASS",
+      "exit": 12,
+      "expected_exit": 12,
+      "start_utc": "2026-12-06T02:31:49.327155Z",
+      "end_utc": "2026-12-06T02:31:50.008444Z",
+      "require_matches": {
+        "(?m)^State 1: <Initial predicate>": true,
+        "Error: Invariant NoHistoricalWitness is violated": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "a4fe84955d24d109adbefc43dc8539b021f09c86dea1761921db2e4ac2796747",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "discovery_namespace_trace",
+      "group": "G6",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:50.010206Z",
+      "end_utc": "2026-12-06T02:31:58.971907Z",
+      "require_matches": {},
+      "forbid_matches": {},
+      "stdout_sha256": "7007531cd475e2022f72073e81b1ee1556ccf820d4a2c167cc0b2a4d241efa37",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "discovery_audit_claim",
+      "group": "G6",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:31:58.972361Z",
+      "end_utc": "2026-12-06T02:32:06.732901Z",
+      "require_matches": {},
+      "forbid_matches": {},
+      "stdout_sha256": "4cc2c31cb062e70b7e208d7d8f5ee4194624d862a5caa0fff0a83f49eb1b8be1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g7_ap2_dispute_evidence",
+      "group": "G7",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:32:06.733379Z",
+      "end_utc": "2026-12-06T02:32:06.947308Z",
+      "require_matches": {},
+      "forbid_matches": {},
+      "stdout_sha256": "24a723bb9565bfce7e283ee169c3f3bc165683ad0ca86e3c22adea74ed674a65",
+      "stderr_sha256": "3416d9f31d607716638c96f979a6494842fc1a295b29b3e9b3bf75f328e04cc6"
+    },
+    {
+      "id": "g7_ap2_receipt_positive",
+      "group": "G7",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:32:06.947831Z",
+      "end_utc": "2026-12-06T02:32:07.208729Z",
+      "require_matches": {
+        "5 passed, 3 deselected": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "1b4a0e31881359a75d3a47ac6f090a485528c0adbd6a13199f5bac122813b200",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g7_ap2_receipt_missing_reference",
+      "group": "G7",
+      "status": "PASS",
+      "exit": 0,
+      "expected_exit": 0,
+      "start_utc": "2026-12-06T02:32:07.209227Z",
+      "end_utc": "2026-12-06T02:32:07.418387Z",
+      "require_matches": {
+        "1 passed": true,
+        "test_verify_receipt_not_found_in_store PASSED": true
+      },
+      "forbid_matches": {},
+      "stdout_sha256": "65a3ff156975f3cb76db5a4acad2363b0e07e9aeba49fefeccb8c5afacc00b10",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
