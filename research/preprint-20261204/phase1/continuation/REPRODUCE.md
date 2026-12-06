@@ -632,3 +632,11 @@ python3.13 scripts/run_checks.py \
 ```bash
 PYTHONPATH=. python research/preprint-20261204/phase1/continuation/exploration/signed_root_fixture.py --transport-compression
 ```
+
+## G7 三版本 IND 同账本回归
+
+从 continuation 目录使用配置好依赖的 Python 运行。预期结果与归档 JSON 字节一致。[预期输出](evidence/g7/three-policy-lifecycles.json)
+
+```bash
+python scripts/run_checks.py --case g7_three_policy_lifecycles
+```

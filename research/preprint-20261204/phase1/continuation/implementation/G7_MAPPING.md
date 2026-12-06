@@ -129,3 +129,11 @@ PAY、IND、MED 各在一份种子语料中执行正常接受与一次用新 tic
 三个 Profile 各先为原签名链准备票据。在独立临时账本中，由合法 E 测试密钥签署同一来源对象的第 2 个版本，经正常 C 签名发布入口写入。PAY 更新 ORDER 的签名来源，IND 与 MED 更新 EVIDENCE 及对应场景的来源引用，MED 的新动作还带新的记录引用。旧票据仍使用完整原链。为新来源版本重新派生时使用新操作和新签名链。
 
 PAY 和 IND 的旧链返回 `ASSESSMENT_MISMATCH`，MED 返回 `BINDING`，均回滚业务状态及 nonce。新链三组均实际接受。Basis 精确引用新的来源记录，冻结的 COMMIT 上下文认证该 Basis。每个账本只新增一条接受和一条 outbox，未产生领取或外部效果。此验证覆盖选定来源及配套发布，新旧版本保留原业务路线与用途，完整跨任务和跨范围矩阵仍需独立证据。[脚本](source_revision_acceptance.py) · [结果](../evidence/g7/source-revision-acceptance.json)
+
+## 同账本三版本生命周期回归
+
+在同一临时 IND CommonW 账本为三个不同 unit 和 task 正常签发，使用 C 的签名发布入口依次沿同一 POLICY key 推进版本 1、2、3。每次提交时核对全部 `checked_deps` 与当时当前行一致，并独立核对冻结 POLICY 的 key、版本。第一项在第二项的 EVIDENCE 行暂不可读时正常取得领取。第二项已取得签回执，故障期间授权审计返回原冻结对象，新领取返回 `STATE_UNAVAILABLE`，九张业务表和领取 nonce 的消费状态均不变。恢复 EVIDENCE 后完成首次领取。
+
+第三项在本地模拟 X 签署超时时完成提交，回执保持 PENDING。恢复实际签署后得到 SIGNED 回执并成功首次领取。最后对三个操作分别重新授权领取和审计，三个重试分别复用各自 attempt，三个历史 COMMIT 保持原值，三个 X 回执均验签并绑定对应冻结引用。三次独立运行的规范 JSON 字节一致，账本有三条提交、outbox 和 attempt，工具执行、查询、结算计数均为零。[脚本](three_policy_lifecycles.py) · [结果](../evidence/g7/three-policy-lifecycles.json)
+
+这是三版本模型见证的实现对应。模型的 POLICY 0–2 映射到实际版本 1–3，模型的共享 EVIDENCE 状态映射到本实验另一操作的特定源行不可读。真实步骤额外使用不同业务 unit、task、角色资格、可信时间、授权审计及签名回执。所测流程是串行调度，结论限于该 IND 账本和故障窗口。[模型见证](../formal/tla/README.md#三版本的联合生命周期见证)

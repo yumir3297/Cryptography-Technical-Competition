@@ -1251,6 +1251,18 @@
     }
   ],
   "implementation": {"cases": 37, "baseline_only": false, "skipped": 0, "baseline_exit_code": 0, "supplemental_boundary_cases": 19, "supplemental_exit_code": 0, "g7_additional_defensive_controls": 8, "g7_serialized_positive_samples": 20, "g7_normal_freeze_profiles": 3, "g7_independent_pay_modes": 3, "g7_independent_ind_routes": 2, "g7_independent_med_cases": 1, "new_matrix_cases": 6, "evidence_paths": ["evidence/baseline-unittest-summary.txt", "evidence/g7/pay-dependency-oracle.json", "evidence/g7/scene-dependency-oracle.json", "evidence/g7/accepted-projection-matrix.json", "evidence/g7/acceptance-unknown-matrix.json", "evidence/g7/acceptance-deny-matrix.json", "evidence/g7/policy-acceptance-concurrency-20.json", "evidence/g7/role-regrant-acceptance.json", "evidence/g7/source-revision-acceptance.json"], "g7_accepted_projection_controls": 7, "g7_accepted_projection_signed_messages": 46, "g7_acceptance_unknown_cases": 9, "g7_acceptance_deny_controls": 3, "g7_acceptance_known_veto_cases": 6, "g7_acceptance_known_veto_rejections": 12, "g7_controlled_policy_acceptance_schedules": 20, "g7_role_regrant_cases": 3, "g7_source_revision_cases": 3},
+  "three_policy_lifecycles": {
+    "status": "IMPLEMENTATION_TESTED",
+    "repeat_count": 3,
+    "output_identity": "BYTE_IDENTICAL",
+    "profile": "IND-DEMO-1",
+    "policy_revisions": [1, 2, 3],
+    "commits": 3,
+    "signed_historical_audits": 3,
+    "retries_reused_attempt": 3,
+    "scope": "One shared CommonW ledger, distinct genuine tasks and units, a transient EVIDENCE fault, and an injected X signing timeout",
+    "evidence_paths": ["evidence/g7/three-policy-lifecycles.json", "implementation/three_policy_lifecycles.py"]
+  },
   "root_transport_compression": {
     "status": "MEASURED_ON_FIXTURES",
     "sample_count": 21,
