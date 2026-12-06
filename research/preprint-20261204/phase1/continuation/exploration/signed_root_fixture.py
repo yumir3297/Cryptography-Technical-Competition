@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Compare offline research encodings against dependency sets from intact fixtures."""
 
+import argparse
+import gzip
 import json
 import tempfile
 from collections import Counter
@@ -89,7 +91,30 @@ def decisions(envelopes, keys, root_context, root_store, expected, current):
     return "ACCEPT"
 
 
-def run_case(label, profile, configuration):
+def gzip_size(value):
+    original = canonical(value)
+    packed = gzip.compress(original, compresslevel=9, mtime=0)
+    if gzip.decompress(packed) != original:
+        raise ValueError("Compressed transport did not restore the canonical bytes")
+    return len(packed)
+
+
+def transport_sizes(direct, compact, root):
+    root_bytes = gzip_size(root)
+    direct_messages = sum(gzip_size(message) for message in direct)
+    root_messages = sum(gzip_size(message) for message in compact)
+    return {
+        "direct_batch": gzip_size({"messages": direct, "roots": []}),
+        "root_batch_cold": gzip_size({"messages": compact, "roots": [root]}),
+        "root_batch_cached": gzip_size({"messages": compact, "roots": []}),
+        "direct_independent": direct_messages,
+        "root_independent_shared": root_messages + root_bytes,
+        "root_independent_separate": root_messages + len(compact) * root_bytes,
+        "root_independent_cached": root_messages,
+    }
+
+
+def run_case(label, profile, configuration, *, transport_compression=False):
     with tempfile.TemporaryDirectory(prefix="signed-root-fixture-") as directory:
         run = initialize(Path(directory), **configuration)
         try:
@@ -131,19 +156,25 @@ def run_case(label, profile, configuration):
             root_bytes = len(canonical(root))
             direct_bytes = sum(len(canonical(envelope)) for envelope in direct)
             reference_bytes = sum(len(canonical(envelope)) for envelope in compact)
-            return {
+            result = {
                 "case": label, "dependency_count": len(deps), "messages": n,
                 "distinct_signers": len(keys), "outcomes_direct_then_root": outcomes,
                 "direct_signed_bytes": direct_bytes, "root_reference_signed_bytes": reference_bytes,
                 "root_object_bytes": root_bytes, "root_cold_shared_bytes": reference_bytes + root_bytes,
                 "root_cold_separate_bytes": reference_bytes + n * root_bytes,
             }
+            if transport_compression:
+                result["gzip_bytes"] = transport_sizes(direct, compact, root)
+            return result
         finally:
             run.close()
 
 
 def main():
-    cases = [run_case(*case) for case in CASES]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--transport-compression", action="store_true")
+    args = parser.parse_args()
+    cases = [run_case(*case, transport_compression=args.transport_compression) for case in CASES]
     smaller = Counter()
     for case in cases:
         for mode in ("root_cold_shared_bytes", "root_cold_separate_bytes", "root_reference_signed_bytes"):

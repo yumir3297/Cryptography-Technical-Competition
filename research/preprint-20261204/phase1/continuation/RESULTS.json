@@ -1251,6 +1251,17 @@
     }
   ],
   "implementation": {"cases": 37, "baseline_only": false, "skipped": 0, "baseline_exit_code": 0, "supplemental_boundary_cases": 19, "supplemental_exit_code": 0, "g7_additional_defensive_controls": 8, "g7_serialized_positive_samples": 20, "g7_normal_freeze_profiles": 3, "g7_independent_pay_modes": 3, "g7_independent_ind_routes": 2, "g7_independent_med_cases": 1, "new_matrix_cases": 6, "evidence_paths": ["evidence/baseline-unittest-summary.txt", "evidence/g7/pay-dependency-oracle.json", "evidence/g7/scene-dependency-oracle.json", "evidence/g7/accepted-projection-matrix.json", "evidence/g7/acceptance-unknown-matrix.json", "evidence/g7/acceptance-deny-matrix.json", "evidence/g7/policy-acceptance-concurrency-20.json", "evidence/g7/role-regrant-acceptance.json", "evidence/g7/source-revision-acceptance.json"], "g7_accepted_projection_controls": 7, "g7_accepted_projection_signed_messages": 46, "g7_acceptance_unknown_cases": 9, "g7_acceptance_deny_controls": 3, "g7_acceptance_known_veto_cases": 6, "g7_acceptance_known_veto_rejections": 12, "g7_controlled_policy_acceptance_schedules": 20, "g7_role_regrant_cases": 3, "g7_source_revision_cases": 3},
+  "root_transport_compression": {
+    "status": "MEASURED_ON_FIXTURES",
+    "sample_count": 21,
+    "root_cold_batch_smaller_count": 21,
+    "root_independent_separate_smaller_count": 0,
+    "raw_cold_shared_bytes_saved_range": [9880, 17991],
+    "gzip_cold_batch_bytes_saved_range": [51, 126],
+    "gzip_cold_batch_percent_saved_range": [2.403, 4.837],
+    "scope": "Offline identical gzip framing over two research signature representations; original verification and root outage observations preserved",
+    "evidence_paths": ["evidence/g6/signed-root-transport-compression.json"]
+  },
   "external_comparison": [
     {"case": "AADP V17 and V18", "status": "NATIVE_CONTROLS_TESTED", "source_commit": "38acd847372067d74fbc9ae99b8cab3843778406", "native_tests_passed": 3, "scope": "Valid permit, V07 same-content repeat and status not configured; superseded-policy detection is unimplemented in the pinned recipient", "evidence_paths": ["implementation/EXTERNAL_SEMANTIC_MAP.md", "evidence/g7/external-onedoor-native.log"]},
     {"case": "AP2-02", "status": "NATIVE_AND_RECONSTRUCTED_POSITIVE_CONTROLS_TESTED", "source_commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43", "native_tests_passed": 4, "reconstructed_positive_tests_passed": 1, "scope": "Verified merchant Checkout JWT, exact checkout hash and payment transaction ID, distinct open-checkout reference, and both SDK holder bindings; the published case and deployment behavior remain unverified", "evidence_paths": ["implementation/EXTERNAL_SEMANTIC_MAP.md", "evidence/g7/external-ap2-native.log", "evidence/g7/external-ap2-checkout-positive.json"]},

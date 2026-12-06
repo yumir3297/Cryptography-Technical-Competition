@@ -1,0 +1,922 @@
+{
+  "python": "3.13.16",
+  "zlib": "1.2.12",
+  "experiment": "exploration/signed_root_fixture.py",
+  "script_sha256": "10733006bc7cff2f3d8d664b271f12136bb97a9c9b00ada93de80048b59e9b41",
+  "command": [
+    "python",
+    "exploration/signed_root_fixture.py",
+    "--transport-compression"
+  ],
+  "canonical_roundtrip": "BYTE_IDENTICAL_FOR_EACH_MEASURED_FRAME",
+  "compresslevel": 9,
+  "mtime": 0,
+  "case_count": 7,
+  "repeat_count": 3,
+  "sample_count": 21,
+  "raw_cold_shared_bytes_saved_range": [
+    9880,
+    17991
+  ],
+  "summary": {
+    "root_batch_cold": {
+      "baseline": "direct_batch",
+      "root_smaller": 21,
+      "bytes_saved_range": [
+        51,
+        126
+      ],
+      "percent_saved_range": [
+        2.403,
+        4.837
+      ]
+    },
+    "root_batch_cached": {
+      "baseline": "direct_batch",
+      "root_smaller": 21,
+      "bytes_saved_range": [
+        805,
+        1137
+      ],
+      "percent_saved_range": [
+        37.858,
+        43.58
+      ]
+    },
+    "root_independent_shared": {
+      "baseline": "direct_independent",
+      "root_smaller": 21,
+      "bytes_saved_range": [
+        3532,
+        6084
+      ],
+      "percent_saved_range": [
+        41.993,
+        51.153
+      ]
+    },
+    "root_independent_separate": {
+      "baseline": "direct_independent",
+      "root_smaller": 0,
+      "bytes_saved_range": [
+        -3095,
+        -2595
+      ],
+      "percent_saved_range": [
+        -31.007,
+        -25.564
+      ]
+    },
+    "root_independent_cached": {
+      "baseline": "direct_independent",
+      "root_smaller": 21,
+      "bytes_saved_range": [
+        4760,
+        7607
+      ],
+      "percent_saved_range": [
+        56.593,
+        63.957
+      ]
+    }
+  },
+  "runs": [
+    {
+      "case_count": 7,
+      "cases": [
+        {
+          "case": "pay-clear",
+          "dependency_count": 15,
+          "direct_signed_bytes": 17587,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2122,
+            "direct_independent": 8411,
+            "root_batch_cached": 1317,
+            "root_batch_cold": 2071,
+            "root_independent_cached": 3651,
+            "root_independent_separate": 11019,
+            "root_independent_shared": 4879
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 20917,
+          "root_cold_shared_bytes": 7707,
+          "root_object_bytes": 2642,
+          "root_reference_signed_bytes": 5065
+        },
+        {
+          "case": "pay-flag",
+          "dependency_count": 17,
+          "direct_signed_bytes": 22550,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2402,
+            "direct_independent": 10643,
+            "root_batch_cached": 1469,
+            "root_batch_cold": 2310,
+            "root_independent_cached": 4268,
+            "root_independent_separate": 13697,
+            "root_independent_shared": 5615
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 26435,
+          "root_cold_shared_bytes": 8837,
+          "root_object_bytes": 2933,
+          "root_reference_signed_bytes": 5904
+        },
+        {
+          "case": "pay-insufficient",
+          "dependency_count": 17,
+          "direct_signed_bytes": 22550,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2405,
+            "direct_independent": 10630,
+            "root_batch_cached": 1474,
+            "root_batch_cold": 2312,
+            "root_independent_cached": 4292,
+            "root_independent_separate": 13707,
+            "root_independent_shared": 5637
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 26435,
+          "root_cold_shared_bytes": 8837,
+          "root_object_bytes": 2933,
+          "root_reference_signed_bytes": 5904
+        },
+        {
+          "case": "ind-release",
+          "dependency_count": 18,
+          "direct_signed_bytes": 20971,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2281,
+            "direct_independent": 9178,
+            "root_batch_cached": 1324,
+            "root_batch_cold": 2205,
+            "root_independent_cached": 3667,
+            "root_independent_separate": 11815,
+            "root_independent_shared": 5025
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 24409,
+          "root_cold_shared_bytes": 8379,
+          "root_object_bytes": 3206,
+          "root_reference_signed_bytes": 5173
+        },
+        {
+          "case": "ind-quarantine",
+          "dependency_count": 18,
+          "direct_signed_bytes": 20971,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2284,
+            "direct_independent": 9186,
+            "root_batch_cached": 1331,
+            "root_batch_cold": 2209,
+            "root_independent_cached": 3673,
+            "root_independent_separate": 11815,
+            "root_independent_shared": 5030
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 24409,
+          "root_cold_shared_bytes": 8379,
+          "root_object_bytes": 3206,
+          "root_reference_signed_bytes": 5173
+        },
+        {
+          "case": "ind-inspect",
+          "dependency_count": 21,
+          "direct_signed_bytes": 27688,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2605,
+            "direct_independent": 11826,
+            "root_batch_cached": 1472,
+            "root_batch_cold": 2479,
+            "root_independent_cached": 4294,
+            "root_independent_separate": 14913,
+            "root_independent_shared": 5811
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 31699,
+          "root_cold_shared_bytes": 9697,
+          "root_object_bytes": 3667,
+          "root_reference_signed_bytes": 6030
+        },
+        {
+          "case": "med",
+          "dependency_count": 21,
+          "direct_signed_bytes": 27177,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2601,
+            "direct_independent": 11880,
+            "root_batch_cached": 1470,
+            "root_batch_cold": 2490,
+            "root_independent_cached": 4284,
+            "root_independent_separate": 14917,
+            "root_independent_shared": 5803
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 31125,
+          "root_cold_shared_bytes": 9561,
+          "root_object_bytes": 3594,
+          "root_reference_signed_bytes": 5967
+        }
+      ],
+      "passed": true,
+      "root_outage_differences": 7,
+      "root_smaller_counts": {
+        "root_cold_separate_bytes": 0,
+        "root_cold_shared_bytes": 7,
+        "root_reference_signed_bytes": 7
+      },
+      "same_result_comparisons": 21
+    },
+    {
+      "case_count": 7,
+      "cases": [
+        {
+          "case": "pay-clear",
+          "dependency_count": 15,
+          "direct_signed_bytes": 17587,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2129,
+            "direct_independent": 8444,
+            "root_batch_cached": 1323,
+            "root_batch_cold": 2076,
+            "root_independent_cached": 3647,
+            "root_independent_separate": 11039,
+            "root_independent_shared": 4879
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 20917,
+          "root_cold_shared_bytes": 7707,
+          "root_object_bytes": 2642,
+          "root_reference_signed_bytes": 5065
+        },
+        {
+          "case": "pay-flag",
+          "dependency_count": 17,
+          "direct_signed_bytes": 22550,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2405,
+            "direct_independent": 10624,
+            "root_batch_cached": 1469,
+            "root_batch_cold": 2308,
+            "root_independent_cached": 4278,
+            "root_independent_separate": 13686,
+            "root_independent_shared": 5622
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 26435,
+          "root_cold_shared_bytes": 8837,
+          "root_object_bytes": 2933,
+          "root_reference_signed_bytes": 5904
+        },
+        {
+          "case": "pay-insufficient",
+          "dependency_count": 17,
+          "direct_signed_bytes": 22550,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2411,
+            "direct_independent": 10652,
+            "root_batch_cached": 1468,
+            "root_batch_cold": 2315,
+            "root_independent_cached": 4282,
+            "root_independent_separate": 13697,
+            "root_independent_shared": 5627
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 26435,
+          "root_cold_shared_bytes": 8837,
+          "root_object_bytes": 2933,
+          "root_reference_signed_bytes": 5904
+        },
+        {
+          "case": "ind-release",
+          "dependency_count": 18,
+          "direct_signed_bytes": 20971,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2280,
+            "direct_independent": 9173,
+            "root_batch_cached": 1327,
+            "root_batch_cold": 2205,
+            "root_independent_cached": 3662,
+            "root_independent_separate": 11804,
+            "root_independent_shared": 5019
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 24409,
+          "root_cold_shared_bytes": 8379,
+          "root_object_bytes": 3206,
+          "root_reference_signed_bytes": 5173
+        },
+        {
+          "case": "ind-quarantine",
+          "dependency_count": 18,
+          "direct_signed_bytes": 20971,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2279,
+            "direct_independent": 9176,
+            "root_batch_cached": 1329,
+            "root_batch_cold": 2204,
+            "root_independent_cached": 3670,
+            "root_independent_separate": 11800,
+            "root_independent_shared": 5025
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 24409,
+          "root_cold_shared_bytes": 8379,
+          "root_object_bytes": 3206,
+          "root_reference_signed_bytes": 5173
+        },
+        {
+          "case": "ind-inspect",
+          "dependency_count": 21,
+          "direct_signed_bytes": 27688,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2606,
+            "direct_independent": 11834,
+            "root_batch_cached": 1480,
+            "root_batch_cold": 2487,
+            "root_independent_cached": 4303,
+            "root_independent_separate": 14929,
+            "root_independent_shared": 5821
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 31699,
+          "root_cold_shared_bytes": 9697,
+          "root_object_bytes": 3667,
+          "root_reference_signed_bytes": 6030
+        },
+        {
+          "case": "med",
+          "dependency_count": 21,
+          "direct_signed_bytes": 27177,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2603,
+            "direct_independent": 11869,
+            "root_batch_cached": 1476,
+            "root_batch_cold": 2494,
+            "root_independent_cached": 4294,
+            "root_independent_separate": 14941,
+            "root_independent_shared": 5815
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 31125,
+          "root_cold_shared_bytes": 9561,
+          "root_object_bytes": 3594,
+          "root_reference_signed_bytes": 5967
+        }
+      ],
+      "passed": true,
+      "root_outage_differences": 7,
+      "root_smaller_counts": {
+        "root_cold_separate_bytes": 0,
+        "root_cold_shared_bytes": 7,
+        "root_reference_signed_bytes": 7
+      },
+      "same_result_comparisons": 21
+    },
+    {
+      "case_count": 7,
+      "cases": [
+        {
+          "case": "pay-clear",
+          "dependency_count": 15,
+          "direct_signed_bytes": 17587,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2130,
+            "direct_independent": 8453,
+            "root_batch_cached": 1318,
+            "root_batch_cold": 2077,
+            "root_independent_cached": 3654,
+            "root_independent_separate": 11064,
+            "root_independent_shared": 4889
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 20917,
+          "root_cold_shared_bytes": 7707,
+          "root_object_bytes": 2642,
+          "root_reference_signed_bytes": 5065
+        },
+        {
+          "case": "pay-flag",
+          "dependency_count": 17,
+          "direct_signed_bytes": 22550,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2412,
+            "direct_independent": 10648,
+            "root_batch_cached": 1472,
+            "root_batch_cold": 2313,
+            "root_independent_cached": 4269,
+            "root_independent_separate": 13691,
+            "root_independent_shared": 5615
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 26435,
+          "root_cold_shared_bytes": 8837,
+          "root_object_bytes": 2933,
+          "root_reference_signed_bytes": 5904
+        },
+        {
+          "case": "pay-insufficient",
+          "dependency_count": 17,
+          "direct_signed_bytes": 22550,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2413,
+            "direct_independent": 10681,
+            "root_batch_cached": 1474,
+            "root_batch_cold": 2316,
+            "root_independent_cached": 4287,
+            "root_independent_separate": 13737,
+            "root_independent_shared": 5637
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 26435,
+          "root_cold_shared_bytes": 8837,
+          "root_object_bytes": 2933,
+          "root_reference_signed_bytes": 5904
+        },
+        {
+          "case": "ind-release",
+          "dependency_count": 18,
+          "direct_signed_bytes": 20971,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2278,
+            "direct_independent": 9157,
+            "root_batch_cached": 1329,
+            "root_batch_cold": 2201,
+            "root_independent_cached": 3669,
+            "root_independent_separate": 11781,
+            "root_independent_shared": 5021
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 24409,
+          "root_cold_shared_bytes": 8379,
+          "root_object_bytes": 3206,
+          "root_reference_signed_bytes": 5173
+        },
+        {
+          "case": "ind-quarantine",
+          "dependency_count": 18,
+          "direct_signed_bytes": 20971,
+          "distinct_signers": 4,
+          "gzip_bytes": {
+            "direct_batch": 2286,
+            "direct_independent": 9180,
+            "root_batch_cached": 1329,
+            "root_batch_cold": 2202,
+            "root_independent_cached": 3680,
+            "root_independent_separate": 11810,
+            "root_independent_shared": 5035
+          },
+          "messages": 6,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 24409,
+          "root_cold_shared_bytes": 8379,
+          "root_object_bytes": 3206,
+          "root_reference_signed_bytes": 5173
+        },
+        {
+          "case": "ind-inspect",
+          "dependency_count": 21,
+          "direct_signed_bytes": 27688,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2599,
+            "direct_independent": 11808,
+            "root_batch_cached": 1478,
+            "root_batch_cold": 2486,
+            "root_independent_cached": 4304,
+            "root_independent_separate": 14902,
+            "root_independent_shared": 5818
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 31699,
+          "root_cold_shared_bytes": 9697,
+          "root_object_bytes": 3667,
+          "root_reference_signed_bytes": 6030
+        },
+        {
+          "case": "med",
+          "dependency_count": 21,
+          "direct_signed_bytes": 27177,
+          "distinct_signers": 5,
+          "gzip_bytes": {
+            "direct_batch": 2609,
+            "direct_independent": 11894,
+            "root_batch_cached": 1472,
+            "root_batch_cold": 2498,
+            "root_independent_cached": 4287,
+            "root_independent_separate": 14948,
+            "root_independent_shared": 5810
+          },
+          "messages": 7,
+          "outcomes_direct_then_root": {
+            "current": [
+              "ACCEPT",
+              "ACCEPT"
+            ],
+            "role_unavailable": [
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            "role_updated": [
+              "REJECT",
+              "REJECT"
+            ],
+            "root_unavailable": [
+              "ACCEPT",
+              "UNKNOWN"
+            ]
+          },
+          "root_cold_separate_bytes": 31125,
+          "root_cold_shared_bytes": 9561,
+          "root_object_bytes": 3594,
+          "root_reference_signed_bytes": 5967
+        }
+      ],
+      "passed": true,
+      "root_outage_differences": 7,
+      "root_smaller_counts": {
+        "root_cold_separate_bytes": 0,
+        "root_cold_shared_bytes": 7,
+        "root_reference_signed_bytes": 7
+      },
+      "same_result_comparisons": 21
+    }
+  ]
+}

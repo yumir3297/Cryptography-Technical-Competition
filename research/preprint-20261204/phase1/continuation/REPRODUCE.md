@@ -624,3 +624,11 @@ python3.13 scripts/run_checks.py \
 ```
 
 同一记录还归档了原 `DependencyLifecycle.tla` 的 AB、AC、BC 两候选配置。将原模型及 `DependencyLifecyclePair*.cfg` 复制到临时目录，用记录中逐配置命令复跑。三项均预期退出 0，队列为零。
+
+## G6 等口径 gzip 传输对照
+
+从仓库根运行以下命令。原签名验证和权威状态对照须通过。以相同选项独立运行三次可复核样本分布。新鲜签名和引用使实际压缩长度存在少量变化。[三轮证据与工具版本](evidence/g6/signed-root-transport-compression.json)
+
+```bash
+PYTHONPATH=. python research/preprint-20261204/phase1/continuation/exploration/signed_root_fixture.py --transport-compression
+```
