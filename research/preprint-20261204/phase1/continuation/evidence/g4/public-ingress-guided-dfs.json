@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=240",
+    "--stop-on-trace=DFS",
+    "--lemma=no_review_public_submission_witness",
+    "--prove=no_review_public_submission_witness",
+    "--lemma=required_review_public_submission_witness",
+    "--prove=required_review_public_submission_witness",
+    "+RTS",
+    "-N2",
+    "-RTS",
+    "protected_chain_common_w_public_ingress_guided.spthy"
+  ],
+  "model_sha256": "f69dd843d70162cca72661462e3d82ca5a70ac4a2879225802f597cdf082fcb7",
+  "wall_seconds": 480.0,
+  "outer_timeout_seconds": 480,
+  "exit": -15,
+  "raw_sha256": "103dd9b1ddd3c835fc738a60bab5ac6d16d5825852962053c3212fbbb3b2dac4",
+  "status": "INCONCLUSIVE",
+  "model_path": "formal/tamarin/protected_chain_common_w_public_ingress_guided.spthy",
+  "termination": "SIGTERM at outer time limit",
+  "last_observed_phase": "Sources saturation completed",
+  "evidence_paths": [
+    "evidence/g4/public-ingress-guided-dfs.log.gz"
+  ]
+}

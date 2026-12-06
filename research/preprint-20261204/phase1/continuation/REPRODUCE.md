@@ -602,3 +602,5 @@ cmp "$observed" "$phase1/evidence/g7/external-ap2-dispute-evidence.json"
 跨组 GoalFloor 对照从仓库根目录运行 `python research/preprint-20261204/phase1/continuation/implementation/goal_floor_cross_group.py`。用研究解释器，预期退出 0，输出逐字节匹配归档，含一次模拟效果及两条已完成义务。[跨组实测](evidence/discovery/goal-floor-cross-group.json)
 
 在新 scratch 中复制 `formal/tamarin/acceptance_claim_origin_projection.spthy` 并使用已固定的 Tamarin 与 Maude。从该目录执行 `tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=45 --prove +RTS -N1 -RTS acceptance_claim_origin_projection.spthy`。预期良构检查通过，来源证明和可达见证分别为 4 步和 9 步。与原整合模型的迹映射见 G4 记录。[复验输出](evidence/g4/acceptance-claim-origin-projection.json)
+
+最终公开提交的双向迹迁移依赖此前私有模型的四条已验证公式以及公开签名来源投影。用固定模型摘要、原始引理输出与迹迁移记录复核。新增见证的 DFS 尝试使用 480 秒外层预算，运行命令与终止状态另有记录。[迹迁移](formal/tamarin/PUBLIC_INGRESS_TRACE_TRANSFER.md) · [新增见证尝试](evidence/g4/public-ingress-guided-dfs.json)

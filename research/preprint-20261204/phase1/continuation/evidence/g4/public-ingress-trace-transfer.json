@@ -1,0 +1,27 @@
+{
+  "method": "MANUAL_TRACE_TRANSFER",
+  "model_hashes": {
+    "protected_chain_common_w.spthy": "334fb59478f45b287a5c8fe324c83b41b078374158b5b7d5c5d0ad9da01fc16d",
+    "protected_chain_common_w_public_ingress.spthy": "753059260f283022a01b1c8ca332a9a4d4cde16d72dc82598e5f00164f4ca979",
+    "protected_chain_common_w_public_ingress_origin.spthy": "e81085ec75d45cd82684974056484cbcc9b184d88a6fa4668292b75e38e92ed9",
+    "protected_chain_common_w_public_ingress_guided.spthy": "f69dd843d70162cca72661462e3d82ca5a70ac4a2879225802f597cdf082fcb7"
+  },
+  "transferred_formulas": [
+    "no_review_fresh_accept_exists",
+    "required_review_fresh_accept_exists",
+    "fresh_accept_has_ordered_checked_objects",
+    "fresh_accept_has_prepared_holder_proof_and_freeze"
+  ],
+  "static_checks": [
+    "Only the final proof handoff differs between reference models",
+    "Observations preserve original premises, conclusions and formulas",
+    "Guided theory extends only the lemma list",
+    "Public model has exactly one Out and one In rule occurrence"
+  ],
+  "evidence_paths": [
+    "formal/tamarin/PUBLIC_INGRESS_TRACE_TRANSFER.md",
+    "evidence/g4/protected-chain-common-w-no-precomp.log",
+    "evidence/g4/acceptance-claim-origin-projection.json"
+  ],
+  "scope": "Final public submission with private upstream and fixed authority"
+}
