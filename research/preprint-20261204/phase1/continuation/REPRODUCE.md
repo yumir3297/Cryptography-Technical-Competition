@@ -612,3 +612,15 @@ cmp "$observed" "$phase1/evidence/g7/external-ap2-dispute-evidence.json"
 ```bash
 python3.13 scripts/run_checks.py --case tamarin_acceptance_claim_origin_shared_scope
 ```
+
+## G5 三版本联合生命周期
+
+设定固定的 `TLA_JAR`，使用 Java 21 运行两个用例。安全配置应穷尽 24 个状态并退出 0。见证配置应在第 24 个状态报告 `NoThreeRevisionLifecycle`，按预期退出 12。[运行记录](evidence/g5/dependency-lifecycle-three-revisions.json)
+
+```bash
+python3.13 scripts/run_checks.py \
+  --case tlc_dependency_lifecycle_three_revisions_safety \
+  --case tlc_dependency_lifecycle_three_revisions_witness
+```
+
+同一记录还归档了原 `DependencyLifecycle.tla` 的 AB、AC、BC 两候选配置。将原模型及 `DependencyLifecyclePair*.cfg` 复制到临时目录，用记录中逐配置命令复跑。三项均预期退出 0，队列为零。

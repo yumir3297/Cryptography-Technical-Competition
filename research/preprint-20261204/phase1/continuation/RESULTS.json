@@ -1121,6 +1121,12 @@
       "opB": 3717,
       "opC": 3717
     },
+    "exhaustive_pair_distinct_states": {
+      "AB": 720813,
+      "AC": 720813,
+      "BC": 1849289
+    },
+    "three_revision_schedule": {"status": "REACHABLE", "transitions": 23, "distinct_states_in_schedule": 24},
     "paired_witness_transitions": {
       "joint": 8,
       "claim_recovery": 11
@@ -1130,7 +1136,8 @@
     "projection_argument_path": "formal/tla/README.md",
     "evidence_paths": [
       "evidence/g5-dependency-lifecycle.json",
-      "evidence/g5-dependency-lifecycle-controls.log"
+      "evidence/g5-dependency-lifecycle-controls.log",
+      "evidence/g5/dependency-lifecycle-three-revisions.json"
     ],
     "limitations": [
       "No cross-operation business writes or resource contention",

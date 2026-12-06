@@ -1,0 +1,207 @@
+{
+  "tlc_version": "2.19",
+  "java_version": "21.0.12",
+  "runs": {
+    "Safety": {
+      "exit": 0,
+      "timeout_seconds": 25,
+      "elapsed_seconds": 1.01,
+      "argv": [
+        "java",
+        "-Xmx512m",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Safety",
+        "-config",
+        "DependencyLifecycleThreeRevisionsSafety.cfg",
+        "DependencyLifecycleThreeRevisions.tla"
+      ],
+      "input_hashes": {
+        "DependencyLifecycleThreeRevisions.tla": "306c44355fd672b0d77f695a989db3d28cec2afe652844c4eb3a1d92f226c073",
+        "DependencyLifecycleThreeRevisionsSafety.cfg": "819e2d73bc2f9c6ed338806f9ed5a95ccc7de0a823a02e2a280309edd58c5b57",
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008"
+      },
+      "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "raw_sha256": "bb9bf4d7a6c50dcfb6879b8fdaeb36d8c281517bd9e0f2c396c4829c8de73322",
+      "generated": 24,
+      "distinct": 24,
+      "queued": 0,
+      "status": "VERIFIED_BOUNDED",
+      "archive_sha256": "6e2eaf34f29b29ef6408f8cfe4716590a4adc3ba8c8f28f26098cdc28743a327",
+      "evidence_paths": [
+        "evidence/g5/dependency-lifecycle-three-revisions-safety.raw.log.gz"
+      ]
+    },
+    "Witness": {
+      "exit": 12,
+      "timeout_seconds": 25,
+      "elapsed_seconds": 0.73,
+      "argv": [
+        "java",
+        "-Xmx512m",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Witness",
+        "-config",
+        "DependencyLifecycleThreeRevisionsWitness.cfg",
+        "DependencyLifecycleThreeRevisions.tla"
+      ],
+      "input_hashes": {
+        "DependencyLifecycleThreeRevisions.tla": "306c44355fd672b0d77f695a989db3d28cec2afe652844c4eb3a1d92f226c073",
+        "DependencyLifecycleThreeRevisionsWitness.cfg": "b5f1daff37bf6d3aa9175c8d680900eb0dcda96af142cd1ea2f3be555e22422a",
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008"
+      },
+      "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "raw_sha256": "531b604a1683f864f59681b7821d2f11ef14c63a370c6515b3f6587552693177",
+      "generated": 24,
+      "distinct": 24,
+      "queued": 0,
+      "status": "REACHABLE",
+      "witness_transitions": 23,
+      "archive_sha256": "2ad9e19c9769b0e1f94afc8211bdbf60a70466574f35d38e64a437dfd8f9fa84",
+      "evidence_paths": [
+        "evidence/g5/dependency-lifecycle-three-revisions-witness.raw.log.gz"
+      ]
+    }
+  },
+  "pair_safety": {
+    "AB": {
+      "argv": [
+        "java",
+        "-Xmx3g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-AB",
+        "-config",
+        "DependencyLifecyclePairAB.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "input_hashes": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecyclePairAB.cfg": "8884276ac697e65824b13e294293ca209341c295565f65458ea24325a61d3da4"
+      },
+      "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "exit": 0,
+      "timeout_seconds": 90,
+      "timed_out": false,
+      "elapsed_seconds": 18.72,
+      "generated": 2863329,
+      "distinct": 720813,
+      "queued": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 26,
+      "evidence_paths": [
+        "evidence/g5/dependency-lifecycle-pair-ab.raw.log.gz"
+      ],
+      "raw_sha256": "492fa3b294af150a696b37d9f566b10d53da0cd802740a419967378cd15dcec1",
+      "archive_sha256": "c288a3dd68afdb1762fce3e12b7bb45214b927d9a54d900881589b65b9bddd84"
+    },
+    "AC": {
+      "argv": [
+        "java",
+        "-Xmx3g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-AC",
+        "-config",
+        "DependencyLifecyclePairAC.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "input_hashes": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecyclePairAC.cfg": "b98ff48e25187187a1f772361cece52e3430296be055476a4b85ec4b56024ec8"
+      },
+      "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "exit": 0,
+      "timeout_seconds": 90,
+      "timed_out": false,
+      "elapsed_seconds": 21.43,
+      "generated": 2863329,
+      "distinct": 720813,
+      "queued": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 26,
+      "evidence_paths": [
+        "evidence/g5/dependency-lifecycle-pair-ac.raw.log.gz"
+      ],
+      "raw_sha256": "72831cca1e5e670986defaff2a32412b1c55df5f644a1c4d57bbf933b162b773",
+      "archive_sha256": "2283e469aa904586e12cd0697b73b02afb79f0b250cef22b8517ac223b7fff37"
+    },
+    "BC": {
+      "argv": [
+        "java",
+        "-Xmx3g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "$TLA_JAR",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-BC",
+        "-config",
+        "DependencyLifecyclePairBC.cfg",
+        "DependencyLifecycle.tla"
+      ],
+      "input_hashes": {
+        "DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "DependencyLifecyclePairBC.cfg": "56720316656bc48a9bd435d74f4329865deaa7e66fe95285e30a59e9f3ead9ac"
+      },
+      "tla_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "exit": 0,
+      "timeout_seconds": 90,
+      "timed_out": false,
+      "elapsed_seconds": 53.34,
+      "generated": 7204982,
+      "distinct": 1849289,
+      "queued": 0,
+      "status": "VERIFIED_BOUNDED",
+      "depth": 28,
+      "evidence_paths": [
+        "evidence/g5/dependency-lifecycle-pair-bc.raw.log.gz"
+      ],
+      "raw_sha256": "fd881da53f084646112531433f71b7e2a1f48882f12a751dc0f5d18f78a377e5",
+      "archive_sha256": "a948fb6be87ff37693a69f22f28cb8dead25e21c46bda22f81c1adc1e7f44d33"
+    }
+  }
+}
