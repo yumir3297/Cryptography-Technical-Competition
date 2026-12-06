@@ -203,3 +203,18 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 从共享 scope 投影的来源证明及两批同 SHA 的私有结果，手工迁移十二条公式，含五条可达性公式及七条全轨迹公式。此结论限于私有上游签发、公开最终提交、单依赖及至多一次权威转换。[逐条迁移](PUBLIC_INGRESS_TRACE_TRANSFER.md#动态权威与公开最终提交)
 
 第二轮以严格模式把推导检查预算增至 240 秒并改用 DFS。推导检查与来源饱和均完成，后续搜索在 310 秒外层时限收到 SIGTERM，结束前无引理摘要。整合模型的直接来源证明保留 `INCONCLUSIVE`。[原始输出](../../evidence/g4/dynamic-public-scope-integrated-extended.raw.log.gz)
+
+## Guard 公开输入的单报文来源
+
+本实验验证 `CommonGuard.message` 所核验的单个信封。网络可以收到、保存和提交任意可推导消息。模型按受保护头部固定协议标识、版本、Profile、算法、类型、签发者和登记公钥标识。签名绑定受保护头与完整 body；模型单列 scope，其余规范 body 作为不透明项。摘要绑定相同头部和 body。签发规则允许任意可提供的 body 内容，使结论不依赖签发角色已执行上游业务规则。登记可重复使用诚实密钥，网络仍无法读取秘密密钥。没有限制网络时序的全局假设，唯一的全局限制要求验签等式成立。[模型](public_guard_envelope_origin.spthy)
+
+从实际 `CommonGuard._verify` 静态提取七组角色与类型，逐项与模型的 Guard 类型表核对。H 的 StatusQuery、X 的 Acceptance 和 Result 在签发侧单列，且未纳入 Guard 的七类对象检查。模型分别在新鲜登记密钥、允许复用密钥、允许配置内其余信封类型三种范围运行。最终严格运行的结果如下。[逐运行记录](../../evidence/g4/public-guard-envelope-origin.json)
+
+| 公式 | 工具判定 |
+| --- | --- |
+| `checked_envelope_has_exact_broker_origin` | 全迹，24 步。Guard 核验的对象、角色、类型、公钥、引用及签名均来自较早的同一签发事件。 |
+| `matching_guard_references_have_identical_protected_objects` | 全迹，2 步。自由散列模型下，相等引用标识相同受保护对象。 |
+| `holder_types_share_one_registered_key` | 可达，13 步。同一登记 H 密钥可有三种 Guard 类型的正向见证。 |
+| `executor_challenge_can_be_checked` | 可达，7 步。X 的 Challenge 核验可达。 |
+
+投影把每个成功验签的实现步骤对应到单个核验事件。将规范 body 的 scope 之外内容编码为对应的符号项，保留同一受保护对象的结构相等。假设数字签名在符号签名等式下解释，登记键身份可信，规范字节与散列的理想化解释成立。真实签名调用仍需满足身份、权限、schema 和可信时钟的限制。该实验仅建立单报文签名来源和摘要身份。完整接受的多个报文之间的引用等式、各角色的审批意图和签发顺序仍需要整合证据。7 个真实正常接受的 46 个签名报文复跑字节级结果一致。[真实回归](../../evidence/g7/accepted-projection-matrix.json)

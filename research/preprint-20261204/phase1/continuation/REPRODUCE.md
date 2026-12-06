@@ -640,3 +640,11 @@ PYTHONPATH=. python research/preprint-20261204/phase1/continuation/exploration/s
 ```bash
 python scripts/run_checks.py --case g7_three_policy_lifecycles
 ```
+
+## G4 Guard 公开报文来源
+
+用固定的 Tamarin 1.12.0 和 Maude 3.5.1 从 continuation 目录执行。预期取得两条全迹性质与两条存在见证。[模型及运行记录](evidence/g4/public-guard-envelope-origin.json)
+
+```bash
+python3.13 scripts/run_checks.py --case tamarin_public_guard_envelope_origin
+```

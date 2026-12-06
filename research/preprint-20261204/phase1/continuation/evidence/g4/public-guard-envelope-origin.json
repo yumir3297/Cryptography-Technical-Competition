@@ -1,0 +1,214 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "modeling_checks": {
+    "guard_role_types": [
+      [
+        "G",
+        "Permit"
+      ],
+      [
+        "H",
+        "ChallengeRequest"
+      ],
+      [
+        "H",
+        "CommitProof"
+      ],
+      [
+        "H",
+        "IssueRequest"
+      ],
+      [
+        "U",
+        "Authorization"
+      ],
+      [
+        "V",
+        "Review"
+      ],
+      [
+        "X",
+        "Challenge"
+      ]
+    ],
+    "other_wire_role_types": [
+      [
+        "H",
+        "StatusQuery"
+      ],
+      [
+        "X",
+        "Acceptance"
+      ],
+      [
+        "X",
+        "Result"
+      ]
+    ],
+    "source_commit": "57ce184544a5e4f721bf6c716ad99826da548012",
+    "source_files": [
+      "competition/core/authorization.py",
+      "competition/core/trusted_state.py",
+      "competition/support/schema.py",
+      "competition/support/wire.py"
+    ]
+  },
+  "runs": [
+    {
+      "label": "distinct-registration-keys",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_envelope_origin.spthy"
+      ],
+      "exit_code": 0,
+      "model_sha256": "81c31964d8aaf3c3a209ebb8364af137af026e65ca89ee554e50a74df02402f4",
+      "raw_log_sha256": "36f2ca6d6f6895c05287cdcacf8df4d7a41da8a3f861b6d0297975d3ef50aa68",
+      "archived_log_sha256": "e6c7cbf4603e6ef2adb1b8a4d92d19d4d792ab2fc361dcf107ba0762f4c1761b",
+      "evidence_paths": [
+        "evidence/g4/public-guard-envelope-distinct-registration-keys.raw.log.gz",
+        "evidence/g4/public-guard-envelope-distinct-registration-keys.spthy.gz"
+      ],
+      "lemmas": [
+        {
+          "id": "checked_envelope_has_exact_broker_origin",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 24
+        },
+        {
+          "id": "matching_guard_references_have_identical_protected_objects",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 2
+        },
+        {
+          "id": "holder_types_share_one_registered_key",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 12
+        },
+        {
+          "id": "executor_challenge_can_be_checked",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 6
+        }
+      ]
+    },
+    {
+      "label": "reusable-keys",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_envelope_origin.spthy"
+      ],
+      "exit_code": 0,
+      "model_sha256": "a5efd40fa22d833e175ee754080e7e0fcc3f2864a7158e3a58c259eb3277b520",
+      "raw_log_sha256": "0b1f27e4783a44aa138963444fc74116dea92be0e175837aa6ba136dba8a29d4",
+      "archived_log_sha256": "88eb6cdb51024ad5c5e3784fa2697577b9337ccea1db683a21026b1d8f6a305b",
+      "evidence_paths": [
+        "evidence/g4/public-guard-envelope-reusable-keys.raw.log.gz",
+        "evidence/g4/public-guard-envelope-reusable-keys.spthy.gz"
+      ],
+      "lemmas": [
+        {
+          "id": "checked_envelope_has_exact_broker_origin",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 24
+        },
+        {
+          "id": "matching_guard_references_have_identical_protected_objects",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 2
+        },
+        {
+          "id": "holder_types_share_one_registered_key",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 13
+        },
+        {
+          "id": "executor_challenge_can_be_checked",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 7
+        }
+      ]
+    },
+    {
+      "label": "all-configured-envelope-types",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_envelope_origin.spthy"
+      ],
+      "exit_code": 0,
+      "model_sha256": "6fb33de18a17d605cc72e434730671bdcce4c1094afcb3217ea778adf025c909",
+      "raw_log_sha256": "ab565a0cbfa17e9a5f05374001082e0f88e3e125f2c6fbe99e28e05b538f7c0c",
+      "archived_log_sha256": "c981ce4f7ad9f9aaeafdf1fec12f8503c20bbe5f45298ecd20b8b8d6bf1a19d1",
+      "evidence_paths": [
+        "evidence/g4/public-guard-envelope-all-configured-envelope-types.raw.log.gz"
+      ],
+      "lemmas": [
+        {
+          "id": "checked_envelope_has_exact_broker_origin",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 24
+        },
+        {
+          "id": "matching_guard_references_have_identical_protected_objects",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 2
+        },
+        {
+          "id": "holder_types_share_one_registered_key",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 13
+        },
+        {
+          "id": "executor_challenge_can_be_checked",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 7
+        }
+      ]
+    }
+  ],
+  "implementation_replay": {
+    "exit_code": 0,
+    "byte_identical": true,
+    "sha256": "d957f12907de8306dc320d1c8a520314df9ca3a01a037d2b49115c74fbdc9eaf",
+    "signed_messages": 46,
+    "case_count": 7,
+    "evidence_paths": [
+      "evidence/g7/accepted-projection-matrix.json"
+    ]
+  }
+}

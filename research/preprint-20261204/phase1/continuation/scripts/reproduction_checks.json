@@ -52,6 +52,39 @@
       "inputs": ["@portfolio@/evidence/smoke/false_assertion.spthy"]
     },
     {
+      "id": "tamarin_public_guard_envelope_origin",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_envelope_origin.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 30,
+      "expected_exit": 0,
+      "require": [
+        "checked_envelope_has_exact_broker_origin\\s+\\(all-traces\\):\\s+verified",
+        "matching_guard_references_have_identical_protected_objects\\s+\\(all-traces\\):\\s+verified",
+        "holder_types_share_one_registered_key\\s+\\(exists-trace\\):\\s+verified",
+        "executor_challenge_can_be_checked\\s+\\(exists-trace\\):\\s+verified"
+      ],
+      "forbid": [
+        "falsified|analysis incomplete|WARNING"
+      ],
+      "inputs": [
+        "@portfolio@/formal/tamarin/public_guard_envelope_origin.spthy"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/public_guard_envelope_origin.spthy"
+      ]
+    },
+    {
       "id": "tamarin_acceptance_claim_origin_shared_scope",
       "group": "G4",
       "argv": [

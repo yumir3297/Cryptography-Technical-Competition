@@ -1,0 +1,91 @@
+theory PublicGuardEnvelopeOrigin
+begin
+
+builtins: signing, hashing
+
+/*
+ * Single-envelope projection of CommonGuard.message on a public network.
+ * A broker can authenticate any modeled body for an allowed type. Caller
+ * approval and business checks are outside this projection.
+ * Scope represents the registered profile's body scope. The rest of the
+ * canonical body is opaque here. Enrollment can reuse an honest key.
+ */
+
+rule WireTypes:
+  [ ] -->
+  [ !GuardType('V','Review'), !GuardType('U','Authorization'),
+    !GuardType('H','IssueRequest'), !GuardType('G','Permit'),
+    !GuardType('H','ChallengeRequest'), !GuardType('X','Challenge'),
+    !GuardType('H','CommitProof'),
+    !OtherBrokerType('H','StatusQuery'), !OtherBrokerType('X','Acceptance'),
+    !OtherBrokerType('X','Result') ]
+
+rule GenerateHonestKey:
+  [ Fr(~sk) ] --> [ !HonestKey(pk(~sk),~sk), Out(pk(~sk)) ]
+
+rule RegisterKey:
+  [ !HonestKey(pub,sk), In(<profile,scope,role,issuer,pub>) ] -->
+  [ !BrokerKey(profile,scope,role,issuer,sk),
+    !RegisteredKey(profile,scope,role,issuer,pub) ]
+
+rule BrokerSignsGuardType:
+  let pub = pk(sk)
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519',kind,issuer,
+             h(<'ZJJ-KEY-v1','Ed25519',pub>)>
+      binding = <hdr,<scope,content>>
+      ref = h(<'ZJJ-OBJ-v1',binding>)
+      sig = sign(<'ZJJ-SIG-v1',binding>,sk)
+  in [ !BrokerKey(profile,scope,role,issuer,sk), !GuardType(role,kind),
+       In(content) ]
+  --[ BrokerSigned(role,kind,pub,binding,ref,sig) ]->
+  [ Out(<binding,sig>) ]
+
+rule BrokerSignsOtherType:
+  let pub = pk(sk)
+      hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519',kind,issuer,
+             h(<'ZJJ-KEY-v1','Ed25519',pub>)>
+      binding = <hdr,<scope,content>>
+      sig = sign(<'ZJJ-SIG-v1',binding>,sk)
+  in [ !BrokerKey(profile,scope,role,issuer,sk), !OtherBrokerType(role,kind),
+       In(content) ]
+  -->
+  [ Out(<binding,sig>) ]
+
+rule GuardVerifiesEnvelope:
+  let hdr = <'ZJJ-CORE-COMP-1','2.6',profile,'Ed25519',kind,issuer,
+             h(<'ZJJ-KEY-v1','Ed25519',pub>)>
+      binding = <hdr,<scope,content>>
+      ref = h(<'ZJJ-OBJ-v1',binding>)
+  in [ !RegisteredKey(profile,scope,role,issuer,pub), !GuardType(role,kind),
+       In(<binding,sig>) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',binding>,pub),true),
+      GuardChecked(role,kind,pub,binding,ref,sig) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma checked_envelope_has_exact_broker_origin:
+  "All role kind pub binding ref sig #i.
+     GuardChecked(role,kind,pub,binding,ref,sig)@i ==>
+       (Ex #j. BrokerSigned(role,kind,pub,binding,ref,sig)@j & #j < #i)"
+
+lemma matching_guard_references_have_identical_protected_objects:
+  "All role1 role2 kind1 kind2 pk1 pk2 b1 b2 ref sig1 sig2 #i #j.
+     GuardChecked(role1,kind1,pk1,b1,ref,sig1)@i
+     & GuardChecked(role2,kind2,pk2,b2,ref,sig2)@j ==> b1 = b2"
+
+lemma holder_types_share_one_registered_key:
+  exists-trace
+  "Ex pub b1 b2 b3 r1 r2 r3 s1 s2 s3 #i #j #k.
+     GuardChecked('H','IssueRequest',pub,b1,r1,s1)@i
+     & GuardChecked('H','ChallengeRequest',pub,b2,r2,s2)@j
+     & GuardChecked('H','CommitProof',pub,b3,r3,s3)@k
+     & #i < #j & #j < #k"
+
+lemma executor_challenge_can_be_checked:
+  exists-trace
+  "Ex pub binding ref sig #i.
+     GuardChecked('X','Challenge',pub,binding,ref,sig)@i"
+
+end
