@@ -1,0 +1,169 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "runs": {
+    "state": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=35",
+        "--stop-on-trace=DFS",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "paired_authority_state.spthy"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 22.98,
+      "model_sha256": "d4a492185bbf163004f754f281ce4f60085ebbd309aadb6648e66cef56e95350",
+      "raw_sha256": "135556ebcfaef55f41df1eff06d6ccf5b9c7fd26e0ac1ceaeeb30510fd7dfd75",
+      "archive_sha256": "4c1cd1d963554822a39eef14379fc9c1480dab7ddba905c10c7d589ac5f16797",
+      "evidence_paths": [
+        "evidence/g4/paired-authority-state.raw.log.gz"
+      ],
+      "verified_lemmas": [
+        {
+          "id": "accepted_pair_was_independently_initialized",
+          "quantifier": "all-traces",
+          "steps": 31,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "accepted_bundle_uses_unsuperseded_dependency",
+          "quantifier": "all-traces",
+          "steps": 1879,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "revoked_authority_precludes_bundle_accept",
+          "quantifier": "all-traces",
+          "steps": 396,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "unavailable_authority_precludes_bundle_accept",
+          "quantifier": "all-traces",
+          "steps": 396,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "initial_pair_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 6,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "prepared_then_policy_updated_only_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 10,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "prepared_then_role_updated_only_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 10,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "two_independent_publications_accept_exists",
+          "quantifier": "exists-trace",
+          "steps": 11,
+          "status": "PROVED_SYMBOLIC"
+        },
+        {
+          "id": "prepared_then_role_unavailable_and_policy_updates_exists",
+          "quantifier": "exists-trace",
+          "steps": 10,
+          "status": "PROVED_SYMBOLIC"
+        }
+      ]
+    },
+    "projection": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=85",
+        "--stop-on-trace=DFS",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_paired_authority_projection.spthy"
+      ],
+      "exit_code": -15,
+      "outer_seconds": 120,
+      "wall_seconds": 120.04,
+      "model_sha256": "4a3f0e8963f02efdb90323dfdf60aba2cf2d5c7a2509b809a229d3c275dc06ab",
+      "raw_sha256": "0497e8f2395b294b634784da0052f0289397d0e0e9075838fec838a099442423",
+      "archive_sha256": "40578a25ee402a00372abec0da1cb66f92836924324b03e615f3d70056e9fce7",
+      "evidence_paths": [
+        "evidence/g4/paired-authority-projection.raw.log.gz"
+      ],
+      "verified_lemmas": []
+    },
+    "projection-selected": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=85",
+        "--stop-on-trace=DFS",
+        "--prove=accepted_bundle_has_exact_join_and_preparation",
+        "--prove=accepted_bundle_freezes_same_authorization_projection",
+        "--prove=accepted_holder_claim_has_origin",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_paired_authority_projection.spthy"
+      ],
+      "exit_code": -15,
+      "outer_seconds": 90,
+      "wall_seconds": 90.02,
+      "model_sha256": "4a3f0e8963f02efdb90323dfdf60aba2cf2d5c7a2509b809a229d3c275dc06ab",
+      "raw_sha256": "0497e8f2395b294b634784da0052f0289397d0e0e9075838fec838a099442423",
+      "archive_sha256": "40578a25ee402a00372abec0da1cb66f92836924324b03e615f3d70056e9fce7",
+      "evidence_paths": [
+        "evidence/g4/paired-authority-projection-selected.raw.log.gz"
+      ],
+      "verified_lemmas": []
+    },
+    "integrated": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=85",
+        "--stop-on-trace=DFS",
+        "--prove=accepted_bundle_has_exact_join_and_preparation",
+        "--prove=accepted_bundle_freezes_same_authorization_projection",
+        "--prove=accepted_dependencies_equal_independently_initialized_pair",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_paired_authority.spthy"
+      ],
+      "exit_code": -15,
+      "outer_seconds": 120,
+      "wall_seconds": 120.03,
+      "model_sha256": "1e7f2064ee588e044e9946ab5d9a4dce0f9f2dab2f4a4dffd655ec389adfc9c7",
+      "raw_sha256": "486754f7da5c9ee7e5c60421a0149a1f5ae1ba7ee5929a29c5f039461fc65462",
+      "archive_sha256": "8fb2c79655113e6adfad8bcc5e92261c5bf3864eb8fa223f90b33d40a965b4b2",
+      "evidence_paths": [
+        "evidence/g4/paired-authority-integrated.raw.log.gz"
+      ],
+      "verified_lemmas": []
+    }
+  },
+  "integrated_and_public_projection_suffix_identical": true,
+  "state_projection_authority_transition_rules_identical": true,
+  "two_native_replays_byte_identical": true,
+  "native_output_sha256": "e89f62aa234deeee8f95a83a8f1f4a26fec8a2fff914ce6a230410e417f466b6",
+  "evidence_paths": [
+    "evidence/g7/paired-policy-role-acceptance.json"
+  ]
+}

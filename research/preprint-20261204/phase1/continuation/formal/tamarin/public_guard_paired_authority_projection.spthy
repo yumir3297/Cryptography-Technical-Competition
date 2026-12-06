@@ -1,0 +1,219 @@
+theory PublicGuardPairedAuthorityProjection
+begin
+
+builtins: signing, hashing
+
+/* Acceptance projection. Import a joined packet under an honest H key.
+ * The structural provenance of each packet is verified separately.
+ * Only the acceptance suffix determines whether it can be committed.
+ */
+rule GenerateHonestKey:
+  [ Fr(~sk) ] --> [ !HonestKey(pk(~sk),~sk), Out(pk(~sk)) ]
+
+rule RegisterKey:
+  [ !HonestKey(pub,sk), In(<profile,scope,role,issuer,pub>) ] -->
+  [ !BrokerKey(profile,scope,role,issuer,sk) ]
+
+/* Preserve public wire signatures and their distinct signing domain. */
+rule BrokerSignsWireDomain:
+  let sig = sign(<'ZJJ-SIG-v1',binding>,sk)
+  in [ !BrokerKey(profile,scope,role,issuer,sk), In(binding) ]
+  --[ WireSignatureOutput(binding,sig,pk(sk)) ]->
+  [ Out(<binding,sig>) ]
+
+rule ObserveWireVerification:
+  [ !HonestKey(pub,sk), In(<binding,sig>) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',binding>,pub),true),
+      VerifiedWireSignature(binding,sig,pub) ]->
+  [ ]
+
+rule ImportJoinedBundle:
+  let ctx = <operation,action,principal,holder,hkid,executor,policy,basis>
+      hkid = h(<'ZJJ-KEY-v1','Ed25519',pk(sk)>)
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+  in [ !BrokerKey(profile,scope,'H',holder,sk), In(packet), Fr(~join) ]
+  --[ BundleJoined(~join,profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof) ]->
+  [ !JoinedBundle(~join,packet,pk(sk)) ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma verified_wire_signature_has_origin:
+  "All binding sig pub #i. VerifiedWireSignature(binding,sig,pub)@i
+    ==> (Ex #s. WireSignatureOutput(binding,sig,pub)@s & #s < #i)"
+
+/* One trusted POLICY/ROLE pair per fresh modeled scope. Each member may
+ * change independently once. Publication resets the preparation slot;
+ * successful acceptance consumes the pair's current-state fact.
+ */
+rule InitializeAuthorityPair:
+  let policy = <'POLICY',~profile,~scope,~policyId>
+      role = <'ROLE',~profile,~scope,~roleId>
+  in [ Fr(~profile), Fr(~scope), Fr(~policyId), Fr(~roleId),
+       Fr(~policyRecord), Fr(~roleRecord) ]
+  --[ RequiredPair(~profile,~scope,policy,role),
+      Published(policy,'initial',~policyRecord), Published(role,'initial',~roleRecord) ]->
+  [ CurrentPair(<policy,'initial',~policyRecord,'active'>,
+                <role,'initial',~roleRecord,'active'>,'ready'),
+    Out(<policy,'initial',~policyRecord>), Out(<role,'initial',~roleRecord>) ]
+
+rule PublishPolicy:
+  [ CurrentPair(<authority,'initial',old,'active'>, peer,stage), Fr(~record) ]
+  --[ Superseded(authority,'initial',old), Published(authority,'updated',~record) ]->
+  [ CurrentPair(<authority,'updated',~record,'active'>, peer,'ready'),
+    Out(<authority,'updated',~record>) ]
+
+rule RevokePolicy:
+  [ CurrentPair(<authority,'initial',old,'active'>, peer,stage) ]
+  --[ Superseded(authority,'initial',old), Revoked(authority,'initial',old) ]->
+  [ CurrentPair(<authority,'updated',old,'revoked'>, peer,'ready') ]
+
+rule MakeUnavailablePolicy:
+  [ CurrentPair(<authority,'initial',old,'active'>, peer,stage) ]
+  --[ Superseded(authority,'initial',old), Unavailable(authority,'initial',old) ]->
+  [ CurrentPair(<authority,'updated',old,'unavailable'>, peer,'ready') ]
+
+rule PublishRole:
+  [ CurrentPair(peer, <authority,'initial',old,'active'>,stage), Fr(~record) ]
+  --[ Superseded(authority,'initial',old), Published(authority,'updated',~record) ]->
+  [ CurrentPair(peer, <authority,'updated',~record,'active'>,'ready'),
+    Out(<authority,'updated',~record>) ]
+
+rule RevokeRole:
+  [ CurrentPair(peer, <authority,'initial',old,'active'>,stage) ]
+  --[ Superseded(authority,'initial',old), Revoked(authority,'initial',old) ]->
+  [ CurrentPair(peer, <authority,'updated',old,'revoked'>,'ready') ]
+
+rule MakeUnavailableRole:
+  [ CurrentPair(peer, <authority,'initial',old,'active'>,stage) ]
+  --[ Superseded(authority,'initial',old), Unavailable(authority,'initial',old) ]->
+  [ CurrentPair(peer, <authority,'updated',old,'unavailable'>,'ready') ]
+
+rule PrepareBundle:
+  let policy = <'POLICY',profile,scope,policyId>
+      role = <'ROLE',profile,scope,roleId>
+      deps = <<policy,pRev,pRec>,<role,rRev,rRec>>
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+      request = h(<'COMP-APP-CALL-v1',packet>)
+  in [ !JoinedBundle(join,packet,holderPub)[no_precomp],
+       CurrentPair(<policy,pRev,pRec,'active'>,<role,rRev,rRec,'active'>,'ready')[no_precomp],
+       Fr(~ticket) ]
+  --[ PreparedBundle(join,packet,request,~ticket),
+      PreparedPair(join,policy,pRev,pRec,role,rRev,rRec) ]->
+  [ CurrentPair(<policy,pRev,pRec,'active'>,<role,rRev,rRec,'active'>,'prepared'),
+    BundleTicket(join,packet,holderPub,request,~ticket) ]
+
+rule ChallengeAccept:
+  let ctx = <operation,action,principal,holder,hkid,executor,policy,basis>
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+      claim = <profile,scope,operation,ticket,~nonce>
+  in [ BundleTicket(join,packet,holderPub,request,ticket)[no_precomp], Fr(~nonce) ]
+  --[ AcceptanceNonce(join,request,ticket,~nonce) ]->
+  [ HolderAcceptChallenge(profile,scope,holder,holderPub,claim),
+    OpenBundleAcceptance(join,packet,holderPub,request,ticket,~nonce) ]
+
+rule HolderSignsAccept:
+  let sig = sign(<'COMP-APP-ACCEPT-v1',claim>,sk)
+  in [ HolderAcceptChallenge(profile,scope,holder,pk(sk),claim),
+       !BrokerKey(profile,scope,'H',holder,sk) ]
+  --[ HolderClaimOutput(claim,sig,pk(sk)) ]->
+  [ Out(<claim,sig>) ]
+
+rule AcceptAndFreeze:
+  let ctx = <operation,action,principal,holder,hkid,executor,policyRef,basis>
+      policy = <'POLICY',profile,scope,policyId>
+      role = <'ROLE',profile,scope,roleId>
+      deps = <<policy,pRev,pRec>,<role,rRev,rRec>>
+      packet = <profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>
+      claim = <profile,scope,operation,ticket,nonce>
+      frozen = <ctx,auth,rr,permit,proof,deps>
+      commit = h(<'ZJJ-RECORD-v1','2.6',profile,'COMMIT',scope,frozen>)
+  in [ OpenBundleAcceptance(join,packet,holderPub,request,ticket,nonce)[no_precomp],
+       !JoinedBundle(join,packet,holderPub)[no_precomp],
+       In(<claim,sig>),
+       CurrentPair(<policy,pRev,pRec,'active'>,<role,rRev,rRec,'active'>,'prepared')[no_precomp] ]
+  --[ Eq(verify(sig,<'COMP-APP-ACCEPT-v1',claim>,holderPub),true),
+      AcceptedSignedClaim(claim,sig,holderPub),
+      FreshBundleAccept(join,packet,request,ticket,nonce),
+      FrozenBundleProjection(ctx,auth,rr,permit,proof,deps,commit),
+      AuthorityAtBundleAccept(join,policy,pRev,pRec),
+      AuthorityAtBundleAccept(join,role,rRev,rRec),
+      AcceptedPair(join,profile,scope,policy,pRev,pRec,role,rRev,rRec),
+      PendingReceipt(commit) ]->
+  [ ]
+
+lemma accepted_bundle_has_exact_join_and_preparation:
+  "All join profile scope ctx deps mode rr auth issue permit qr challenge proof request ticket nonce #i.
+    FreshBundleAccept(join,<profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>,request,ticket,nonce)@i
+    ==> (Ex #j #p #n.
+       BundleJoined(join,profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof)@j
+     & PreparedBundle(join,<profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>,request,ticket)@p
+     & AcceptanceNonce(join,request,ticket,nonce)@n & #j < #p & #p < #n & #n < #i)"
+
+lemma accepted_bundle_freezes_same_authorization_projection:
+  "All join profile scope ctx deps mode rr auth issue permit qr challenge proof request ticket nonce #i.
+    FreshBundleAccept(join,<profile,scope,ctx,deps,mode,rr,auth,issue,permit,qr,challenge,proof>,request,ticket,nonce)@i
+    ==> (Ex commit. FrozenBundleProjection(ctx,auth,rr,permit,proof,deps,commit)@i & PendingReceipt(commit)@i)"
+
+lemma accepted_bundle_uses_unsuperseded_dependency:
+  "All join authority revision record #i. AuthorityAtBundleAccept(join,authority,revision,record)@i
+    ==> (Ex #p. Published(authority,revision,record)@p & #p < #i
+      & (All #s. Superseded(authority,revision,record)@s ==> not (#p < #s & #s < #i)))"
+
+lemma accepted_holder_claim_has_origin:
+  "All claim sig pub #i. AcceptedSignedClaim(claim,sig,pub)@i
+    ==> (Ex #s. HolderClaimOutput(claim,sig,pub)@s & #s < #i)"
+
+lemma revoked_authority_precludes_bundle_accept:
+  "All authority rev record join currentRev currentRecord #r #a.
+     Revoked(authority,rev,record)@r
+     & AuthorityAtBundleAccept(join,authority,currentRev,currentRecord)@a ==> not (#r < #a)"
+
+lemma unavailable_authority_precludes_bundle_accept:
+  "All authority rev record join currentRev currentRecord #u #a.
+     Unavailable(authority,rev,record)@u
+     & AuthorityAtBundleAccept(join,authority,currentRev,currentRecord)@a ==> not (#u < #a)"
+
+
+lemma accepted_dependencies_equal_independently_initialized_pair:
+  "All j p s ctx pd pr pRef rd rr rRef mode reviews a i g q x h req t n #f.
+     FreshBundleAccept(j,<p,s,ctx,<<pd,pr,pRef>,<rd,rr,rRef>>,mode,reviews,a,i,g,q,x,h>,req,t,n)@f
+     ==> (Ex #k. RequiredPair(p,s,pd,rd)@k & #k < #f & not (pd = rd)
+         & AuthorityAtBundleAccept(j,pd,pr,pRef)@f
+         & AuthorityAtBundleAccept(j,rd,rr,rRef)@f)"
+
+lemma initial_pair_accept_exists:
+  exists-trace
+  "Ex j p s pd rd a b #i. AcceptedPair(j,p,s,pd,'initial',a,rd,'initial',b)@i"
+
+lemma prepared_then_policy_updated_only_accept_exists:
+  exists-trace
+  "Ex j k p s pd rd old new role #b #u #a.
+    PreparedPair(j,pd,'initial',old,rd,'initial',role)@b
+    & Published(pd,'updated',new)@u
+    & AcceptedPair(k,p,s,pd,'updated',new,rd,'initial',role)@a
+    & not (j = k) & #b < #u & #u < #a"
+
+lemma prepared_then_role_updated_only_accept_exists:
+  exists-trace
+  "Ex j k p s pd rd old new policy #b #u #a.
+    PreparedPair(j,pd,'initial',policy,rd,'initial',old)@b
+    & Published(rd,'updated',new)@u
+    & AcceptedPair(k,p,s,pd,'initial',policy,rd,'updated',new)@a
+    & not (j = k) & #b < #u & #u < #a"
+
+lemma two_independent_publications_accept_exists:
+  exists-trace
+  "Ex j p s pd rd policy role #l #r #a.
+    Published(pd,'updated',policy)@l & Published(rd,'updated',role)@r
+    & AcceptedPair(j,p,s,pd,'updated',policy,rd,'updated',role)@a
+    & #l < #r & #r < #a"
+
+lemma prepared_then_role_unavailable_and_policy_updates_exists:
+  exists-trace
+  "Ex j pd rd policy role next #b #u #p.
+    PreparedPair(j,pd,'initial',policy,rd,'initial',role)@b
+    & Unavailable(rd,'initial',role)@u & Published(pd,'updated',next)@p
+    & #b < #u & #u < #p"
+
+end

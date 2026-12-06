@@ -1,0 +1,125 @@
+theory PairedAuthorityState
+begin
+
+/* State projection. Accept omits the public holder proof. */
+/* One trusted POLICY/ROLE pair per fresh modeled scope. Each member may
+ * change independently once. Publication resets the preparation slot;
+ * successful acceptance consumes the pair's current-state fact.
+ */
+rule InitializeAuthorityPair:
+  let policy = <'POLICY',~profile,~scope,~policyId>
+      role = <'ROLE',~profile,~scope,~roleId>
+  in [ Fr(~profile), Fr(~scope), Fr(~policyId), Fr(~roleId),
+       Fr(~policyRecord), Fr(~roleRecord) ]
+  --[ RequiredPair(~profile,~scope,policy,role),
+      Published(policy,'initial',~policyRecord), Published(role,'initial',~roleRecord) ]->
+  [ CurrentPair(<policy,'initial',~policyRecord,'active'>,
+                <role,'initial',~roleRecord,'active'>,'ready'),
+    Out(<policy,'initial',~policyRecord>), Out(<role,'initial',~roleRecord>) ]
+
+rule PublishPolicy:
+  [ CurrentPair(<authority,'initial',old,'active'>, peer,stage), Fr(~record) ]
+  --[ Superseded(authority,'initial',old), Published(authority,'updated',~record) ]->
+  [ CurrentPair(<authority,'updated',~record,'active'>, peer,'ready'),
+    Out(<authority,'updated',~record>) ]
+
+rule RevokePolicy:
+  [ CurrentPair(<authority,'initial',old,'active'>, peer,stage) ]
+  --[ Superseded(authority,'initial',old), Revoked(authority,'initial',old) ]->
+  [ CurrentPair(<authority,'updated',old,'revoked'>, peer,'ready') ]
+
+rule MakeUnavailablePolicy:
+  [ CurrentPair(<authority,'initial',old,'active'>, peer,stage) ]
+  --[ Superseded(authority,'initial',old), Unavailable(authority,'initial',old) ]->
+  [ CurrentPair(<authority,'updated',old,'unavailable'>, peer,'ready') ]
+
+rule PublishRole:
+  [ CurrentPair(peer, <authority,'initial',old,'active'>,stage), Fr(~record) ]
+  --[ Superseded(authority,'initial',old), Published(authority,'updated',~record) ]->
+  [ CurrentPair(peer, <authority,'updated',~record,'active'>,'ready'),
+    Out(<authority,'updated',~record>) ]
+
+rule RevokeRole:
+  [ CurrentPair(peer, <authority,'initial',old,'active'>,stage) ]
+  --[ Superseded(authority,'initial',old), Revoked(authority,'initial',old) ]->
+  [ CurrentPair(peer, <authority,'updated',old,'revoked'>,'ready') ]
+
+rule MakeUnavailableRole:
+  [ CurrentPair(peer, <authority,'initial',old,'active'>,stage) ]
+  --[ Superseded(authority,'initial',old), Unavailable(authority,'initial',old) ]->
+  [ CurrentPair(peer, <authority,'updated',old,'unavailable'>,'ready') ]
+
+rule PreparePair:
+  let policy = <'POLICY',profile,scope,policyId>
+      role = <'ROLE',profile,scope,roleId>
+  in [ CurrentPair(<policy,pRev,pRec,'active'>,<role,rRev,rRec,'active'>,'ready'), Fr(~join) ]
+  --[ PreparedPair(~join,policy,pRev,pRec,role,rRev,rRec) ]->
+  [ CurrentPair(<policy,pRev,pRec,'active'>,<role,rRev,rRec,'active'>,'prepared'),
+    PairTicket(~join,policy,pRev,pRec,role,rRev,rRec) ]
+
+rule AcceptPair:
+  let policy = <'POLICY',profile,scope,policyId>
+      role = <'ROLE',profile,scope,roleId>
+  in [ CurrentPair(<policy,pRev,pRec,'active'>,<role,rRev,rRec,'active'>,'prepared'),
+       PairTicket(join,policy,pRev,pRec,role,rRev,rRec) ]
+  --[ AuthorityAtBundleAccept(join,policy,pRev,pRec),
+      AuthorityAtBundleAccept(join,role,rRev,rRec),
+      AcceptedPair(join,profile,scope,policy,pRev,pRec,role,rRev,rRec) ]->
+  [ ]
+
+lemma accepted_pair_was_independently_initialized:
+  "All j p s pd pr pRef rd rr rRef #f.
+     AcceptedPair(j,p,s,pd,pr,pRef,rd,rr,rRef)@f
+     ==> (Ex #k. RequiredPair(p,s,pd,rd)@k & #k < #f & not (pd = rd))"
+
+lemma accepted_bundle_uses_unsuperseded_dependency:
+  "All join authority revision record #i. AuthorityAtBundleAccept(join,authority,revision,record)@i
+    ==> (Ex #p. Published(authority,revision,record)@p & #p < #i
+      & (All #s. Superseded(authority,revision,record)@s ==> not (#p < #s & #s < #i)))"
+
+lemma revoked_authority_precludes_bundle_accept:
+  "All authority rev record join currentRev currentRecord #r #a.
+     Revoked(authority,rev,record)@r
+     & AuthorityAtBundleAccept(join,authority,currentRev,currentRecord)@a ==> not (#r < #a)"
+
+lemma unavailable_authority_precludes_bundle_accept:
+  "All authority rev record join currentRev currentRecord #u #a.
+     Unavailable(authority,rev,record)@u
+     & AuthorityAtBundleAccept(join,authority,currentRev,currentRecord)@a ==> not (#u < #a)"
+
+
+lemma initial_pair_accept_exists:
+  exists-trace
+  "Ex j p s pd rd a b #i. AcceptedPair(j,p,s,pd,'initial',a,rd,'initial',b)@i"
+
+lemma prepared_then_policy_updated_only_accept_exists:
+  exists-trace
+  "Ex j k p s pd rd old new role #b #u #a.
+    PreparedPair(j,pd,'initial',old,rd,'initial',role)@b
+    & Published(pd,'updated',new)@u
+    & AcceptedPair(k,p,s,pd,'updated',new,rd,'initial',role)@a
+    & not (j = k) & #b < #u & #u < #a"
+
+lemma prepared_then_role_updated_only_accept_exists:
+  exists-trace
+  "Ex j k p s pd rd old new policy #b #u #a.
+    PreparedPair(j,pd,'initial',policy,rd,'initial',old)@b
+    & Published(rd,'updated',new)@u
+    & AcceptedPair(k,p,s,pd,'initial',policy,rd,'updated',new)@a
+    & not (j = k) & #b < #u & #u < #a"
+
+lemma two_independent_publications_accept_exists:
+  exists-trace
+  "Ex j p s pd rd policy role #l #r #a.
+    Published(pd,'updated',policy)@l & Published(rd,'updated',role)@r
+    & AcceptedPair(j,p,s,pd,'updated',policy,rd,'updated',role)@a
+    & #l < #r & #r < #a"
+
+lemma prepared_then_role_unavailable_and_policy_updates_exists:
+  exists-trace
+  "Ex j pd rd policy role next #b #u #p.
+    PreparedPair(j,pd,'initial',policy,rd,'initial',role)@b
+    & Unavailable(rd,'initial',role)@u & Published(pd,'updated',next)@p
+    & #b < #u & #u < #p"
+
+end

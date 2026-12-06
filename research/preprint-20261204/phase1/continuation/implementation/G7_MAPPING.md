@@ -141,3 +141,7 @@ PAY 和 IND 的旧链返回 `ASSESSMENT_MISMATCH`，MED 返回 `BINDING`，均�
 ## 从同一 Guard 报文包到冻结 COMMIT
 
 七个正常样本先独立核对 46 个信封的签名及 61 条精确引用，再经真实准备和新接受核对同一请求摘要、最后一次 Guard 的 `chain_refs`、冻结报文、`checked_deps`、COMMIT 的选择性引用以及 X 签回执对 COMMIT 摘要的绑定。七组分别只产生一次提交与待领取 outbox，未调用工具。两次独立运行输出逐字节一致。另在同一 IND 账本的 POLICY 1、2、3 三个接受上，将每次冻结报文和最终 Guard 引用与实际申请作等值核对，原三版本结果逐字节一致。[七组线报文结果](../evidence/g7/guard-bundle-acceptance.json) · [三版本记录](../evidence/g7/three-policy-lifecycles.json)
+
+## POLICY 和 G ROLE 双发布
+
+两组正常回归从独立 IND 账本开始，分别由 C 先发布 POLICY 再发布 G ROLE，或先更新 ROLE 再发布 POLICY。每组以最终状态组装全签名链。真实接受后核对所有当前依赖及精确报文引用，独立检查两项身份、版本和权威引用，并执行签回执的授权历史审计。各自只有一次新提交与待领取 outbox。两个顺序分别重复，规范输出一致。[运行结果](../evidence/g7/paired-policy-role-acceptance.json)

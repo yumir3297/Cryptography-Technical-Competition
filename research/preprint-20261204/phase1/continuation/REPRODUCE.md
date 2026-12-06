@@ -666,3 +666,11 @@ python scripts/run_checks.py --case tamarin_public_guard_bundle_acceptance \
   --case tamarin_public_guard_bundle_acceptance_integrated_linkage \
   --case g7_guard_bundle_acceptance --case g7_three_policy_lifecycles
 ```
+
+## G4 双依赖状态和真实重签
+
+使用固定 Tamarin 1.12.0 与 Maude 3.5.1，从 continuation 目录运行双依赖状态投影及真实回归。模型应报告九条引理已验证，真实用例应匹配归档 JSON。[证据文件](evidence/g4/paired-authority.json)
+
+```bash
+python scripts/run_checks.py --case tamarin_paired_authority_state --case g7_paired_policy_role_acceptance
+```
