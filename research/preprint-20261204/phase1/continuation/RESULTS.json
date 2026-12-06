@@ -652,6 +652,76 @@
             "evidence/g4/public-guard-bundle-acceptance.json",
             "evidence/g4/public-guard-bundle-acceptance-integrated-linkage.raw.log.gz"
           ]
+        },
+        {
+          "id": "accepted_bundle_uses_unsuperseded_dependency",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "Outer timeout after 130 seconds with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-currentness.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accepted_holder_claim_has_origin",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "Outer timeout after 130 seconds with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-currentness.raw.log.gz"
+          ]
+        },
+        {
+          "id": "revoked_authority_precludes_bundle_accept",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "Outer timeout after 130 seconds with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-currentness.raw.log.gz"
+          ]
+        },
+        {
+          "id": "unavailable_authority_precludes_bundle_accept",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "Outer timeout after 130 seconds with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-currentness.raw.log.gz"
+          ]
+        },
+        {
+          "id": "initial_no_review_bundle_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "reason": "Outer timeout after 120 seconds with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-witnesses.raw.log.gz"
+          ]
+        },
+        {
+          "id": "successor_review_bundle_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "reason": "Outer timeout after 120 seconds with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-witnesses.raw.log.gz"
+          ]
+        },
+        {
+          "id": "prepared_then_published_then_new_bundle_accept_exists",
+          "quantifier": "exists-trace",
+          "status": "INCONCLUSIVE",
+          "reason": "Outer timeout after 120 seconds with no lemma summary",
+          "evidence_paths": [
+            "evidence/g4/public-guard-bundle-acceptance.json",
+            "evidence/g4/public-guard-bundle-acceptance-integrated-witnesses.raw.log.gz"
+          ]
         }
       ]
     },
@@ -1396,7 +1466,7 @@
     {"id": "G7", "status": "PARTIAL"},
     {"id": "G8", "status": "PARTIAL"}
   ],
-  "reproduction": {"registered_checks": 81, "passed_checks": 81, "clean_checkout_commit": "ec7714f5eb5a287add2206c469c262a280757677", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json", "evidence/g8/clean-catalogue-64.json", "evidence/g8/clean-catalogue-64-sandbox-attempts.json", "evidence/g8/clean-catalogue-81.json"], "current_catalogue_checks": 92, "guard_bundle_clean_replay_evidence_paths": ["evidence/g8/public-guard-bundle-clean-replay.json"], "latest_clean_delta_passed": 7, "latest_clean_delta_commit": "7721ab854b430184c94ee0eb976a66a595a94d16", "historical_only_entries": 79, "latest_delta_evidence_paths": ["evidence/g8/clean-catalogue-delta-86.json"], "extension_batch_passed": 17, "extension_batch_evidence_paths": ["evidence/g8/catalogue-81-extension.json"], "g4_extension_passed": 5},
+  "reproduction": {"registered_checks": 81, "passed_checks": 81, "clean_checkout_commit": "ec7714f5eb5a287add2206c469c262a280757677", "evidence_paths": ["evidence/g8/extended-catalogue-reproduction.json", "evidence/g8/clean-catalogue-54.json", "evidence/g8/g4-catalogue-extension.json", "evidence/g8/clean-catalogue-64.json", "evidence/g8/clean-catalogue-64-sandbox-attempts.json", "evidence/g8/clean-catalogue-81.json"], "current_catalogue_checks": 92, "guard_acceptance_clean_replay_evidence_paths": ["evidence/g8/public-guard-bundle-acceptance-clean.json"], "guard_bundle_clean_replay_evidence_paths": ["evidence/g8/public-guard-bundle-clean-replay.json"], "latest_clean_delta_passed": 7, "latest_clean_delta_commit": "7721ab854b430184c94ee0eb976a66a595a94d16", "historical_only_entries": 79, "latest_delta_evidence_paths": ["evidence/g8/clean-catalogue-delta-86.json"], "extension_batch_passed": 17, "extension_batch_evidence_paths": ["evidence/g8/catalogue-81-extension.json"], "g4_extension_passed": 5},
   "check_commit_comparison": {
     "model_path": "formal/tla/AcceptanceCheckCommit.tla",
     "model_sha256": "bb27ee53b4d8671978c3de743167acda1160b4b94f403bd169855146a5bbf5b6",

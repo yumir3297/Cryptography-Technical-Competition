@@ -294,6 +294,59 @@
           "steps": 2
         }
       ]
+    },
+    "integrated-currentness": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=80",
+        "--stop-on-trace=DFS",
+        "--prove=accepted_bundle_uses_unsuperseded_dependency",
+        "--prove=accepted_holder_claim_has_origin",
+        "--prove=revoked_authority_precludes_bundle_accept",
+        "--prove=unavailable_authority_precludes_bundle_accept",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "public_guard_bundle_acceptance.spthy"
+      ],
+      "exit_code": -15,
+      "outer_seconds": 130,
+      "wall_seconds": 130.05,
+      "model_sha256": "2be5a9e1eb32a1df3d7f9d956bef0ef2b6426d12a6501eaa2fcb14cb9f79a640",
+      "evidence_paths": [
+        "evidence/g4/public-guard-bundle-acceptance-integrated-currentness.raw.log.gz"
+      ],
+      "verified_lemmas": [],
+      "raw_sha256": "71c62ad64bcd88521e3c1ffa434cb31798f69de7c238050573a97375db470271",
+      "archive_sha256": "d1930828f8a2d595193b4677bf66930f9acc77de74a791f74beaca148e2d33eb"
+    },
+    "integrated-witnesses": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=80",
+        "--stop-on-trace=DFS",
+        "--prove=initial_no_review_bundle_accept_exists",
+        "--prove=successor_review_bundle_accept_exists",
+        "--prove=prepared_then_published_then_new_bundle_accept_exists",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "public_guard_bundle_acceptance.spthy"
+      ],
+      "exit_code": -15,
+      "outer_seconds": 120,
+      "wall_seconds": 120.04,
+      "model_sha256": "2be5a9e1eb32a1df3d7f9d956bef0ef2b6426d12a6501eaa2fcb14cb9f79a640",
+      "evidence_paths": [
+        "evidence/g4/public-guard-bundle-acceptance-integrated-witnesses.raw.log.gz"
+      ],
+      "verified_lemmas": [],
+      "raw_sha256": "71c62ad64bcd88521e3c1ffa434cb31798f69de7c238050573a97375db470271",
+      "archive_sha256": "d1930828f8a2d595193b4677bf66930f9acc77de74a791f74beaca148e2d33eb"
     }
   },
   "native_replay": {
