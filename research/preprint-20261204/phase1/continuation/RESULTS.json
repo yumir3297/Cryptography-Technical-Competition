@@ -1164,5 +1164,17 @@
       "evidence/discovery/current-namespace-trace.json"
     ]
   },
+  "goal_floor_discovery": {
+    "status": "CONDITIONAL_ACCOUNTING_RESULT",
+    "native_checks_passed": 13,
+    "scope": "Enforce mode; fixed single resource and applicable goals; successful sequential reservation and settlement of known obligations",
+    "limitations": [
+      "Capacity inequality only; no liveness or independent novelty verdict",
+      "No separate cross-group matching integration case in this run"
+    ],
+    "evidence_paths": [
+      "evidence/discovery/goal-floor-controls.log"
+    ]
+  },
   "open_issues": ["Complete symbolic source correspondence and S2–S5 proofs", "Complete atomic state model and trace coverage", "No same-boundary empirical M1/M2 equivalence or minimum-set result", "No full-matrix independent implementation oracle or external case replay"]
 }

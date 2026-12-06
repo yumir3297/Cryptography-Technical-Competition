@@ -596,3 +596,5 @@ PYTHONPATH="$AP2_CHECKOUT/code/sdk/python" "$AP2_PYTHON" \
   "$phase1/implementation/ap2_dispute_evidence.py" > "$observed"
 cmp "$observed" "$phase1/evidence/g7/external-ap2-dispute-evidence.json"
 ```
+
+从仓库根目录，用已安装比赛依赖的研究解释器运行 `python -m unittest -v competition.tests.test_goal_floor`。原生 13 项回归预期退出 0。[日志](evidence/discovery/goal-floor-controls.log) · [适用条件](STRUCTURAL_DISCOVERY.md#goalfloor-的顺序资源记账)
