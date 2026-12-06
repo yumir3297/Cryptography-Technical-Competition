@@ -1,0 +1,71 @@
+{
+  "verified_git_archive_commit": "0ce4423e7361800ca1387af9b989e246e5c603bd",
+  "catalogue_sha256": "d3b9c13e436bd76292e3e0e4ba18158689c99842aa58754e9c8747c455cfe90f",
+  "catalogue_entries": 89,
+  "selected_checks_passed": 2,
+  "manifest_entries_passed": 365,
+  "checks": [
+    {
+      "id": "g7_guard_bundle_edges",
+      "group": "G7",
+      "status": "PASS",
+      "exit": 0,
+      "input_hashes": {
+        "research/preprint-20261204/phase1/continuation/evidence/g7/guard-bundle-edges.json": "823c544b48407a12652adfc939566fd74462591eb2b7942b539ed428580d5926",
+        "research/preprint-20261204/phase1/continuation/implementation/accepted_projection_matrix.py": "7c78bcf06f3a9636279e1e3d601d584dc6eef396749e525d0c25466e188c0a8a",
+        "research/preprint-20261204/phase1/continuation/implementation/guard_bundle_edges.py": "eada1cc43fd945f73f19be9686acb0f3ddf78e52dc512b0643429532497b76d9"
+      },
+      "start_utc": "2026-12-06T04:11:59.129817Z",
+      "end_utc": "2026-12-06T04:12:12.829859Z",
+      "require_matches": {},
+      "forbid_matches": {},
+      "stdout_sha256": "823c544b48407a12652adfc939566fd74462591eb2b7942b539ed428580d5926",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv_template": [
+        "@python@",
+        "@portfolio@/implementation/guard_bundle_edges.py"
+      ],
+      "evidence_paths": [
+        "evidence/g7/guard-bundle-edges.json"
+      ]
+    },
+    {
+      "id": "tamarin_public_guard_bundle_linkage",
+      "group": "G4",
+      "status": "PASS",
+      "exit": 0,
+      "input_hashes": {
+        "research/preprint-20261204/phase1/continuation/formal/tamarin/public_guard_bundle_linkage.spthy": "c8b57a9f0b2e2a5a18532c6bfdbdffd4d19ed9c7bdeba058c106ec8883b9e3ea"
+      },
+      "start_utc": "2026-12-06T04:11:07.170783Z",
+      "end_utc": "2026-12-06T04:11:59.129281Z",
+      "require_matches": {
+        "bundle_uses_same_prefix_and_checked_tail\\s+\\(all-traces\\):\\s+verified": true,
+        "no_review_bundle_exists\\s+\\(exists-trace\\):\\s+verified": true,
+        "prefix_references_were_checked\\s+\\(all-traces\\):\\s+verified": true,
+        "required_prefix_uses_checked_review\\s+\\(all-traces\\):\\s+verified": true,
+        "required_review_bundle_exists\\s+\\(exists-trace\\):\\s+verified": true
+      },
+      "forbid_matches": {
+        "falsified|analysis incomplete|WARNING": false
+      },
+      "stdout_sha256": "c4a7070315c5e6f74ee91a0e041a381ebc48f4f15557540c569bcabe1dce3479",
+      "stderr_sha256": "93cb5957032e0a2676508e0d3ba68f44ff9dc76c7e93ed4552921c8ebe12abf7",
+      "argv_template": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=90",
+        "--stop-on-trace=DFS",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "public_guard_bundle_linkage.spthy"
+      ],
+      "evidence_paths": [
+        "evidence/g4/public-guard-bundle-clean-replay.raw.log.gz"
+      ]
+    }
+  ]
+}
