@@ -1,0 +1,112 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "argv": [
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=45",
+    "--stop-on-trace=DFS",
+    "--prove",
+    "+RTS",
+    "-N1",
+    "-RTS",
+    "acceptance_dependency_coverage.spthy"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 15.57,
+  "model_sha256": "688ad7f8974bb43ddea00ab84de001d7917802ebd2f9cb2ad5420cd5d7885298",
+  "raw_sha256": "1b7c4633af29b7f1c1ac4692c5f8d5b1d20d4ec49fb7bad86196486de67b35bb",
+  "archive_sha256": "37e1569ea856bfe7349c04c83051ecc751467cd7245a7e84baf62e841f6315ab",
+  "lemmas": [
+    {
+      "id": "acceptance_matches_independent_derivation",
+      "quantifier": "all-traces",
+      "steps": 22,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "acceptance_preserves_prepared_packet",
+      "quantifier": "all-traces",
+      "steps": 4,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "accepted_pay_purpose_follows_risk",
+      "quantifier": "all-traces",
+      "steps": 136,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "accepted_scene_purpose_follows_route",
+      "quantifier": "all-traces",
+      "steps": 581,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "pay_clear_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 12,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "pay_flag_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 13,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "pay_insufficient_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 13,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "ind_release_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 12,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "ind_quarantine_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 12,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "ind_inspect_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 13,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "med_order_a_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 13,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "med_order_b_accept_exists",
+      "quantifier": "exists-trace",
+      "steps": 13,
+      "status": "PROVED_SYMBOLIC"
+    }
+  ],
+  "accepted_matrix_replay": {
+    "byte_identical": true,
+    "sha256": "d957f12907de8306dc320d1c8a520314df9ca3a01a037d2b49115c74fbdc9eaf",
+    "cases": 7
+  },
+  "pay_source_adapter_control": {
+    "exit_code": 0,
+    "initial_bad_selector_exit_code": 1
+  },
+  "evidence_paths": [
+    "evidence/g4/acceptance-dependency-coverage.raw.log.gz",
+    "evidence/g7/accepted-projection-matrix.json",
+    "evidence/g4/acceptance-dependency-source-control.log.gz",
+    "evidence/g4/acceptance-dependency-source-control-invalid-selector.log.gz"
+  ]
+}

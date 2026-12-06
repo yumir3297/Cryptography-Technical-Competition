@@ -674,3 +674,11 @@ python scripts/run_checks.py --case tamarin_public_guard_bundle_acceptance \
 ```bash
 python scripts/run_checks.py --case tamarin_paired_authority_state --case g7_paired_policy_role_acceptance
 ```
+
+## S3 独立依赖覆盖
+
+用固定 Tamarin 1.12.0 和 Maude 3.5.1 运行接受模型。预期四条全轨迹引理和八个正常见证通过。真实接受矩阵的规范化输出应与归档结果逐字节一致。
+
+```bash
+python scripts/run_checks.py --case tamarin_acceptance_dependency_coverage --case g7_accepted_projection_matrix
+```

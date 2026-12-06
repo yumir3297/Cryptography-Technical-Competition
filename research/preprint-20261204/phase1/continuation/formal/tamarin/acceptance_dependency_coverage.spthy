@@ -1,0 +1,181 @@
+theory AcceptanceDependencyCoverage
+begin
+
+builtins: hashing, signing
+
+/*
+ * Acceptance projection for eligible authenticated PAY and scene snapshots.
+ * Each opaque component represents a canonical set of authenticated rows.
+ * Eligibility, source closure and PAY risk evaluation are upstream inputs.
+ * The declared packet enters independently of the trusted rule.
+ */
+
+rule SeedPay:
+  [ In(<risk,source>), Fr(~op), Fr(~business), Fr(~holderSource),
+    Fr(~otherActors), Fr(~reviewer), Fr(~sk) ]
+  --[ EligiblePayRisk(risk) ]->
+  [ PayInputs(~op,risk,~business,~holderSource,~otherActors,~reviewer,source),
+    !HolderKey(~op,~sk), Out(<~op,pk(~sk)>) ]
+
+restriction EligiblePayRisks:
+  "All risk #i. EligiblePayRisk(risk)@i ==>
+    (risk = 'CLEAR' | risk = 'FLAG' | risk = 'INSUFFICIENT')"
+
+rule SeedScene:
+  [ In(<profile,route>), Fr(~op), Fr(~business), Fr(~actors), Fr(~reviewer), Fr(~sk) ]
+  --[ EligibleSceneRoute(profile,route) ]->
+  [ SceneInputs(profile,~op,route,~business,~actors,~reviewer),
+    !HolderKey(~op,~sk), Out(<~op,pk(~sk)>) ]
+
+restriction EligibleSceneRoutes:
+  "All profile route #i. EligibleSceneRoute(profile,route)@i ==>
+    ((profile = 'IND-DEMO-1' & (route = 'RELEASE' | route = 'QUARANTINE' | route = 'INSPECT'))
+    | (profile = 'MED-DEMO-1' & (route = 'DEMO-ORDER-A' | route = 'DEMO-ORDER-B')))"
+
+rule PayReviewTable:
+  [] -->
+  [ !PayReview('CLEAR','NONE'), !PayReview('FLAG','ANOMALY'),
+    !PayReview('INSUFFICIENT','LOW_EVIDENCE') ]
+
+rule DerivePayClear:
+  let basis = <business,holderSource,source>
+      deps = <business,holderSource,otherActors,source>
+  in [ PayInputs(op,'CLEAR',business,holderSource,otherActors,reviewer,source) ]
+  --[ IndependentlyDerived('PAY-1',op,'CLEAR',basis,deps,'NONE') ]->
+  [ Expected('PAY-1',op,'CLEAR',basis,deps,'NONE'),
+    Out(<basis,deps,'NONE'>) ]
+
+rule DerivePayReviewed:
+  let basis = <business,holderSource,source>
+      deps = <business,holderSource,otherActors,reviewer,source>
+  in [ PayInputs(op,risk,business,holderSource,otherActors,reviewer,source),
+       !PayReview(risk,purpose) ]
+  --[ ReviewedPayPurpose(purpose), IndependentlyDerived('PAY-1',op,risk,basis,deps,purpose) ]->
+  [ Expected('PAY-1',op,risk,basis,deps,purpose),
+    Out(<basis,deps,purpose>) ]
+
+restriction ReviewedPayPurposes:
+  "All purpose #i. ReviewedPayPurpose(purpose)@i ==> not (purpose = 'NONE')"
+
+rule SceneReviewTable:
+  [] -->
+  [ !SceneReview('IND-DEMO-1','RELEASE','NONE'),
+    !SceneReview('IND-DEMO-1','QUARANTINE','NONE'),
+    !SceneReview('IND-DEMO-1','INSPECT','QUALITY_REVIEW'),
+    !SceneReview('MED-DEMO-1','DEMO-ORDER-A','CLINICAL_REVIEW'),
+    !SceneReview('MED-DEMO-1','DEMO-ORDER-B','CLINICAL_REVIEW') ]
+
+rule DeriveUnreviewedScene:
+  let deps = <business,actors>
+  in [ SceneInputs(profile,op,route,business,actors,reviewer), !SceneReview(profile,route,'NONE') ]
+  --[ IndependentlyDerived(profile,op,route,deps,deps,'NONE') ]->
+  [ Expected(profile,op,route,deps,deps,'NONE'), Out(<deps,'NONE'>) ]
+
+rule DeriveReviewedScene:
+  let deps = <business,actors,reviewer>
+  in [ SceneInputs(profile,op,route,business,actors,reviewer), !SceneReview(profile,route,purpose) ]
+  --[ ReviewedScenePurpose(purpose), IndependentlyDerived(profile,op,route,deps,deps,purpose) ]->
+  [ Expected(profile,op,route,deps,deps,purpose), Out(<deps,purpose>) ]
+
+restriction ReviewedScenePurposes:
+  "All purpose #i. ReviewedScenePurpose(purpose)@i ==> not (purpose = 'NONE')"
+
+rule PrepareDeclaredPacket:
+  let packet = <profile,op,basis,deps,purpose,joinedRefs>
+      request = h(<'COMP-APP-CALL-v1',packet>)
+  in [ In(packet), !HolderKey(op,sk), Fr(~ticket) ]
+  --[ Prepared(profile,op,packet,request,~ticket) ]->
+  [ PreparedPacket(packet,request,~ticket,pk(sk)) ]
+
+rule Challenge:
+  let packet = <profile,op,basis,deps,purpose,joinedRefs>
+      claim = <profile,op,ticket,~nonce>
+  in [ PreparedPacket(packet,request,ticket,pub), Fr(~nonce) ]
+  -->
+  [ HolderChallenge(op,claim,pub), Pending(packet,request,ticket,~nonce,pub) ]
+
+rule HolderSigns:
+  [ HolderChallenge(op,claim,pk(sk)), !HolderKey(op,sk) ]
+  -->
+  [ Out(<claim,sign(<'COMP-APP-ACCEPT-v1',claim>,sk)>) ]
+
+rule CompareAndFreeze:
+  let packet = <profile,op,basis,deps,purpose,joinedRefs>
+      claim = <profile,op,ticket,nonce>
+      commit = h(<'ZJJ-RECORD-v1','COMMIT',profile,op,required,joinedRefs>)
+  in [ Pending(packet,request,ticket,nonce,pub)[no_precomp], In(<claim,sig>),
+       Expected(profile,op,route,expectedBasis,required,expectedPurpose)[no_precomp] ]
+  --[ Eq(verify(sig,<'COMP-APP-ACCEPT-v1',claim>,pub),true),
+      Eq(basis,expectedBasis), Eq(deps,required), Eq(purpose,expectedPurpose),
+      FreshCoverageAccept(profile,op,route,basis,deps,purpose,packet,request,ticket),
+      FrozenCoverage(profile,op,required,joinedRefs,commit) ]->
+  [ ]
+
+restriction Equality:
+  "All a b #i. Eq(a,b)@i ==> a = b"
+
+lemma acceptance_matches_independent_derivation:
+  "All p op route basis deps purpose refs request ticket #a.
+    FreshCoverageAccept(p,op,route,basis,deps,purpose,<p,op,basis,deps,purpose,refs>,request,ticket)@a
+    ==> (Ex commit #d. IndependentlyDerived(p,op,route,basis,deps,purpose)@d
+         & FrozenCoverage(p,op,deps,refs,commit)@a & #d < #a)"
+
+lemma acceptance_preserves_prepared_packet:
+  "All p op route basis deps purpose packet req t #a.
+    FreshCoverageAccept(p,op,route,basis,deps,purpose,packet,req,t)@a
+    ==> (Ex #b. Prepared(p,op,packet,req,t)@b & #b < #a)"
+
+lemma accepted_pay_purpose_follows_risk:
+  "All op risk basis deps purpose packet req t #a.
+    FreshCoverageAccept('PAY-1',op,risk,basis,deps,purpose,packet,req,t)@a
+    ==> ((risk = 'CLEAR' & purpose = 'NONE') | (risk = 'FLAG' & purpose = 'ANOMALY')
+         | (risk = 'INSUFFICIENT' & purpose = 'LOW_EVIDENCE'))"
+
+lemma accepted_scene_purpose_follows_route:
+  "All p op route basis deps purpose packet req t #a.
+    FreshCoverageAccept(p,op,route,basis,deps,purpose,packet,req,t)@a & not (p = 'PAY-1')
+    ==> ((p = 'IND-DEMO-1' & (route = 'RELEASE' | route = 'QUARANTINE') & purpose = 'NONE')
+       | (p = 'IND-DEMO-1' & route = 'INSPECT' & purpose = 'QUALITY_REVIEW')
+       | (p = 'MED-DEMO-1' & (route = 'DEMO-ORDER-A' | route = 'DEMO-ORDER-B') & purpose = 'CLINICAL_REVIEW'))"
+
+lemma pay_clear_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('PAY-1',op,'CLEAR',basis,deps,'NONE',packet,req,t)@a"
+
+lemma pay_flag_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('PAY-1',op,'FLAG',basis,deps,'ANOMALY',packet,req,t)@a"
+
+lemma pay_insufficient_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('PAY-1',op,'INSUFFICIENT',basis,deps,'LOW_EVIDENCE',packet,req,t)@a"
+
+lemma ind_release_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('IND-DEMO-1',op,'RELEASE',basis,deps,'NONE',packet,req,t)@a"
+
+lemma ind_quarantine_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('IND-DEMO-1',op,'QUARANTINE',basis,deps,'NONE',packet,req,t)@a"
+
+lemma ind_inspect_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('IND-DEMO-1',op,'INSPECT',basis,deps,'QUALITY_REVIEW',packet,req,t)@a"
+
+lemma med_order_a_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('MED-DEMO-1',op,'DEMO-ORDER-A',basis,deps,'CLINICAL_REVIEW',packet,req,t)@a"
+
+lemma med_order_b_accept_exists:
+  exists-trace
+  "Ex op basis deps packet req t #a.
+    FreshCoverageAccept('MED-DEMO-1',op,'DEMO-ORDER-B',basis,deps,'CLINICAL_REVIEW',packet,req,t)@a"
+
+end
