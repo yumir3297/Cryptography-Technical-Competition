@@ -650,6 +650,85 @@
       ]
     },
     {
+      "model_id": "AcceptanceClaimOriginSharedScope",
+      "model_path": "formal/tamarin/acceptance_claim_origin_shared_scope.spthy",
+      "model_sha256": "e716d6a1264256dbae41d87f9cb67fad36a5d67c0b4bfa21cbf10212488ee0fc",
+      "scope": "Final claim-origin projection allowing independent operations under a shared profile and scope",
+      "lemmas": [
+        {
+          "id": "accepted_signed_claim_origin",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 5,
+          "evidence_paths": [
+            "evidence/g4/dynamic-public-scope-projection.log",
+            "evidence/g4/dynamic-public-scope-runs.json"
+          ]
+        },
+        {
+          "id": "accepted_signed_claim_exists",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 9,
+          "evidence_paths": [
+            "evidence/g4/dynamic-public-scope-projection.log",
+            "evidence/g4/dynamic-public-scope-runs.json"
+          ]
+        },
+        {
+          "id": "same_scope_distinct_operations_exist",
+          "quantifier": "exists-trace",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 14,
+          "evidence_paths": [
+            "evidence/g4/dynamic-public-scope-projection.log",
+            "evidence/g4/dynamic-public-scope-runs.json"
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "ProtectedChainCurrentAuthorityPublicIngress",
+      "model_path": "formal/tamarin/protected_chain_current_authority_public_ingress.spthy",
+      "model_sha256": "0d8d703c06d7fcb9e0365a4cef9f1064c2046deee9af47f2e3c9399e85a478b4",
+      "scope": "Private two-branch issuance with public final claim submission, one dependency identity, and at most one authority transition",
+      "trace_transfer": {
+        "status": "ESTABLISHED_BY_MANUAL_TRACE_TRANSFER",
+        "formulas": [
+          "no_review_fresh_accept_exists",
+          "required_review_fresh_accept_exists",
+          "unavailable_authority_precludes_fresh_accept",
+          "revoked_authority_precludes_fresh_accept",
+          "no_review_accept_has_issued_prefix",
+          "reviewed_accept_has_issued_prefix",
+          "prepared_then_authority_revoked_exists",
+          "prepared_then_authority_unavailable_exists",
+          "fresh_accept_has_ordered_checked_objects",
+          "fresh_accept_has_prepared_holder_proof_and_freeze",
+          "accept_after_preparation_and_successor_publication_exists",
+          "fresh_accept_uses_current_signed_dependency"
+        ],
+        "origin_observation": "ESTABLISHED_BY_MANUAL_PROJECTION_INCLUSION",
+        "evidence_paths": [
+          "evidence/g4/dynamic-public-scope-runs.json",
+          "formal/tamarin/PUBLIC_INGRESS_TRACE_TRANSFER.md"
+        ]
+      },
+      "lemmas": [
+        {
+          "id": "accepted_signed_claim_origin",
+          "quantifier": "all-traces",
+          "status": "INCONCLUSIVE",
+          "reason": "First strict run exceeded the derivation-check budget. Extended strict DFS completed source saturation and reached the 310-second outer timeout without a lemma summary.",
+          "evidence_paths": [
+            "evidence/g4/dynamic-public-scope-integrated-direct.log",
+            "evidence/g4/dynamic-public-scope-integrated-extended.raw.log.gz",
+            "evidence/g4/dynamic-public-scope-runs.json"
+          ]
+        }
+      ]
+    },
+    {
       "model_id": "CommonWAcceptancePublicIngress",
       "model_path": "formal/tamarin/common_w_acceptance_public_ingress.spthy",
       "model_sha256": "3c7921bb78fae199eff33a3925955be4d4ed25663a601ed6f751dddc3fc3422b",

@@ -195,3 +195,11 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 在公开来源诊断模型末尾新增两个存在公式。它们显式要求对应分支的起始、Guard、准备、挑战、持有者签署及接受事件按顺序出现，两端观察共享声明、签名和公钥。严格 DFS 独立批次完成推导检查和来源饱和，在 480 秒外层时限收到 SIGTERM，尚无引理级输出。这两个更强见证保留 `INCONCLUSIVE`。[命令与输出](../../evidence/g4/public-ingress-guided-dfs.json)
 
 另核对了私有与最终公开提交模型间的双向迹迁移。私有见证可由原样网络转发延伸。公开迹中，投影已证的签名来源引理与唯一挑战把接受位置匹配到同一持有者签署，从而恢复私有证明事实。原四条公式的人工迁移及其前提见独立记录。[迹迁移](PUBLIC_INGRESS_TRACE_TRANSFER.md) · [模型摘要和前提证据](../../evidence/g4/public-ingress-trace-transfer.json)
+
+### 动态权威下的公开最终提交
+
+共享 scope 的投影在 Tamarin 1.12.0、Maude 3.5.1 下通过严格检查。来源、普通接受见证及共享 scope 的不同操作见证分别为 5、9、14 步。整合模型保留私有动态模型的 20 条原公式。静态比较只有签署及最终接受两条规则发生变化，线性现行状态前提保持原文。解析成功后，首轮整合模型直接来源证明在 45 秒推导检查预算处退出 1，尚未进入引理搜索。没有得到反例。[投影摘要](../../evidence/g4/dynamic-public-scope-projection.log) · [投影原始日志](../../evidence/g4/dynamic-public-scope-projection.raw.log.gz) · [直接尝试](../../evidence/g4/dynamic-public-scope-integrated-direct.log) · [命令及摘要](../../evidence/g4/dynamic-public-scope-runs.json)
+
+从共享 scope 投影的来源证明及两批同 SHA 的私有结果，手工迁移十二条公式，含五条可达性公式及七条全轨迹公式。此结论限于私有上游签发、公开最终提交、单依赖及至多一次权威转换。[逐条迁移](PUBLIC_INGRESS_TRACE_TRANSFER.md#动态权威与公开最终提交)
+
+第二轮以严格模式把推导检查预算增至 240 秒并改用 DFS。推导检查与来源饱和均完成，后续搜索在 310 秒外层时限收到 SIGTERM，结束前无引理摘要。整合模型的直接来源证明保留 `INCONCLUSIVE`。[原始输出](../../evidence/g4/dynamic-public-scope-integrated-extended.raw.log.gz)

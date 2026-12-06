@@ -604,3 +604,11 @@ cmp "$observed" "$phase1/evidence/g7/external-ap2-dispute-evidence.json"
 在新 scratch 中复制 `formal/tamarin/acceptance_claim_origin_projection.spthy` 并使用已固定的 Tamarin 与 Maude。从该目录执行 `tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=45 --prove +RTS -N1 -RTS acceptance_claim_origin_projection.spthy`。预期良构检查通过，来源证明和可达见证分别为 4 步和 9 步。与原整合模型的迹映射见 G4 记录。[复验输出](evidence/g4/acceptance-claim-origin-projection.json)
 
 最终公开提交的双向迹迁移依赖此前私有模型的四条已验证公式以及公开签名来源投影。用固定模型摘要、原始引理输出与迹迁移记录复核。新增见证的 DFS 尝试使用 480 秒外层预算，运行命令与终止状态另有记录。[迹迁移](formal/tamarin/PUBLIC_INGRESS_TRACE_TRANSFER.md) · [新增见证尝试](evidence/g4/public-ingress-guided-dfs.json)
+
+## 动态权威的公开最终提交
+
+使用 Tamarin 1.12.0 和 Maude 3.5.1，从 continuation 目录执行共享 scope 投影。复现要求为三条引理均报告 `verified`。整合模型的解析、直接求解的原始终止状态以及迁移所依赖的私有模型证明分别见归档元数据。[记录](evidence/g4/dynamic-public-scope-runs.json)
+
+```bash
+python3.13 scripts/run_checks.py --case tamarin_acceptance_claim_origin_shared_scope
+```

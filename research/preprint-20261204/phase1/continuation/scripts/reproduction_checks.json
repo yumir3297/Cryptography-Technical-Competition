@@ -52,6 +52,35 @@
       "inputs": ["@portfolio@/evidence/smoke/false_assertion.spthy"]
     },
     {
+      "id": "tamarin_acceptance_claim_origin_shared_scope",
+      "group": "G4",
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "acceptance_claim_origin_shared_scope.spthy"
+      ],
+      "cwd": "@scratch@",
+      "timeout": 30,
+      "expected_exit": 0,
+      "require": [
+        "accepted_signed_claim_origin\\s+\\(all-traces\\):\\s+verified",
+        "accepted_signed_claim_exists\\s+\\(exists-trace\\):\\s+verified",
+        "same_scope_distinct_operations_exist\\s+\\(exists-trace\\):\\s+verified"
+      ],
+      "forbid": [
+        "falsified|analysis incomplete|WARNING"
+      ],
+      "copy_to_scratch": [
+        "@portfolio@/formal/tamarin/acceptance_claim_origin_shared_scope.spthy"
+      ]
+    },
+    {
       "id": "tamarin_honest_min_named_lemmas",
       "group": "G4",
       "argv": ["tamarin-prover", "--quit-on-warning", "--prove", "+RTS", "-N2", "-RTS", "@portfolio@/formal/tamarin/honest_min.spthy"],

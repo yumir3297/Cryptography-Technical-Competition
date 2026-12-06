@@ -1,0 +1,197 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "runs": {
+    "projection-replay": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "acceptance_claim_origin_shared_scope.spthy"
+      ],
+      "model_sha256": "e716d6a1264256dbae41d87f9cb67fad36a5d67c0b4bfa21cbf10212488ee0fc",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 1.94,
+      "evidence_paths": [
+        "evidence/g4/dynamic-public-scope-projection.log",
+        "evidence/g4/dynamic-public-scope-projection.raw.log.gz"
+      ],
+      "archive_sha256": "aeaabf6921b5cdca37382eb57f85147987d612c9131e6631fe8d60df762de28b",
+      "raw_sha256": "3c373bf2ae003c18da585f3f54dfc050c9b9f9f9d71a50e851a2ec517183271a",
+      "summary_sha256": "968e6f72a86f24f920d30f04c3cd55b16ec6eb4d6f0194890b0dcacc0e7a9264"
+    },
+    "integrated-parse-replay": {
+      "argv": [
+        "tamarin-prover",
+        "--parse-only",
+        "protected_chain_current_authority_public_ingress.spthy"
+      ],
+      "model_sha256": "0d8d703c06d7fcb9e0365a4cef9f1064c2046deee9af47f2e3c9399e85a478b4",
+      "timeout_seconds": 30,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 0.09,
+      "evidence_paths": [
+        "evidence/g4/dynamic-public-scope-integrated-parse.log.gz"
+      ],
+      "archive_sha256": "a846f415cb508af2eaceb2c803344d45808f6c2a17ee19a77dd933eb8754132f",
+      "raw_sha256": "2ba5e6b700b977544f91324194d50a4d7fbcb1daf9620d152cddb0287704a250"
+    },
+    "integrated-origin-direct": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove=accepted_signed_claim_origin",
+        "--heuristic=d",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "protected_chain_current_authority_public_ingress.spthy"
+      ],
+      "model_sha256": "0d8d703c06d7fcb9e0365a4cef9f1064c2046deee9af47f2e3c9399e85a478b4",
+      "timeout_seconds": 90,
+      "timed_out": false,
+      "exit_code": 1,
+      "elapsed_seconds": 46.66,
+      "evidence_paths": [
+        "evidence/g4/dynamic-public-scope-integrated-direct.log",
+        "evidence/g4/dynamic-public-scope-integrated-direct.raw.log.gz"
+      ],
+      "archive_sha256": "0e318452545227bd7aab190813ce6d0a4c40d8c92fec6a386eb921d9c52ed9ef",
+      "raw_sha256": "c7b732d8fa7eaeca8e014ad07ccc36c968f69d094e5dafdeff3736a5f8a52615",
+      "summary_sha256": "d6b79f7c1b65eec52a2a20986da4100bd2cd70c1b3a4972eb0e0db0da24bffa1"
+    },
+    "integrated-origin-extended": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=240",
+        "--stop-on-trace=DFS",
+        "--prove=accepted_signed_claim_origin",
+        "+RTS",
+        "-N2",
+        "-RTS",
+        "protected_chain_current_authority_public_ingress.spthy"
+      ],
+      "model_sha256": "0d8d703c06d7fcb9e0365a4cef9f1064c2046deee9af47f2e3c9399e85a478b4",
+      "timeout_seconds": 310,
+      "timed_out": true,
+      "exit_code": -15,
+      "elapsed_seconds": 310.05,
+      "evidence_paths": [
+        "evidence/g4/dynamic-public-scope-integrated-extended.raw.log.gz"
+      ],
+      "raw_sha256": "6c200a81d281775174f6232313103ef1a0419dc39c41cc31291b563e7f4b85b3",
+      "archive_sha256": "d58327e9a30e3736701dca906dea7c9410499cc7a61960d7765a60a3470fdf8a"
+    }
+  },
+  "model_comparison": {
+    "private_sha256": "5889b8cd8d3fc65434c636443c93a322242acb697de1bc4941f78b6b5232068b",
+    "public_sha256": "0d8d703c06d7fcb9e0365a4cef9f1064c2046deee9af47f2e3c9399e85a478b4",
+    "changed_rules": [
+      "HolderSignsAcceptance",
+      "FreezeAndAccept"
+    ],
+    "unchanged_rule_count": 23,
+    "unchanged_formula_count": 20,
+    "private_verified_formulas": {
+      "no_review_fresh_accept_exists": {
+        "quantifier": "exists-trace",
+        "private_steps": 10,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "required_review_fresh_accept_exists": {
+        "quantifier": "exists-trace",
+        "private_steps": 10,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "unavailable_authority_precludes_fresh_accept": {
+        "quantifier": "all-traces",
+        "private_steps": 5,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "revoked_authority_precludes_fresh_accept": {
+        "quantifier": "all-traces",
+        "private_steps": 5,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "no_review_accept_has_issued_prefix": {
+        "quantifier": "all-traces",
+        "private_steps": 8,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "reviewed_accept_has_issued_prefix": {
+        "quantifier": "all-traces",
+        "private_steps": 8,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "prepared_then_authority_revoked_exists": {
+        "quantifier": "exists-trace",
+        "private_steps": 12,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "prepared_then_authority_unavailable_exists": {
+        "quantifier": "exists-trace",
+        "private_steps": 12,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-prefix.log"
+        ]
+      },
+      "fresh_accept_has_ordered_checked_objects": {
+        "quantifier": "all-traces",
+        "private_steps": 10,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-current-sha.log"
+        ]
+      },
+      "fresh_accept_has_prepared_holder_proof_and_freeze": {
+        "quantifier": "all-traces",
+        "private_steps": 4,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-current-sha.log"
+        ]
+      },
+      "accept_after_preparation_and_successor_publication_exists": {
+        "quantifier": "exists-trace",
+        "private_steps": 15,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-current-sha.log"
+        ]
+      },
+      "fresh_accept_uses_current_signed_dependency": {
+        "quantifier": "all-traces",
+        "private_steps": 20,
+        "evidence_paths": [
+          "evidence/g4/protected-chain-current-authority-current-sha.log"
+        ]
+      }
+    },
+    "origin_formula_matches_projection": true
+  }
+}
