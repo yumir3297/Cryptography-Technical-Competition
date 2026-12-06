@@ -1,0 +1,332 @@
+{
+  "catalogue_entries": 86,
+  "catalogue_sha256": "7ee94777823368cb38eb0d499050685873668dbb13d7e1eea4cd32abd865f47e",
+  "changed_existing_entry_references": {
+    "g6_signed_root_fixture": [
+      "research/preprint-20261204/phase1/continuation/exploration/signed_root_fixture.py"
+    ],
+    "manifest_integrity": [
+      "research/preprint-20261204/phase1/continuation/MANIFEST.sha256",
+      "research/preprint-20261204/phase1/continuation/RESULTS.json"
+    ]
+  },
+  "checks": [
+    {
+      "argv": [
+        "@python@",
+        "@portfolio@/exploration/signed_root_fixture.py"
+      ],
+      "copied_input_hashes": {},
+      "end_utc": "2026-12-06T03:54:40.191475Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "g6_signed_root_fixture",
+      "input_hashes": {
+        "research/preprint-20261204/phase1/continuation/exploration/retained_dependency_fields.py": "c631ff9934d2777f6511ab2f38938acde5af17ec33b83ebda8a825d1f7e393f4",
+        "research/preprint-20261204/phase1/continuation/exploration/signed_root_fixture.py": "10733006bc7cff2f3d8d664b271f12136bb97a9c9b00ada93de80048b59e9b41"
+      },
+      "require_matches": {
+        "\"passed\": true": true,
+        "\"root_cold_separate_bytes\": 0": true,
+        "\"root_cold_shared_bytes\": 7": true,
+        "\"root_outage_differences\": 7": true,
+        "\"same_result_comparisons\": 21": true
+      },
+      "start_utc": "2026-12-06T03:54:28.068054Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_equal_reference": false,
+      "stdout_sha256": "93f7ebc84b0ddfe694229ac16586fd730d77d26fb4800627115dafe0b1acd9fb"
+    },
+    {
+      "argv": [
+        "@python@",
+        "@portfolio@/exploration/signed_root_fixture.py",
+        "--transport-compression"
+      ],
+      "copied_input_hashes": {},
+      "end_utc": "2026-12-06T03:54:54.269802Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G6",
+      "id": "g6_signed_root_transport_compression",
+      "input_hashes": {
+        "research/preprint-20261204/phase1/continuation/exploration/signed_root_fixture.py": "10733006bc7cff2f3d8d664b271f12136bb97a9c9b00ada93de80048b59e9b41"
+      },
+      "require_matches": {
+        "\"case_count\": 7": true,
+        "\"gzip_bytes\":": true,
+        "\"passed\": true": true,
+        "\"root_outage_differences\": 7": true
+      },
+      "start_utc": "2026-12-06T03:54:41.684690Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_equal_reference": false,
+      "stdout_sha256": "6f9b0b2ac691b2f99e10a25f904010434edaea4fcab8209ecab09b31a97ac85e"
+    },
+    {
+      "argv": [
+        "@python@",
+        "@portfolio@/implementation/three_policy_lifecycles.py"
+      ],
+      "copied_input_hashes": {},
+      "end_utc": "2026-12-06T03:55:03.758244Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G7",
+      "id": "g7_three_policy_lifecycles",
+      "input_hashes": {
+        "research/preprint-20261204/phase1/continuation/evidence/g7/three-policy-lifecycles.json": "bfdb68c953b674165b45813e6249ac6e1e6d02de9a77f0b9ec59f612d20344d2",
+        "research/preprint-20261204/phase1/continuation/implementation/three_policy_lifecycles.py": "bce6221b3919408300aa2ef2b61ca699cd734b3327ce3eab675dc643a5a1e7ef"
+      },
+      "require_matches": {},
+      "start_utc": "2026-12-06T03:54:54.270355Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_equal_reference": true,
+      "stdout_sha256": "bfdb68c953b674165b45813e6249ac6e1e6d02de9a77f0b9ec59f612d20344d2"
+    },
+    {
+      "argv": [
+        "@python@",
+        "@portfolio@/scripts/verify_manifest.py"
+      ],
+      "copied_input_hashes": {},
+      "end_utc": "2026-12-06T03:54:26.062867Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "mismatch|FAILED|Traceback": false
+      },
+      "group": "manifest",
+      "id": "manifest_integrity",
+      "input_hashes": {},
+      "require_matches": {
+        "OK: verified [0-9]+ manifest entries and RESULTS references": true
+      },
+      "start_utc": "2026-12-06T03:54:26.007224Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_equal_reference": false,
+      "stdout_sha256": "ced8a0678be874f4e05bc7e3ec78b7510c420631cad8cbe20618c9c2ac96b38a"
+    },
+    {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=45",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "acceptance_claim_origin_shared_scope.spthy"
+      ],
+      "copied_input_hashes": {
+        "research/preprint-20261204/phase1/continuation/formal/tamarin/acceptance_claim_origin_shared_scope.spthy": "e716d6a1264256dbae41d87f9cb67fad36a5d67c0b4bfa21cbf10212488ee0fc"
+      },
+      "end_utc": "2026-12-06T03:54:28.067377Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {
+        "falsified|analysis incomplete|WARNING": false
+      },
+      "group": "G4",
+      "id": "tamarin_acceptance_claim_origin_shared_scope",
+      "input_hashes": {},
+      "require_matches": {
+        "accepted_signed_claim_exists\\s+\\(exists-trace\\):\\s+verified": true,
+        "accepted_signed_claim_origin\\s+\\(all-traces\\):\\s+verified": true,
+        "same_scope_distinct_operations_exist\\s+\\(exists-trace\\):\\s+verified": true
+      },
+      "start_utc": "2026-12-06T03:54:26.063250Z",
+      "status": "PASS",
+      "stderr_sha256": "1bf3de6db52671a565df868d2f1fe94d62108147ae426411be931adfdb3789f3",
+      "stdout_equal_reference": false,
+      "stdout_sha256": "2268c62c3de43e9ab53edd71afc1f23f99476a912d968736fc68cfb97b555ac5"
+    },
+    {
+      "argv": [
+        "java",
+        "-Xmx512m",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Safety",
+        "-config",
+        "DependencyLifecycleThreeRevisionsSafety.cfg",
+        "DependencyLifecycleThreeRevisions.tla"
+      ],
+      "copied_input_hashes": {
+        "research/preprint-20261204/phase1/continuation/formal/tla/DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "research/preprint-20261204/phase1/continuation/formal/tla/DependencyLifecycleThreeRevisions.tla": "306c44355fd672b0d77f695a989db3d28cec2afe652844c4eb3a1d92f226c073",
+        "research/preprint-20261204/phase1/continuation/formal/tla/DependencyLifecycleThreeRevisionsSafety.cfg": "819e2d73bc2f9c6ed338806f9ed5a95ccc7de0a823a02e2a280309edd58c5b57"
+      },
+      "end_utc": "2026-12-06T03:54:40.924888Z",
+      "exit": 0,
+      "expected_exit": 0,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_dependency_lifecycle_three_revisions_safety",
+      "input_hashes": {},
+      "require_matches": {
+        "(?m)^24 states generated, 24 distinct states found, 0 states left on queue\\.$": true,
+        "Model checking completed\\. No error has been found": true
+      },
+      "start_utc": "2026-12-06T03:54:40.192056Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_equal_reference": false,
+      "stdout_sha256": "cf9725b4aa106fd852ba845bc3e1af28d8509af5bd44c81829555b202ad2420b"
+    },
+    {
+      "argv": [
+        "java",
+        "-Xmx512m",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Witness",
+        "-config",
+        "DependencyLifecycleThreeRevisionsWitness.cfg",
+        "DependencyLifecycleThreeRevisions.tla"
+      ],
+      "copied_input_hashes": {
+        "research/preprint-20261204/phase1/continuation/formal/tla/DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "research/preprint-20261204/phase1/continuation/formal/tla/DependencyLifecycleThreeRevisions.tla": "306c44355fd672b0d77f695a989db3d28cec2afe652844c4eb3a1d92f226c073",
+        "research/preprint-20261204/phase1/continuation/formal/tla/DependencyLifecycleThreeRevisionsWitness.cfg": "b5f1daff37bf6d3aa9175c8d680900eb0dcda96af142cd1ea2f3be555e22422a"
+      },
+      "end_utc": "2026-12-06T03:54:41.683534Z",
+      "exit": 12,
+      "expected_exit": 12,
+      "forbid_matches": {},
+      "group": "G5",
+      "id": "tlc_dependency_lifecycle_three_revisions_witness",
+      "input_hashes": {},
+      "require_matches": {
+        "(?m)^24 states generated, 24 distinct states found, 0 states left on queue\\.$": true,
+        "Error: Invariant NoThreeRevisionLifecycle is violated": true
+      },
+      "start_utc": "2026-12-06T03:54:40.927181Z",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_equal_reference": false,
+      "stdout_sha256": "4e24b654ff18c46f9f636d151b5b3fca37d743edbce48f60bd59529ece65e4ac"
+    }
+  ],
+  "clean_before_and_after": true,
+  "clean_checkout_commit": "7721ab854b430184c94ee0eb976a66a595a94d16",
+  "historical_only_entries": [
+    "baseline_relation_enumeration_exact",
+    "baseline_unittest_37",
+    "commonw_positive_schedules",
+    "discovery_audit_claim",
+    "discovery_namespace_trace",
+    "g4_pay_history_oracle",
+    "g5_policy_acceptance_concurrency",
+    "g5_shared_policy_same_ledger",
+    "g6_exact_review_reference",
+    "g6_multisigner",
+    "g6_projection_inventory",
+    "g6_relation_observability_search",
+    "g6_representation_27",
+    "g6_retained_dependency_fields",
+    "g7_acceptance_deny_matrix",
+    "g7_acceptance_unknown_matrix",
+    "g7_accepted_projection_matrix",
+    "g7_ap2_checkout_positive",
+    "g7_ap2_dispute_evidence",
+    "g7_ap2_native_pinned",
+    "g7_ap2_receipt_missing_reference",
+    "g7_ap2_receipt_positive",
+    "g7_external_acp_authentication_examples",
+    "g7_normal_freeze_oracle",
+    "g7_onedoor_native_pinned",
+    "g7_pay_dependency_oracle",
+    "g7_policy_acceptance_concurrency_20",
+    "g7_request_bound_baseline_selected",
+    "g7_request_bound_reprepare_exact",
+    "g7_role_regrant_acceptance",
+    "g7_scene_dependency_oracle",
+    "g7_source_revision_acceptance",
+    "tamarin_g4_authority_currentness_finite",
+    "tamarin_g4_common_w_acceptance_boundary",
+    "tamarin_g4_common_w_public_ingress",
+    "tamarin_g4_dynamic_authority_currentness",
+    "tamarin_g4_dynamic_authority_prefix",
+    "tamarin_g4_exact_provenance_selected",
+    "tamarin_g4_integrated_acceptance",
+    "tamarin_g4_knowledge_availability_named_lemmas",
+    "tamarin_g4_pay_dependency_projection",
+    "tamarin_g4_protected_refs",
+    "tamarin_g4_scene_dependency_projection",
+    "tamarin_g4_wire_correspondence",
+    "tamarin_g4_wire_no_review_exists",
+    "tamarin_g4_wire_required_review_exists",
+    "tamarin_honest_min_named_lemmas",
+    "tamarin_toy_exists_trace_verified",
+    "tamarin_toy_false_assertion_falsified",
+    "tlc_atomic_sany",
+    "tlc_atomic_small_bounded",
+    "tlc_check_commit_rechecked",
+    "tlc_check_commit_unchecked",
+    "tlc_dependency_commit_safety",
+    "tlc_dependency_commit_witness",
+    "tlc_dependency_lifecycle_claimrecovery",
+    "tlc_dependency_lifecycle_opa",
+    "tlc_dependency_lifecycle_opb",
+    "tlc_dependency_lifecycle_opc",
+    "tlc_dependency_lifecycle_witness",
+    "tlc_dependency_representations_local_baseline",
+    "tlc_dependency_representations_root_outage",
+    "tlc_dependency_representations_safety",
+    "tlc_lifecycle_receipt_recovery",
+    "tlc_lifecycle_rollback",
+    "tlc_lifecycle_safety",
+    "tlc_lifecycle_withdrawn_claim",
+    "tlc_medium_availability_down",
+    "tlc_medium_availability_recovery",
+    "tlc_medium_availability_safety",
+    "tlc_medium_availability_witness",
+    "tlc_medium_bounded",
+    "tlc_medium_policy_progression_safety",
+    "tlc_medium_policy_progression_witness",
+    "tlc_reprepare_safety_bounded",
+    "tlc_reprepare_witness_policy_exit",
+    "tlc_witness_accept_then_policy",
+    "tlc_witness_policy_then_accept",
+    "tlc_witness_two_accepts_across_policy"
+  ],
+  "new_entries": [
+    "g6_signed_root_transport_compression",
+    "g7_three_policy_lifecycles",
+    "tamarin_acceptance_claim_origin_shared_scope",
+    "tlc_dependency_lifecycle_three_revisions_safety",
+    "tlc_dependency_lifecycle_three_revisions_witness"
+  ],
+  "prior_catalogue_sha256": "821919c712082634bf454cddd89f0f7155086d4a20bb64d96a66efef87d9011a",
+  "prior_result_index_sha256": "1346d2a22015b88cec3a7ac976a30f919d02b3e6a1408afcc6fd594cdbcbe479",
+  "prior_snapshot": "ec7714f5eb5a287add2206c469c262a280757677",
+  "rerun_on_this_commit": 7
+}
