@@ -586,3 +586,13 @@ cmp "$observed" "$phase1/evidence/discovery/audit-claim-availability.json"
 ```
 
 AP2 原生回执复验从固定提交的干净归档运行，使用登记的 `AP2_PYTHON` 及归档内 SDK。两个实跑命令、所选测试与退出码见证据。预期五项正常用例和一项引用未找到的对照通过。[原生回执日志](evidence/g7/external-ap2-receipt-native.log)
+
+从研究仓库根目录，用已固定的干净 AP2 源码及解释器复跑合成争议证据包。预期退出 0，与归档 JSON 逐字节一致。SDK 会在 stderr 记录移除原许可时的一次预期引用查找失败。
+
+```sh
+phase1=research/preprint-20261204/phase1/continuation
+observed=$(mktemp)
+PYTHONPATH="$AP2_CHECKOUT/code/sdk/python" "$AP2_PYTHON" \
+  "$phase1/implementation/ap2_dispute_evidence.py" > "$observed"
+cmp "$observed" "$phase1/evidence/g7/external-ap2-dispute-evidence.json"
+```

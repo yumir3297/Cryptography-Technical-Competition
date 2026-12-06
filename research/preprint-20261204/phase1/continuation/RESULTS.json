@@ -1121,6 +1121,17 @@
     "scope": "Native receipt creation and verification over a simulated reference lookup, clean source archive",
     "evidence_paths": ["evidence/g7/external-ap2-receipt-native.log"]
   },
+  "ap2_dispute_evidence": {
+    "source_commit": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
+    "probe_path": "implementation/ap2_dispute_evidence.py",
+    "scope": "Synthetic retained two-chain evidence, separate merchant and processor keys, no payment processing",
+    "sha256": "24a723bb9565bfce7e283ee169c3f3bc165683ad0ca86e3c22adea74ed674a65",
+    "independent_rerun": "BYTE_IDENTICAL",
+    "evidence_paths": [
+      "evidence/g7/external-ap2-dispute-evidence.json",
+      "evidence/g7/external-ap2-receipt-reference-inputs.log"
+    ]
+  },
   "structural_discovery": {
     "inventory_path": "STRUCTURAL_DISCOVERY.md",
     "trigger_evidence_paths": [

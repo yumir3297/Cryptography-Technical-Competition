@@ -1,0 +1,24 @@
+Source: AP2 clean archive e1ea56db72a6385bce3e5c1112b3a56ce60acb43.
+Fixture: implementation/ap2_checkout_positive.py run from the research repository root.
+Environment: PYTHONPATH="$AP2_CHECKOUT/code/sdk/python" using AP2_PYTHON.
+Normal run exited 0. The two native mandate-chain verifiers returned no violations.
+Read-only debugger probe stopped at line 166 after both mandate verifiers completed.
+For each closed chain, token is the exact holder presentation and parsed is
+parse_token(token.rsplit('~~', 1)[-1]). Only counts and Boolean results are recorded.
+
+Expression: parsed.issuer_jwt == client.get_closed_mandate_jwt(token)
+Checkout TRUE; Payment TRUE.
+Expression: len(parsed.disclosures)
+Checkout 2; Payment 1.
+Expression: compute_sd_hash(parsed) == compute_sha256_b64url(parsed.sd_jwt)
+Checkout TRUE; Payment TRUE.
+Expression: compute_sd_hash(parsed) != compute_sha256_b64url(client.get_closed_mandate_jwt(token))
+Checkout TRUE; Payment TRUE.
+
+First observation used the leaf JWT plus a separator as the putative SD-JWT.
+The hashes differed for both chains. The repeated observation above accounts for
+the disclosures present in both final segments. These are digest-input
+observations on intact, valid synthetic chains, without receipt substitution.
+Initial debugger output SHA-256: ee451f3adadc7be78d1f72b5762b950ae2d98a578afed81c93ade7d2f56331ed
+Repeated debugger output SHA-256: 085aa04e5bb5d6869ff0bdbe49364f9687572c2ca5285054e909b8285ad6df36
+Normal fixture output SHA-256: ce7621269a3acf6ea7e26661f493f3588ead9a8e2391b3a2e9e94d6cfdd97c4e

@@ -40,3 +40,13 @@ Checkout 与 Payment 的持有者绑定均用预期受众和 nonce 验证。SDK 
 从固定提交 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43` 的干净 Git 归档运行六项原生测试。三个创建和两个验签正例通过。另一个测试对真实签名的合成 Payment Receipt 提供返回缺失的存储查询回调，SDK 返回 `receipt_reference_not_found_in_store`，符合测试预期。这里的存储是原生测试中的回调，尚未核验完整 Checkout 与 Payment 争议证据包。[六项测试日志](../evidence/g7/external-ap2-receipt-native.log) · [固定 SDK 回执验证](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/code/sdk/python/ap2/sdk/receipt_wrapper.py#L100-L160)
 
 AP2 的争议规范要求验证原 Checkout JWT、闭合 Checkout 与 Payment Mandate 及对应回执。SDK 的 `verify_receipt` 核验回执签名和结构，将查找交给调用者的回调。回调命中只支持引用可定位，不能替代对原许可和完整绑定的重算。对照 CommonW 的阶段故障观察时，应区分未参与历史核验的实时数据不可用和历史核验所依赖的原件不可取得。AP2 与 CommonW 的部署可用性、信任代价及结构优势尚无配对结论。[AP2 争议核验](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/specification.md#dispute) · [CommonW 阶段故障证据](../evidence/discovery/audit-claim-availability.json)
+
+### 回执引用的字节边界
+
+固定 AP2 授权规范描述按 `sd_hash` 的方式哈希末端 SD-JWT。RFC 9901 §4.3.1 的输入包括签发 JWT、披露及分隔符。固定版本中，两个样例角色的回执构造另外调用 `get_closed_mandate_jwt`，只取闭合叶 JWT。该 SDK 方法说明采用叶 JWT 单独计算回执引用。这里分别记录这两个输入约定，避免把样例测试通过解释为完整规范争议流程通过。[AP2 授权规范](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/docs/ap2/agent_authorization.md#receipts) · [RFC 9901 §4.3.1](https://www.rfc-editor.org/rfc/rfc9901.html#section-4.3.1) · [固定 SDK 方法](https://github.com/google-agentic-commerce/AP2/blob/e1ea56db72a6385bce3e5c1112b3a56ce60acb43/code/sdk/python/ap2/sdk/mandate.py#L402-L417)
+
+取现有正向 Checkout 和 Payment 合成链，两条链的原生核验均通过。闭合 SD-JWT 分别有两个和一个披露。对两条链分别复算，SDK 的 `sd_hash` 与完整 SD-JWT 字节摘要相等，与单独叶 JWT 摘要不同。这是对同一份正常材料的编码观测，尚无基于该实验的安全结论。[摘要与复验输入](../evidence/g7/external-ap2-receipt-reference-inputs.log)
+
+### 合成争议证据包实跑
+
+沿用正常签发夹具，验证原 Checkout JWT、两条闭合许可及其持有者绑定、结账摘要和条件许可引用。另按完整末端 SD-JWT 的摘要约定，用独立的合成商户与处理方密钥签署 Checkout、Payment 回执。SDK 的回执验证回调从内存归档读取原闭合许可并重算摘要。完整材料下两份回执通过；隐藏 Payment 原许可返回 `receipt_reference_not_found_in_store`；恢复相同原许可后同一回执再次通过。独立复跑输出逐字节一致。Payment 样本没有 PISP，回执的 issuer 字段为空，处理方信任在运行中以预置公钥表达。试验覆盖本地许可和回执证据，实际支付凭据发行、网络处理、争议存储服务和原论文案例仍待独立验证。[结果](../evidence/g7/external-ap2-dispute-evidence.json) · [脚本](ap2_dispute_evidence.py)
