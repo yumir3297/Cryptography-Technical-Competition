@@ -55,3 +55,7 @@ AADP 的状态检查在跨域许可接收边界运行；AP2 的规范包含结�
 首轮清单追溯既有结构、模型证据和相应假设。三个正常夹具中，IND 与 MED 的权威读取包含若干未直接出现在签名和冻结依赖列表中的场景来源命名空间。独立复跑逐字节一致。现有证据支持继续研究审计与领取的阶段故障分界，状态保持候选。既有溯源、程序切片和授权一致性研究提供直接先例。[结构清单与扫描](STRUCTURAL_DISCOVERY.md) · [样本数据](evidence/discovery/current-namespace-trace.json)
 
 IND 和 MED 的同账本配对均观察到，暂时缺失所需 EVIDENCE 时可授权审计原冻结 COMMIT，新领取以 `STATE_UNAVAILABLE` 关闭。恢复原行后的新领取唯一且重试复用；两次复验无工具效果。结构差异限于所测读取面，成熟对照的优势仍未建立。[配对证据](evidence/discovery/audit-claim-availability.json)
+
+## 81 项目录复验
+
+固定干净检出 `ec7714f5eb5a287add2206c469c262a280757677` 的 81 项登记检查全部复现。先运行 17 个新增项，再运行原有 64 项。对照项中的预期存在见证与安全性质按各自判定条件核对。研究验收状态见验收表。[完整复验](evidence/g8/clean-catalogue-81.json)
