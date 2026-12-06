@@ -1,0 +1,27 @@
+{
+  "model_sha256": "4cc8dcd70de09ec7a48dfe0520e90eed0c79448d536499ed8b1a084ce484a284",
+  "raw_sha256": "e3d9e14bfec9a00da6f6f3e84b7d3b30d0b074f765bdb8e475181876e9a29867",
+  "exit": 0,
+  "wall_seconds": 1.25,
+  "command": [
+    "/usr/bin/time",
+    "-p",
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=45",
+    "--prove",
+    "+RTS",
+    "-N1",
+    "-RTS",
+    "acceptance_claim_origin_projection.spthy"
+  ],
+  "initial_timing_wrapper": {
+    "exit": 1,
+    "diagnostic": "time -l attempted sysctl kern.clockrate after Tamarin proof summaries",
+    "raw_sha256": "c99f33cb4e7e9284ba9ad1755edbda097b59742299ad29cc9dbc1086d5f4e3c0"
+  },
+  "evidence_paths": [
+    "evidence/g4/acceptance-claim-origin-projection.log.gz"
+  ]
+}

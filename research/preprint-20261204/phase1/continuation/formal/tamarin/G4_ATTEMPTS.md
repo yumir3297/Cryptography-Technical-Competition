@@ -181,3 +181,11 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 在双分支公开接受入口中记录持有者的公开输出以及 W 验证通过的声明、签名和公钥。删去两个观察事件、诊断引理并还原理论名称即可逐字节恢复原模型，已有规则前后件、限制和引理均继续使用。新公式只要求接受的相同声明、签名与公钥有较早持有者输出。签署声明不含完整业务上下文。Tamarin 的普通签名理论只在匹配的消息及公私钥关系下使验签化简成功。等式限制与原模型相同。[签名理论](https://tamarin-prover.com/manual/master/book/004_cryptographic-messages.html#sec:equational-theories)
 
 独立选择该全轨迹引理运行严格 DFS。良构检查进入后续阶段，推导完成，来源饱和结束。360 秒外层时限由 SIGTERM 终止，未输出引理摘要，记为 `INCONCLUSIVE`。这次未将新公式作为 `sources` 或后续证明前提，也未重新判定原四条引理。[诊断模型](protected_chain_common_w_public_ingress_origin.spthy) · [命令和结果](../../evidence/g4/integrated-public-claim-origin-dfs.json)
+
+### 公开声明来源的上游投影
+
+投影保留同一声明 `<profile,scope,operation,ticket,nonce>`、验签域、线性待接受状态、公开 `Out/In`、相等约束及两个原样的观察事件。Tamarin 1.12.0 与 Maude 3.5.1 严格复跑通过。来源公式与投影可达性分别为 4 步和 9 步，耗时 1.25 秒。首次独立复跑的工具引理摘要相同，`time -l` 随后因沙箱禁止读取内核时钟参数而退出 1，因此改用 `time -p` 并复验退出 0。[模型](acceptance_claim_origin_projection.spthy) · [复验元数据](../../evidence/g4/acceptance-claim-origin-projection.json)
+
+人工迹映射逐项核对如下。保留每次完整注册的 H 密钥和对应公钥。两条原起始规则都分配新鲜操作、动作、Profile、scope 与执行者，并以同一域分离哈希绑定 H 公钥。两个 Guard 都使用登记的 H 公钥，检查其 key ID 与起始上下文一致。在自由哈希符号理论中，这固定同一公钥。抽象 Start 可按原顺序建立各上下文。抹去除接受入口外的上游步骤，由投影 Prepare、Challenge 分别分配原票据和原 nonce，并保留原私有挑战与待接受状态。签署及最终验签使用同一消息、同一公钥和同一签名。上游没有其他 `In/Out`，投影保留所有相关网络事件和先后关系，省略的私有检查只会缩小完整模型可达行为。
+
+该映射支持从投影的全轨迹结论推论完整模型中出现的同名观察事件满足签名来源，依据是人工核对的迹包含。存在见证不能反向迁移。原整合模型的工具判定仍为未决，原四条引理、完整上下文溯源及上游公开网络验证分别继续追踪。

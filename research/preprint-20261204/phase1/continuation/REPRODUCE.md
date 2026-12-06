@@ -600,3 +600,5 @@ cmp "$observed" "$phase1/evidence/g7/external-ap2-dispute-evidence.json"
 从仓库根目录，用已安装比赛依赖的研究解释器运行 `python -m unittest -v competition.tests.test_goal_floor`。原生 13 项回归预期退出 0。[日志](evidence/discovery/goal-floor-controls.log) · [适用条件](STRUCTURAL_DISCOVERY.md#goalfloor-的顺序资源记账)
 
 跨组 GoalFloor 对照从仓库根目录运行 `python research/preprint-20261204/phase1/continuation/implementation/goal_floor_cross_group.py`。用研究解释器，预期退出 0，输出逐字节匹配归档，含一次模拟效果及两条已完成义务。[跨组实测](evidence/discovery/goal-floor-cross-group.json)
+
+在新 scratch 中复制 `formal/tamarin/acceptance_claim_origin_projection.spthy` 并使用已固定的 Tamarin 与 Maude。从该目录执行 `tamarin-prover --quiet --quit-on-warning --derivcheck-timeout=45 --prove +RTS -N1 -RTS acceptance_claim_origin_projection.spthy`。预期良构检查通过，来源证明和可达见证分别为 4 步和 9 步。与原整合模型的迹映射见 G4 记录。[复验输出](evidence/g4/acceptance-claim-origin-projection.json)

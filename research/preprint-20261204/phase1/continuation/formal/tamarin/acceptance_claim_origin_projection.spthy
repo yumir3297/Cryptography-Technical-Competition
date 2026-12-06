@@ -1,0 +1,35 @@
+theory AcceptanceClaimOriginProjection
+begin
+builtins: signing, hashing
+/* Overapproximates upstream reachability: any fresh honest context and registered
+ * holder key may reach preparation. This model proves no full chain reachability. */
+rule Register:
+ [ Fr(~sk) ] --> [ !Key('H',~sk), !Pub('H',pk(~sk)) ]
+rule Start:
+ let ctx = <~operation,~action,~profile,~scope,'H',h(<'ZJJ-KEY-v1','Ed25519',pub>),~executor>
+ in [ !Pub('H',pub), Fr(~operation), Fr(~action), Fr(~profile), Fr(~scope), Fr(~executor) ]
+ --> [ Started(ctx,pub) ]
+rule Prepare:
+ [ Started(ctx,pub), Fr(~ticket) ] --> [ Prepared(ctx,pub,~ticket) ]
+rule Challenge:
+ let ctx = <operation,action,profile,scope,holder,kid,executor>
+     claim = <profile,scope,operation,ticket,~nonce>
+ in [ Prepared(ctx,pub,ticket), Fr(~nonce) ]
+ --> [ AcceptChallenge(ctx,claim,pub,ticket,~nonce), Pending(ctx,pub,ticket,~nonce) ]
+rule HolderSignsAcceptance:
+ let sig = sign(<'COMP-APP-ACCEPT-v1',claim>,sk)
+ in [ AcceptChallenge(ctx,claim,pk(sk),ticket,nonce), !Key('H',sk) ]
+ --[ HolderClaimOutput(claim,sig,pk(sk)) ]-> [ Out(<claim,sig>) ]
+rule FreezeAndAccept:
+ let ctx = <operation,action,profile,scope,holder,kid,executor>
+     claim = <profile,scope,operation,ticket,nonce>
+ in [ Pending(ctx,pub,ticket,nonce), In(<claim,sig>) ]
+ --[ Eq(verify(sig,<'COMP-APP-ACCEPT-v1',claim>,pub),true), AcceptedSignedClaim(claim,sig,pub) ]-> []
+restriction Equality: "All x y #i. Eq(x,y)@i ==> x = y"
+lemma accepted_signed_claim_origin:
+  "All claim sig pub #i. AcceptedSignedClaim(claim,sig,pub)@i ==>
+    (Ex #j. HolderClaimOutput(claim,sig,pub)@j & #j < #i)"
+lemma accepted_signed_claim_exists:
+ exists-trace
+ "Ex claim sig pub #i. AcceptedSignedClaim(claim,sig,pub)@i"
+end
