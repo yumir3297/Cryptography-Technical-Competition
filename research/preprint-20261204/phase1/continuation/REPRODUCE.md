@@ -730,3 +730,11 @@ python scripts/run_checks.py --case tamarin_pay_source_integrated_selected
 ```
 
 预期指定的两条全轨迹引理通过。其他引理按实际专项运行单独登记。
+
+## PAY 来源暂不可读与原票据恢复
+
+```bash
+python scripts/run_checks.py --case tamarin_pay_source_availability --case g7_pay_source_recovery_acceptance
+```
+
+预期三条引理通过，六个真实样本的规范输出与归档一致。

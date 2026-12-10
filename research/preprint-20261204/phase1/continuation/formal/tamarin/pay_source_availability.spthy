@@ -1,0 +1,99 @@
+theory PaySourceAvailability
+begin
+
+builtins: hashing, signing
+
+/*
+ * One flat source dependency and one ORDER identity. C publishes each row
+ * independently, with one source edition per dependency version. The earlier role chain is represented by a declared
+ * packet. The source signature and exact published envelope are checked at
+ * fresh acceptance. Business, role and clock inputs remain abstract.
+ */
+rule Initialize:
+  [ Fr(~order), Fr(~key), Fr(~ref), Fr(~sourceKey), Fr(~base), Fr(~messages) ]
+  --[ DependencyPublished(~order,~key,'initial',~ref) ]->
+  [ Current(~order,~key,'initial',~ref,'unissued'),
+    OrderSlot(~order,'empty'), Availability(~order,'order','initial'),
+    Availability(~order,'dependency','initial'),
+    !Source(~order,~sourceKey,~base,~messages),
+    Out(<~order,~key,~ref,pk(~sourceKey),~base,~messages>) ]
+
+rule UpdateDependency:
+  [ Current(order,key,'initial',old,stage), Fr(~new) ]
+  --[ DependencyPublished(order,key,'updated',~new),
+      DependencySuperseded(order,key,'initial',old) ]->
+  [ Current(order,key,'updated',~new,'unissued'), Out(~new) ]
+
+rule IssueAndPublishSource:
+  let dependency = <key,revision,ref>
+      body = <'PAY-1','Evidence',order,~edition,dependency>
+      envelope = <body,sign(<'ZJJ-SIG-v1',body>,sk)>
+      orderRef = h(<'ZJJ-RECORD-v1','2.6','PAY-1','PAY_EVIDENCE',envelope>)
+  in [ Current(order,key,revision,ref,'unissued'), OrderSlot(order,previous),
+       !Source(order,sk,base,messages), Fr(~edition) ]
+  --[ SourcePublished(order,~edition,orderRef,dependency) ]->
+  [ Current(order,key,revision,ref,'issued'), OrderSlot(order,orderRef),
+    Out(<envelope,orderRef>) ]
+
+rule Prepare:
+  [ In(<order,edition,orderRef,dependency,basis,declared>), Fr(~ticket) ]
+  --[ Prepared(order,edition,orderRef,dependency,~ticket) ]->
+  [ Ticket(order,edition,orderRef,dependency,basis,declared,~ticket) ]
+
+rule Accept:
+  let dependency = <key,revision,ref>
+      body = <'PAY-1','Evidence',order,edition,dependency>
+      envelope = <body,sig>
+      orderRef = h(<'ZJJ-RECORD-v1','2.6','PAY-1','PAY_EVIDENCE',envelope>)
+      basis = <base,orderRef,dependency>
+      declared = <messages,orderRef,dependency>
+  in [ Ticket(order,edition,orderRef,dependency,basis,declared,ticket),
+       In(envelope), Current(order,key,revision,ref,'issued'), OrderSlot(order,orderRef),
+       !Source(order,sk,base,messages), Availability(order,'order',orderRead), !Readable(orderRead),
+       Availability(order,'dependency',depRead), !Readable(depRead) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',body>,pk(sk)),true),
+      Accepted(order,edition,orderRef,dependency,ticket),
+      Frozen(order,orderRef,dependency,basis,declared) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+rule TemporarilyUnavailable:
+  [ Availability(order,kind,'initial') ]
+  --[ Unavailable(order,kind) ]->
+  [ Availability(order,kind,'unavailable') ]
+
+rule Restore:
+  [ Availability(order,kind,'unavailable') ]
+  --[ Restored(order,kind) ]->
+  [ Availability(order,kind,'restored') ]
+
+rule ReadableStates:
+  [] --> [ !Readable('initial'), !Readable('restored') ]
+
+lemma acceptance_during_outage_requires_prior_restore:
+  "All order kind edition ref dep ticket #u #a.
+    Unavailable(order,kind)@u & Accepted(order,edition,ref,dep,ticket)@a & #u < #a
+    ==> (Ex #r. Restored(order,kind)@r & #u < #r & #r < #a)"
+
+lemma prepared_ticket_survives_restoration:
+  exists-trace
+  "Ex order kind edition ref dep ticket #s #p #u #r #a.
+    SourcePublished(order,edition,ref,dep)@s
+    & Prepared(order,edition,ref,dep,ticket)@p
+    & Unavailable(order,kind)@u & Restored(order,kind)@r
+    & Accepted(order,edition,ref,dep,ticket)@a
+    & #s < #p & #p < #u & #u < #r & #r < #a"
+
+lemma prepared_ticket_survives_both_restorations:
+  exists-trace
+  "Ex order edition ref dep ticket #s #p #u #v #r #q #a.
+    SourcePublished(order,edition,ref,dep)@s
+    & Prepared(order,edition,ref,dep,ticket)@p
+    & Unavailable(order,'order')@u & Unavailable(order,'dependency')@v
+    & Restored(order,'order')@r & Restored(order,'dependency')@q
+    & Accepted(order,edition,ref,dep,ticket)@a
+    & #s < #p & #p < #u & #u < #v & #v < #r & #r < #q & #q < #a"
+
+end

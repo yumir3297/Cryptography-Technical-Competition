@@ -1,0 +1,52 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "argv": [
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--stop-on-trace=DFS",
+    "--prove",
+    "+RTS",
+    "-N1",
+    "-RTS",
+    "pay_source_availability.spthy"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 8.33,
+  "model_sha256": "cfa3597699469e8b5ed70f5cfe8b1e3b48beab60a958075a7f31794197b4161b",
+  "raw_log_sha256": "042ea5d55114f9cc351f44f64bdcddca3130913b62a0eb0652ac438daf6d131e",
+  "lemmas": [
+    {
+      "id": "acceptance_during_outage_requires_prior_restore",
+      "quantifier": "all-traces",
+      "steps": 23,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "prepared_ticket_survives_restoration",
+      "quantifier": "exists-trace",
+      "steps": 24,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "prepared_ticket_survives_both_restorations",
+      "quantifier": "exists-trace",
+      "steps": 26,
+      "status": "PROVED_SYMBOLIC"
+    }
+  ],
+  "initial_scope": "Single readability token (two verified lemmas)",
+  "initial_model_sha256": "f5f1995ea98c886eb3c048d763f9aa5dba01a2ca6ed2d83c68ae3193f32ade90",
+  "native_sha256": "422deae3a6e51f3f6d6cca894204430419d0c44e2b76be21ee8857bd2dbe7714",
+  "native_cases": 6,
+  "evidence_paths": [
+    "evidence/g7/pay-source-recovery-acceptance.json",
+    "evidence/g4/pay-source-availability-final.raw.log.gz",
+    "evidence/g4/pay-source-availability-initial.raw.log.gz",
+    "evidence/g4/pay-source-availability-initial-model.spthy.gz"
+  ]
+}
