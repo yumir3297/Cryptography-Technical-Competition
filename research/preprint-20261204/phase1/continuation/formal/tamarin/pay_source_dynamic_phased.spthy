@@ -1,0 +1,82 @@
+theory PaySourceDynamicPhased
+begin
+
+builtins: hashing, signing
+
+/*
+ * One flat source dependency and one ORDER identity. C publishes each row
+ * independently, with one source edition per dependency version. The earlier role chain is represented by a declared
+ * packet. The source signature and exact published envelope are checked at
+ * fresh acceptance. Business, role and clock inputs remain abstract.
+ */
+rule Initialize:
+  [ Fr(~order), Fr(~key), Fr(~ref), Fr(~sourceKey), Fr(~base), Fr(~messages) ]
+  --[ DependencyPublished(~order,~key,'initial',~ref) ]->
+  [ Current(~order,~key,'initial',~ref,'unissued'),
+    OrderSlot(~order,'empty'),
+    !Source(~order,~sourceKey,~base,~messages),
+    Out(<~order,~key,~ref,pk(~sourceKey),~base,~messages>) ]
+
+rule UpdateDependency:
+  [ Current(order,key,'initial',old,stage), Fr(~new) ]
+  --[ DependencyPublished(order,key,'updated',~new),
+      DependencySuperseded(order,key,'initial',old) ]->
+  [ Current(order,key,'updated',~new,'unissued'), Out(~new) ]
+
+rule IssueAndPublishSource:
+  let dependency = <key,revision,ref>
+      body = <'PAY-1','Evidence',order,~edition,dependency>
+      envelope = <body,sign(<'ZJJ-SIG-v1',body>,sk)>
+      orderRef = h(<'ZJJ-RECORD-v1','2.6','PAY-1','PAY_EVIDENCE',envelope>)
+  in [ Current(order,key,revision,ref,'unissued'), OrderSlot(order,previous),
+       !Source(order,sk,base,messages), Fr(~edition) ]
+  --[ SourcePublished(order,~edition,orderRef,dependency) ]->
+  [ Current(order,key,revision,ref,'issued'), OrderSlot(order,orderRef),
+    Out(<envelope,orderRef>) ]
+
+rule Prepare:
+  [ In(<order,edition,orderRef,dependency,basis,declared>), Fr(~ticket) ]
+  --[ Prepared(order,edition,orderRef,dependency,~ticket) ]->
+  [ Ticket(order,edition,orderRef,dependency,basis,declared,~ticket) ]
+
+rule Accept:
+  let dependency = <key,revision,ref>
+      body = <'PAY-1','Evidence',order,edition,dependency>
+      envelope = <body,sig>
+      orderRef = h(<'ZJJ-RECORD-v1','2.6','PAY-1','PAY_EVIDENCE',envelope>)
+      basis = <base,orderRef,dependency>
+      declared = <messages,orderRef,dependency>
+  in [ Ticket(order,edition,orderRef,dependency,basis,declared,ticket),
+       In(envelope), Current(order,key,revision,ref,'issued'), OrderSlot(order,orderRef),
+       !Source(order,sk,base,messages) ]
+  --[ Eq(verify(sig,<'ZJJ-SIG-v1',body>,pk(sk)),true),
+      Accepted(order,edition,orderRef,dependency,ticket),
+      Frozen(order,orderRef,dependency,basis,declared) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma accepted_source_is_current_and_frozen:
+  "All order edition orderRef key revision ref ticket #a.
+    Accepted(order,edition,orderRef,<key,revision,ref>,ticket)@a
+    ==> (Ex #d #s #p base messages.
+       DependencyPublished(order,key,revision,ref)@d
+     & SourcePublished(order,edition,orderRef,<key,revision,ref>)@s
+     & Prepared(order,edition,orderRef,<key,revision,ref>,ticket)@p
+     & Frozen(order,orderRef,<key,revision,ref>,<base,orderRef,<key,revision,ref>>,
+              <messages,orderRef,<key,revision,ref>>)@a
+     & #d < #s & #s < #a & #p < #a
+     & not (Ex #u. DependencySuperseded(order,key,revision,ref)@u & #d < #u & #u < #a))"
+
+lemma prepared_then_dependency_update_then_accept_exists:
+  exists-trace
+  "Ex order key old new epoch1 epoch2 orderRef1 orderRef2 ticket1 ticket2 #old #p #u #s #a.
+    SourcePublished(order,epoch1,orderRef1,<key,'initial',old>)@old
+    & Prepared(order,epoch1,orderRef1,<key,'initial',old>,ticket1)@p
+    & DependencySuperseded(order,key,'initial',old)@u
+    & SourcePublished(order,epoch2,orderRef2,<key,'updated',new>)@s
+    & Accepted(order,epoch2,orderRef2,<key,'updated',new>,ticket2)@a
+    & #old < #p & #p < #u & #u < #s & #s < #a & not (ticket1 = ticket2)"
+
+end

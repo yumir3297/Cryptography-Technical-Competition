@@ -706,3 +706,11 @@ python scripts/run_checks.py --case tamarin_pay_nested_source_reference --case p
 ```
 
 预期两个引理通过，类型审计的规范输出与归档逐字节一致。
+
+## PAY 来源依赖动态更新
+
+```bash
+python scripts/run_checks.py --case tamarin_pay_source_dynamic_phased --case g7_pay_source_dynamic_acceptance
+```
+
+预期两条分阶段引理通过，三次真实更新与重新接受结果逐字节匹配。
