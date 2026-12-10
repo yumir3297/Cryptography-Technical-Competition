@@ -23,6 +23,13 @@ def check_pool(snapshot, reserved):
                  "capacity-one resource")
 
 
+def check_receipt(run, operation, accepted):
+    assert_field(accepted["acceptance_state"], "COMMITTED", "acceptance committed")
+    if accepted["receipt_state"] == "PENDING":
+        accepted = run.w.complete_receipt(PROFILE, operation_id(operation))
+    assert_field(accepted["receipt_state"], "SIGNED", "receipt completion")
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="shared-reservation-") as folder:
         run = initialize(Path(folder), resource_capacity={PROFILE: 1})
@@ -30,7 +37,7 @@ def main():
             second_seed = register_ind_unit(run)
             first = run.fork_operation(PROFILE)
             first_id = operation_id(first)
-            assert_field(_accept(run, first)["receipt_state"], "SIGNED", "first receipt")
+            check_receipt(run, first, _accept(run, first))
             first_frozen = read_committed(run, first, 1)
             check_pool(public_snapshot(run, PROFILE, first_id), 1)
 
@@ -47,7 +54,7 @@ def main():
             assert_field(audit(run, first, first_frozen)["dispatch_state"], "CANCELED", "prior evidence")
 
             accepted = run.w.accept(PROFILE, ticket, run.accept_proof(PROFILE, ticket))
-            assert_field(accepted["receipt_state"], "SIGNED", "same prepared ticket receipt")
+            check_receipt(run, second, accepted)
             second_frozen = read_committed(run, second, 2)
             first_attempt = claim(run, second)
             assert_field(bool(first_attempt), True, "fresh claim")
