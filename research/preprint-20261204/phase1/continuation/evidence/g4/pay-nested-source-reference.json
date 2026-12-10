@@ -1,0 +1,48 @@
+{
+  "model_sha256": "1a88d81a2ca8341da270042d55dfbecd22788f0392cb186291a46da912b91e82",
+  "argv": [
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=40",
+    "--stop-on-trace=DFS",
+    "--prove",
+    "+RTS",
+    "-N1",
+    "-RTS",
+    "pay_nested_source_reference.spthy"
+  ],
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "exit_code": 0,
+  "lemmas": [
+    {
+      "id": "matching_nested_order_reference_unreachable",
+      "quantifier": "all-traces",
+      "steps": 1,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "flat_reference_check_reachable",
+      "quantifier": "exists-trace",
+      "steps": 2,
+      "status": "PROVED_SYMBOLIC"
+    }
+  ],
+  "raw_log_sha256": "c76950db3fc57c09231f21a3a08a63391d049d042f7a7a7a593ed1a30a1a8a9d",
+  "evidence_paths": [
+    "evidence/g4/pay-nested-source-reference.raw.log.gz",
+    "evidence/g4/pay-nested-source-schema.json"
+  ],
+  "initial": {
+    "exit_code": 1,
+    "reason": "unguarded negative trace formula",
+    "model_sha256": "53e27ad2c01a001a5411331f415b2be262a0b2d2aab6ab7f369cce397dd312d7",
+    "evidence_paths": [
+      "evidence/g4/pay-nested-source-reference-initial.raw.log.gz",
+      "evidence/g4/pay-nested-source-reference-initial.spthy.gz"
+    ]
+  }
+}

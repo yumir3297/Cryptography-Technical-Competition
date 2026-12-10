@@ -315,3 +315,11 @@ Tamarin 1.12.0 严格运行验证四条全轨迹引理，包括冻结投影与�
 在坐标互异、每条都匹配当前行、所有允许的嵌套都重放根清单的抽象下，设原始大小为 N、上限为 L。若 N 小于 L，每个坐标至多触发一次重放，队列有限且可清空。若 N 大于 L，处理完 L 个坐标时仍有未访问项。若 N 等于 L 且无重放，处理最后一项后队列清空。若 N 等于 L 且存在重放，首次重放发生在原始队列清空之前时，LIFO 保留原始队列的剩余项，直到重放副本访问全部坐标。首次重放发生在最后一项时，也会留下待处理副本。上限在去重前检查，因此这两种重放路径均停止。抽象运行独立比较该判定与队列执行，覆盖 4,599 个小规模组合及 66 个边界组合。嵌套重放的抽象路径只说明队列语义，尚无对应的可达签名 ORDER 实例。
 
 真实正例分别由 C 发布 63、64 个辅助 BEHAVIOR 记录，E 签署这些精确坐标及版本，随后运行正常 PAY CLEAR 组装和接受。独立推导、六份签名声明、最终 Guard 和 COMMIT 匹配，X 回执验证通过。两例冻结 78、79 项，说明 64 项检查作用于来源队列。未对高于上限的真实事务端点运行测试。全 S3 状态继续为未决。[复验脚本](../../implementation/pay_source_worklist_boundary.py) · [机器结果](../../evidence/g7/pay-source-worklist-boundary.json)
+
+## 同一嵌套来源的记录引用
+
+针对上一批抽象队列结果，重新检查哪些现行行可携带来源信封。静态审计交叉读取 legacy 允许的命名空间、PAY 适配器的行类型映射及实际载入的 PAY 模式。交集中的 KEY、ROLE、TASK、EXPERIENCE 的 value 为闭合对象，BEHAVIOR 在适配器另有精确字段检查。只有 ORDER 的 PAY_EVIDENCE value 可携带 `source_envelope`。legacy CONFIG 在该映射中缺少对应类型。审计读取代码与模式，不修改生产输入。[审计脚本](../../implementation/pay_nested_source_schema_audit.py) · [类型结果](../../evidence/g4/pay-nested-source-schema.json)
+
+设 D 是根信封中的某一个 ORDER 条目，r 是其声明引用。通过适配器的精确行校验要求 `r = rec_ref(ORDER)`。若又通过 `nested == root`，ORDER 的完整 value 中就包含根信封，而该信封已包含引用 r。Tamarin 把记录引用建模为自由散列构造子，保留选中条目及嵌套信封的位置，令其余字段任意。两个等式要求 r 等于以 r 为真子项的有限项。该模型验证匹配的嵌套事件不可达，同时找到平坦引用检查的可达见证。证明不依赖控制发布或来源签名的细节，因为任意候选均可进入投影。初稿的否定公式不符合守卫语法，修订为否定存在后通过严格检查。[模型](pay_nested_source_reference.spthy) · [运行记录](../../evidence/g4/pay-nested-source-reference.json)
+
+此结果把上一批抽象重放路径的适用范围进一步限定为队列模型。对相同序列化和 SHA-256 的具体实现，等式是一个自引用的散列固定点约束。自由项的不可达性未证明具体散列不存在固定点，普通抗碰撞本身也不足以推出固定点不存在。模型与真实 63、64 项平坦来源正例相容。动态授权和完整 S3 状态继续为未决。[计算引用](../../../../../../competition/support/wire.py#L95-L98) · [真实边界结果](../../evidence/g7/pay-source-worklist-boundary.json)

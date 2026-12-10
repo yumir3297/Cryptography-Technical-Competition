@@ -698,3 +698,11 @@ python scripts/run_checks.py --case g7_pay_source_worklist_boundary --case g7_pa
 ```
 
 首项复验抽象集合判定与两个真实接受边界样本。两项的规范输出均应与已归档结果逐字节一致。
+
+## PAY 嵌套来源引用
+
+```bash
+python scripts/run_checks.py --case tamarin_pay_nested_source_reference --case pay_nested_source_schema_audit
+```
+
+预期两个引理通过，类型审计的规范输出与归档逐字节一致。

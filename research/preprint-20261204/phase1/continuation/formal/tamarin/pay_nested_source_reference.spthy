@@ -1,0 +1,41 @@
+theory PayNestedSourceReference
+begin
+
+builtins: hashing
+
+/*
+ * A selected legacy dependency edge in a root source envelope. The other
+ * elements of the signed list are abstracted by prefix and suffix. The
+ * current ORDER record includes its nested source envelope in its record
+ * reference. Successful raw signature and C publication checks are assumed:
+ * the model permits arbitrary candidate envelopes and arbitrary other record
+ * fields as an overapproximation of those successful checks.
+ */
+
+rule CheckNestedOrderReference:
+  let root = <'v25-pay-source',header,
+              <scope,otherBody,<before,<key,revision,declaredRef>,after>>,signature>
+      row = <'ZJJ-RECORD-v1','2.6','PAY-1','PAY_EVIDENCE',scope,
+             <otherRecordFields,nested>>
+  in [ In(<root,otherRecordFields,nested>) ]
+  --[ Eq(nested,root), Eq(declaredRef,h(row)),
+      CheckedNestedOrderReference(root,key,revision,declaredRef) ]->
+  [ ]
+
+rule CheckFlatReference:
+  let reference = h(<'ZJJ-RECORD-v1','2.6','PAY-1','KEY_GRANT',scope,fields>)
+  in [ In(<key,revision,scope,fields>) ]
+  --[ CheckedFlatReference(key,revision,reference) ]->
+  [ ]
+
+restriction Equality:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma matching_nested_order_reference_unreachable:
+  "not (Ex root key revision ref #i. CheckedNestedOrderReference(root,key,revision,ref)@i)"
+
+lemma flat_reference_check_reachable:
+  exists-trace
+  "Ex key revision ref #i. CheckedFlatReference(key,revision,ref)@i"
+
+end
