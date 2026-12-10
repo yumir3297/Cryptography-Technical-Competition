@@ -714,3 +714,11 @@ python scripts/run_checks.py --case tamarin_pay_source_dynamic_phased --case g7_
 ```
 
 预期两条分阶段引理通过，三次真实更新与重新接受结果逐字节匹配。
+
+## 同一来源依赖版本的重复发布
+
+```bash
+python scripts/run_checks.py --case tamarin_pay_source_republication_state --case g7_pay_source_republication_acceptance
+```
+
+预期三条状态引理通过，三个真实风险分支的输出逐字节匹配。

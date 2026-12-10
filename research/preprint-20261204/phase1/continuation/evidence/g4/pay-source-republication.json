@@ -1,0 +1,71 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "argv": [
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--stop-on-trace=DFS",
+    "--prove",
+    "+RTS",
+    "-N1",
+    "-RTS",
+    "pay_source_republication_state.spthy"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 3.39,
+  "model_sha256": "ffa2e3e37973caf7e6f853730580b1145f18c7d504d84c8c7cb942ba54412202",
+  "lemmas": [
+    {
+      "id": "accepted_edition_is_latest",
+      "quantifier": "all-traces",
+      "steps": 26,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "accepted_dependency_is_latest",
+      "quantifier": "all-traces",
+      "steps": 7,
+      "status": "PROVED_SYMBOLIC"
+    },
+    {
+      "id": "accepts_third_edition_at_same_dependency_version",
+      "quantifier": "exists-trace",
+      "steps": 17,
+      "status": "PROVED_SYMBOLIC"
+    }
+  ],
+  "raw_log_sha256": "667f4e285aede53aabbdbad0d3bb16f51c56d3bd8636eaf806e4d240ca37e209",
+  "initial": {
+    "argv": [
+      "tamarin-prover",
+      "--quiet",
+      "--quit-on-warning",
+      "--derivcheck-timeout=30",
+      "--stop-on-trace=DFS",
+      "--prove",
+      "+RTS",
+      "-N1",
+      "-RTS",
+      "pay_source_republication_state.spthy"
+    ],
+    "exit_code": 0,
+    "model_sha256": "64e67062478836e00759e0ebc1b85623542e1cfdc6e1b77015ba846557b68ca0",
+    "witness_status": "FALSIFIED_IN_INITIAL_MODEL",
+    "cause": "No public output of the fresh dependency coordinate and version"
+  },
+  "manual_projection_from_sha256": "df5c1b2dd3444149e89a77ffdee75873821b096317ade394312d090cee90db4d",
+  "native": {
+    "cases": 3,
+    "sha256": "9e8bab95c0fc0e970a9cb831eca35e7dac4d8e5897aad132fc8d1b26b6b7584d"
+  },
+  "evidence_paths": [
+    "evidence/g7/pay-source-republication-acceptance.json",
+    "evidence/g4/pay-source-republication-state.raw.log.gz",
+    "evidence/g4/pay-source-republication-initial.raw.log.gz",
+    "evidence/g4/pay-source-republication-initial-model.spthy.gz"
+  ]
+}

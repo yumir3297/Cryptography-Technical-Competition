@@ -1,0 +1,57 @@
+theory PaySourceRepublicationState
+begin
+
+/*
+ * Latest ORDER publication with unbounded republication and a single
+ * dependency update. Wire signatures are checked by the concrete model.
+ * Fresh edition names stand for distinct ORDER record references.
+ */
+rule Initialize:
+  [ Fr(~order), Fr(~key), Fr(~version) ]
+  --[ DependencyPublished(~order,~key,'initial',~version) ]->
+  [ Current(~order,~key,'initial',~version), OrderSlot(~order,'empty'), Out(<~order,~key,~version>) ]
+
+rule UpdateDependency:
+  [ Current(order,key,'initial',version), Fr(~new) ]
+  --[ DependencySuperseded(order,key,'initial',version),
+      DependencyPublished(order,key,'updated',~new) ]->
+  [ Current(order,key,'updated',~new), Out(~new) ]
+
+rule PublishSource:
+  [ OrderSlot(order,old), Fr(~edition), In(declaredDep) ]
+  --[ OrderSuperseded(order,old), SourcePublished(order,~edition,declaredDep) ]->
+  [ OrderSlot(order,~edition), !PublishedEdition(order,~edition,declaredDep), Out(~edition) ]
+
+rule Prepare:
+  [ In(<order,edition,dep>), Fr(~ticket) ]
+  --[ Prepared(order,edition,dep,~ticket) ]->
+  [ Ticket(order,edition,dep,~ticket) ]
+
+rule Accept:
+  [ Current(order,key,phase,version)[no_precomp], OrderSlot(order,edition)[no_precomp],
+    Ticket(order,edition,<key,phase,version>,ticket),
+    !PublishedEdition(order,edition,<key,phase,version>) ]
+  --[ Accepted(order,edition,<key,phase,version>,ticket) ]->
+  [ ]
+
+lemma accepted_edition_is_latest:
+  "All order edition dependency ticket #a.
+    Accepted(order,edition,dependency,ticket)@a ==>
+      (Ex #p. SourcePublished(order,edition,dependency)@p & #p < #a)
+      & not (Ex #s. OrderSuperseded(order,edition)@s & #s < #a)"
+
+lemma accepted_dependency_is_latest:
+  "All order edition key phase version ticket #a.
+    Accepted(order,edition,<key,phase,version>,ticket)@a ==>
+      (Ex #p. DependencyPublished(order,key,phase,version)@p & #p < #a)
+      & not (Ex #s. DependencySuperseded(order,key,phase,version)@s & #s < #a)"
+
+lemma accepts_third_edition_at_same_dependency_version:
+  exists-trace
+  "Ex order first second third dep ticket1 ticket2 #p #a #b #c #f.
+     SourcePublished(order,first,dep)@p & Prepared(order,first,dep,ticket1)@a
+   & SourcePublished(order,second,dep)@b & SourcePublished(order,third,dep)@c
+   & Accepted(order,third,dep,ticket2)@f
+   & #p < #a & #a < #b & #b < #c & #c < #f"
+
+end
