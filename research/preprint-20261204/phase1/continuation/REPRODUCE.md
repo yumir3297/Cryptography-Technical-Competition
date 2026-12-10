@@ -722,3 +722,11 @@ python scripts/run_checks.py --case tamarin_pay_source_republication_state --cas
 ```
 
 预期三条状态引理通过，三个真实风险分支的输出逐字节匹配。
+
+## 反复 ORDER 发布的整合证明
+
+```bash
+python scripts/run_checks.py --case tamarin_pay_source_integrated_selected
+```
+
+预期指定的两条全轨迹引理通过。其他引理按实际专项运行单独登记。

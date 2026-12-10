@@ -1,0 +1,115 @@
+{
+  "tool_versions": {
+    "tamarin": "1.12.0",
+    "maude": "3.5.1"
+  },
+  "runs": {
+    "selected": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=30",
+        "--stop-on-trace=DFS",
+        "--prove=accepted_packet_was_prepared_and_frozen",
+        "--prove=accepted_edition_is_current",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "pay_source_republication_integrated.spthy"
+      ],
+      "exit_status": 0,
+      "seconds": 2.19,
+      "evidence_paths": [
+        "evidence/g4/pay-source-republication-integrated-selected.raw.log.gz"
+      ],
+      "raw_sha256": "518727cfd64edffeb84e460fb5cacf7f5d0cd3b1afe403b0fcf225de1bdf46b6",
+      "verified_lemmas": [
+        {
+          "id": "accepted_packet_was_prepared_and_frozen",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 3,
+          "evidence_paths": [
+            "evidence/g4/pay-source-republication-integrated-selected.raw.log.gz"
+          ]
+        },
+        {
+          "id": "accepted_edition_is_current",
+          "quantifier": "all-traces",
+          "status": "PROVED_SYMBOLIC",
+          "steps": 25,
+          "evidence_paths": [
+            "evidence/g4/pay-source-republication-integrated-selected.raw.log.gz"
+          ]
+        }
+      ]
+    },
+    "all-dfs": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=30",
+        "--stop-on-trace=DFS",
+        "--prove",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "pay_source_republication_integrated.spthy"
+      ],
+      "exit_status": -15,
+      "seconds": 55.03,
+      "evidence_paths": [
+        "evidence/g4/pay-source-republication-integrated-all-dfs.raw.log.gz"
+      ],
+      "raw_sha256": "aaf590643080f666fa538dae1484c7e360e9b059be16efc3bf61401ab7f38ede",
+      "verified_lemmas": []
+    },
+    "witness-dfs": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=30",
+        "--stop-on-trace=DFS",
+        "--prove=third_source_edition_after_preparation_is_reachable",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "pay_source_republication_integrated.spthy"
+      ],
+      "exit_status": -15,
+      "seconds": 45.02,
+      "evidence_paths": [
+        "evidence/g4/pay-source-republication-integrated-witness-dfs.raw.log.gz"
+      ],
+      "raw_sha256": "aaf590643080f666fa538dae1484c7e360e9b059be16efc3bf61401ab7f38ede",
+      "verified_lemmas": []
+    },
+    "witness-bfs": {
+      "argv": [
+        "tamarin-prover",
+        "--quiet",
+        "--quit-on-warning",
+        "--derivcheck-timeout=30",
+        "--stop-on-trace=BFS",
+        "--prove=third_source_edition_after_preparation_is_reachable",
+        "+RTS",
+        "-N1",
+        "-RTS",
+        "pay_source_republication_integrated.spthy"
+      ],
+      "exit_status": -15,
+      "seconds": 35.02,
+      "evidence_paths": [
+        "evidence/g4/pay-source-republication-integrated-witness-bfs.raw.log.gz"
+      ],
+      "raw_sha256": "965e9aa3b9d3b6efded4db234ecaf0940866a3a3f3022989aea211aeee166a17",
+      "verified_lemmas": []
+    }
+  },
+  "model_sha256": "310b9cd47ff6f32a89c8c364f2cfecf706418e835547dbd060fcef9715984708",
+  "prior_model_sha256": "df5c1b2dd3444149e89a77ffdee75873821b096317ade394312d090cee90db4d",
+  "prior_rules_restrictions_lemmas_unchanged_after_removing_annotation_and_observation": true
+}
