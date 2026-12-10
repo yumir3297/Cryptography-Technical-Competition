@@ -682,3 +682,11 @@ python scripts/run_checks.py --case tamarin_paired_authority_state --case g7_pai
 ```bash
 python scripts/run_checks.py --case tamarin_acceptance_dependency_coverage --case g7_accepted_projection_matrix
 ```
+
+## PAY 来源重叠依赖
+
+```bash
+python scripts/run_checks.py --case tamarin_pay_source_overlap --case g7_pay_source_projection_acceptance
+```
+
+预期三条引理通过，12 个真实接受样本与归档 JSON 逐字节一致。[运行记录](evidence/g4/pay-source-overlap.json)

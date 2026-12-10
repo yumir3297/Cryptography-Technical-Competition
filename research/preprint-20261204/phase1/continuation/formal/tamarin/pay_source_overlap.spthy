@@ -1,0 +1,72 @@
+theory PaySourceOverlap
+begin
+
+builtins: signing, hashing
+
+/* Two current KEY coordinates already present in message dependencies.
+ * E also belongs to the original Basis. G is outside the original Basis.
+ * The four source shapes stand for canonical subsets of these two rows.
+ * This projection models the source-to-derived-set boundary, using immutable
+ * KEY rows and no nested source envelopes or ORDER version history.
+ */
+rule Setup:
+  [ Fr(~order), Fr(~eRow), Fr(~gRow), Fr(~basisRest), Fr(~messagesRest), Fr(~sk) ]
+  --[ Snapshot(~order,~eRow,~gRow) ]->
+  [ !SourceKey(~order,~sk), !SourcePublic(~order,pk(~sk),~eRow,~gRow,~basisRest,~messagesRest),
+    Out(~order) ]
+
+rule SourceShapes:
+  [] -->
+  [ !SourceShape('none','none', 'none'), !SourceShape('E','added','none'),
+    !SourceShape('G','none','added'), !SourceShape('both','added','added') ]
+
+rule SignAndPublish:
+  let edges = <eChoice,gChoice>
+      body = <'PAY-1','Evidence',order,shape,edges>
+  in [ !SourceKey(order,sk), !SourcePublic(order,pk(sk),eRow,gRow,basisRest,messagesRest),
+       !SourceShape(shape,eMode,gMode), !Represent(eMode,eRow,eChoice), !Represent(gMode,gRow,gChoice) ]
+  --[ SourcePublished(order,shape,edges) ]->
+  [ !PublishedOrder(order,h(<'ZJJ-OBJ-v1',body>)),
+    Out(<body,sign(<'ZJJ-SIG-v1',body>,sk)>) ]
+
+rule RepresentCurrentRows:
+  [ !SourcePublic(order,pub,eRow,gRow,basisRest,messagesRest) ] -->
+  [ !Represent('none',eRow,'absent'), !Represent('added',eRow,<'present',eRow>),
+    !Represent('none',gRow,'absent'), !Represent('added',gRow,<'present',gRow>) ]
+
+rule Derive:
+  let body = <'PAY-1','Evidence',order,shape,<eChoice,gChoice>>
+      basis = <basisRest,eRow,gChoice>
+      messages = <messagesRest,eRow,gRow>
+  in [ !SourcePublic(order,pub,eRow,gRow,basisRest,messagesRest),
+       !PublishedOrder(order,h(<'ZJJ-OBJ-v1',body>)), In(<body,sig>),
+       !SourceShape(shape,eMode,gMode), !Represent(eMode,eRow,eChoice), !Represent(gMode,gRow,gChoice) ]
+  --[ SignatureOK(verify(sig,<'ZJJ-SIG-v1',body>,pub)),
+      DerivedSourceProjection(order,shape,eRow,gRow,basisRest,messagesRest,basis,messages) ]->
+  [ ]
+
+restriction VerifiedSignature:
+  "All x #i. SignatureOK(x)@i ==> x = true"
+
+lemma source_projection_keeps_exact_overlap:
+  "All order shape eRow gRow basisRest messagesRest basis messages #i.
+    DerivedSourceProjection(order,shape,eRow,gRow,basisRest,messagesRest,basis,messages)@i ==>
+      (messages = <messagesRest,eRow,gRow> &
+        ((basis = <basisRest,eRow,'absent'> & (shape = 'none' | shape = 'E')) |
+         (basis = <basisRest,eRow,<'present',gRow>> & (shape = 'G' | shape = 'both'))))"
+
+lemma source_projection_has_published_exact_edges:
+  "All order shape eRow gRow basisRest messagesRest basis messages #i.
+    DerivedSourceProjection(order,shape,eRow,gRow,basisRest,messagesRest,basis,messages)@i ==>
+      (Ex #p edges. SourcePublished(order,shape,edges)@p & #p < #i &
+        ((shape = 'none' & edges = <'absent','absent'>) |
+         (shape = 'E' & edges = <<'present',eRow>,'absent'>) |
+         (shape = 'G' & edges = <'absent',<'present',gRow>>) |
+         (shape = 'both' & edges = <<'present',eRow>,<'present',gRow>>)))"
+
+lemma both_source_edges_reach_projection:
+  exists-trace
+  "Ex order eRow gRow basisRest messagesRest basis messages #i.
+    DerivedSourceProjection(order,'both',eRow,gRow,basisRest,messagesRest,basis,messages)@i"
+
+end

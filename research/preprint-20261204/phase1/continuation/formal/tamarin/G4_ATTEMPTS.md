@@ -299,3 +299,11 @@ PAY 模型把 POLICY、TASK、ORDER、EXPERIENCE、BEHAVIOR 与 H、E 资格归�
 PAY 的 Basis 保留业务项、H/E 凭据组及已归并来源项。消息投影另外包含 G/X/U，FLAG 或 INSUFFICIENT 还包含 V。三条 IND 路径和两个 MED 模板采用场景规则表，其中仅 IND 的 INSPECT 加入 QUALITY_REVIEW，MED 两个模板均要求 CLINICAL_REVIEW。场景 Basis 与消息依赖采用同一投影。模型中的项表示已规范化的依赖组，使用符号项等式核对。PAY 的风险结果、已认证来源闭包及场景可执行路径都是上游输入。
 
 Tamarin 1.12.0 严格运行验证四条全轨迹引理，包括冻结投影与独立推导的一致性、同一准备包、PAY 复核用途及场景复核用途。八条正常可达见证覆盖三种 PAY 风险结果、三条 IND 路径和两个 MED 模板。申请包的报文引用是抽象输入。模型省略逐报文实际验签与复核签名、动态权威、时钟、提交资源及具体规范编码，故目前是 S3 的组成证据。七组真实正常接受回归复跑得到此前完全相同的 JSON，独立核对 Basis、签名消息声明和冻结投影。MED 两个模板的符号见证只有默认模板获得该矩阵的真实接受证据。现有 PAY 合法来源依赖用例也通过，其范围为适配器推导。[模型](acceptance_dependency_coverage.spthy) · [运行记录](../../evidence/g4/acceptance-dependency-coverage.json)
+
+## PAY 认证来源的重叠依赖
+
+对来源声明与固定角色依赖的交集建立模型。E 与 G 的 KEY 身份及当前行由可信初始化分别确定。来源签名绑定四种规范化声明形状之一，发布保存受保护内容引用。投影核对来源签名、该引用及两项的精确行值，再导出 Basis 和消息依赖。模型验证两项全轨迹性质及双边可达见证。初稿的工具诊断为未绑定的 let 变量和无守卫量词，修订后严格运行通过。[模型](pay_source_overlap.spthy) · [证明记录](../../evidence/g4/pay-source-overlap.json)
+
+实现路径会在现行授权快照中校验来源声明，按命名空间和键归并。对正常 PAY 的 CLEAR、FLAG、INSUFFICIENT 各执行四种有效 ORDER 发布，来源声明分别为空、E、G、E 和 G。发布前后逐项比较非 ORDER 行。E 的 KEY 已在原 Basis 与消息依赖中，G 的 KEY 已在消息依赖中。包含 G 的六个样本均在 Basis 新增精确的 G KEY 行。12 个样本的消息投影均无非 ORDER 行变化，复核用途保持一致。核对独立投影、所有角色签名、最终 Guard、COMMIT 和 X 回执。ORDER 自身的合法发布会变更其版本与引用，报告中的去重结论单独观察其余行。[适配器](../../../../../../competition/profiles/authorization_pay.py#L118-L147) · [真实回归](../../evidence/g7/pay-source-projection-acceptance.json)
+
+模型只覆盖两个指定的静态 KEY 坐标，省略嵌套来源、动态 KEY 状态、来源时窗和完整接受。真实样本覆盖诚实来源发布、正常重签和新接受。完整 S3 仍未闭合。
