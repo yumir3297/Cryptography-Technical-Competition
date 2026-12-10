@@ -16,18 +16,11 @@ from competition.support.wire import b64, canonical, msgref, sortset
 from competition.w_cases import public_snapshot
 
 
-def publish_source(run, op, aliases):
+def publish_source_dependencies(run, op, dependencies):
     payload = op["action"]["payload"]
     order_key = prefix(PROFILE) + [payload["order_id"], payload["stage"]]
     with run.store.db() as conn:
         old = run.store.current(conn, PROFILE, "ORDER", order_key)
-        dependencies = []
-        for alias in aliases:
-            key = [run.actors[PROFILE][alias].kid]
-            row = run.store.current(conn, PROFILE, "KEY", key)
-            dependencies.append({
-                "namespace": "KEY", "key": key, "revision": str(row["revision"]), "ref": row["ref"],
-            })
     record = copy.deepcopy(old["record"])
     value = record["value"]
     envelope = value["source_envelope"]
@@ -41,8 +34,19 @@ def publish_source(run, op, aliases):
     with run.store.db() as conn:
         current = run.store.current(conn, PROFILE, "ORDER", order_key)
     assert_field((current["revision"], current["ref"]), (old["revision"] + 1, ref), "source publication")
-    return {alias: next(dep for dep in dependencies if dep["key"] == [run.actors[PROFILE][alias].kid])
-            for alias in aliases}
+
+
+def publish_source(run, op, aliases):
+    dependencies = {}
+    with run.store.db() as conn:
+        for alias in aliases:
+            key = [run.actors[PROFILE][alias].kid]
+            row = run.store.current(conn, PROFILE, "KEY", key)
+            dependencies[alias] = {
+                "namespace": "KEY", "key": key, "revision": str(row["revision"]), "ref": row["ref"],
+            }
+    publish_source_dependencies(run, op, list(dependencies.values()))
+    return dependencies
 
 
 def run_case(mode, aliases):

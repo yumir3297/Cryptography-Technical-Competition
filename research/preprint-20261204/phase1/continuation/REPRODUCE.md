@@ -690,3 +690,11 @@ python scripts/run_checks.py --case tamarin_pay_source_overlap --case g7_pay_sou
 ```
 
 预期三条引理通过，12 个真实接受样本与归档 JSON 逐字节一致。[运行记录](evidence/g4/pay-source-overlap.json)
+
+## PAY 来源队列与边界正例
+
+```bash
+python scripts/run_checks.py --case g7_pay_source_worklist_boundary --case g7_pay_source_projection_acceptance
+```
+
+首项复验抽象集合判定与两个真实接受边界样本。两项的规范输出均应与已归档结果逐字节一致。
