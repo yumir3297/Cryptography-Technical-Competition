@@ -738,3 +738,11 @@ python scripts/run_checks.py --case tamarin_pay_source_availability --case g7_pa
 ```
 
 预期三条引理通过，六个真实样本的规范输出与归档一致。
+
+## PAY 来源不可读期间推进版本
+
+```bash
+python scripts/run_checks.py --case tamarin_pay_source_outage_replacement --case g7_pay_source_outage_replacement --case g7_pay_source_dynamic_acceptance
+```
+
+预期五条引理通过，真实换版与原有动态换版两项回归的输出均与各自归档逐字节一致。
