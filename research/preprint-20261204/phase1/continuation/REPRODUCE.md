@@ -746,3 +746,11 @@ python scripts/run_checks.py --case tamarin_pay_source_outage_replacement --case
 ```
 
 预期五条引理通过，真实换版与原有动态换版两项回归的输出均与各自归档逐字节一致。
+
+## G5 共享预留
+
+```bash
+python scripts/run_checks.py --case tlc_shared_reservation_safety --case tlc_shared_reservation_witness --case g7_shared_reservation_lifecycle
+```
+
+安全配置应穷尽状态，见证配置应退出 12 并命中事先指定的谓词。真实账本输出应与归档逐字节一致。

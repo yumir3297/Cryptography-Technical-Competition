@@ -1,0 +1,73 @@
+{
+  "tlc_version": "2.19",
+  "tlc_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "configurations": {
+    "Safety": {
+      "argv": [
+        "java",
+        "-Xmx2g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Safety",
+        "-config",
+        "SharedReservationLifecycleSafety.cfg",
+        "SharedReservationLifecycle"
+      ],
+      "exit_code": 0,
+      "inputs": {
+        "formal/tla/DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "formal/tla/SharedReservationLifecycle.tla": "e77d6a920eb96feadb92e4e33ed1d9933f55d68042f51102d233d7ce1b8d0d20",
+        "formal/tla/SharedReservationLifecycleSafety.cfg": "fdd40eb060651f454326a70a482449b147add01c99ef8e24423114e9e1a9cd2b"
+      },
+      "evidence_paths": [
+        "evidence/g5-shared-reservation-safety.raw.log.gz"
+      ],
+      "raw_sha256": "1c53c5fe642e12e6d6146638c388a5bca15760f92f665f475801d445d0bdf7af"
+    },
+    "Witness": {
+      "argv": [
+        "java",
+        "-Xmx2g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Witness",
+        "-config",
+        "SharedReservationLifecycleWitness.cfg",
+        "SharedReservationLifecycle"
+      ],
+      "exit_code": 12,
+      "inputs": {
+        "formal/tla/DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "formal/tla/SharedReservationLifecycle.tla": "e77d6a920eb96feadb92e4e33ed1d9933f55d68042f51102d233d7ce1b8d0d20",
+        "formal/tla/SharedReservationLifecycleWitness.cfg": "1bb0aa4f8ad4ee6f905cd2d1b6f5e5d935075a9230c7aa095173638428414875"
+      },
+      "evidence_paths": [
+        "evidence/g5-shared-reservation-witness.raw.log.gz"
+      ],
+      "raw_sha256": "cffb6e5c67d157b616c3962798bcda634cdea80f2683ddc2ccd2c3b066076364"
+    }
+  },
+  "native_controls": 4,
+  "evidence_paths": [
+    "evidence/g7/shared-reservation-lifecycle.json",
+    "evidence/g5-shared-reservation-native-controls.raw.log.gz"
+  ]
+}
