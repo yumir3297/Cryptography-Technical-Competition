@@ -1,0 +1,154 @@
+{
+  "archive_commit": "b6a1db017de88fea0fab7e99f91c63eb58d36081",
+  "ap2_checkout": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
+  "clock_diagnosis": "Two runs terminated on signed clock sample healthy=false during fixture initialization, at CONTROL_PUBLISH and AUTHZ_GUARD respectively. Physical cause not identified.",
+  "runs": [
+    {
+      "start_utc": "20261211T004825.464557Z",
+      "macos_idle_sleep_inhibited": false,
+      "cases": [
+        {
+          "id": "g7_accepted_projection_matrix",
+          "status": "FAIL",
+          "exit": 1,
+          "input_hashes": {
+            "research/preprint-20261204/phase1/continuation/implementation/accepted_projection_matrix.py": "7c78bcf06f3a9636279e1e3d601d584dc6eef396749e525d0c25466e188c0a8a",
+            "research/preprint-20261204/phase1/continuation/implementation/pay_dependency_oracle.py": "19202bc52ae5890ea2a6cc9523d7d6765aa8926528cdcb48a1ba55602a73038c",
+            "research/preprint-20261204/phase1/continuation/implementation/scene_dependency_oracle.py": "1a73e972fcf3365add23ba03c0c8437265c777ca3fa5947a44b07a13fa07fe7e"
+          },
+          "logs": {
+            "stdout": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "sha256": "43aae0ce9038cc040d4048468da93ba411177d42b21712ed3d1eb7082e306803",
+              "evidence_paths": [
+                "evidence/g8/clean-delta-run-1-g7_accepted_projection_matrix-stderr.log.gz"
+              ]
+            }
+          }
+        },
+        {
+          "id": "g7_ap2_checkout_positive",
+          "status": "PASS",
+          "exit": 0,
+          "input_hashes": {},
+          "logs": {
+            "stdout": {
+              "sha256": "ce7621269a3acf6ea7e26661f493f3588ead9a8e2391b3a2e9e94d6cfdd97c4e"
+            },
+            "stderr": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "id": "g7_three_policy_lifecycles",
+          "status": "PASS",
+          "exit": 0,
+          "input_hashes": {
+            "research/preprint-20261204/phase1/continuation/evidence/g7/three-policy-lifecycles.json": "bfdb68c953b674165b45813e6249ac6e1e6d02de9a77f0b9ec59f612d20344d2",
+            "research/preprint-20261204/phase1/continuation/implementation/accepted_projection_matrix.py": "7c78bcf06f3a9636279e1e3d601d584dc6eef396749e525d0c25466e188c0a8a",
+            "research/preprint-20261204/phase1/continuation/implementation/guard_bundle_edges.py": "a288adb5caf0dfe1dca9dc6d092702f4cddd8ee22a0da4d0410a4d5463f6881b",
+            "research/preprint-20261204/phase1/continuation/implementation/three_policy_lifecycles.py": "403cfc91d9eac6d45e8696acf6bf97927f13b14935222641d0663bdc66d1e076"
+          },
+          "logs": {
+            "stdout": {
+              "sha256": "bfdb68c953b674165b45813e6249ac6e1e6d02de9a77f0b9ec59f612d20344d2"
+            },
+            "stderr": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "id": "g7_ap2_receipt_positive",
+          "status": "PASS",
+          "exit": 0,
+          "input_hashes": {},
+          "logs": {
+            "stdout": {
+              "sha256": "515e37d14863114e836efce43f16d27efbbcc39613ea67d9da7e563dddf4a57f"
+            },
+            "stderr": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start_utc": "20261211T004906.164251Z",
+      "macos_idle_sleep_inhibited": false,
+      "cases": [
+        {
+          "id": "g7_accepted_projection_matrix",
+          "status": "FAIL",
+          "exit": 1,
+          "input_hashes": {
+            "research/preprint-20261204/phase1/continuation/implementation/accepted_projection_matrix.py": "7c78bcf06f3a9636279e1e3d601d584dc6eef396749e525d0c25466e188c0a8a",
+            "research/preprint-20261204/phase1/continuation/implementation/pay_dependency_oracle.py": "19202bc52ae5890ea2a6cc9523d7d6765aa8926528cdcb48a1ba55602a73038c",
+            "research/preprint-20261204/phase1/continuation/implementation/scene_dependency_oracle.py": "1a73e972fcf3365add23ba03c0c8437265c777ca3fa5947a44b07a13fa07fe7e"
+          },
+          "logs": {
+            "stdout": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "sha256": "a22543f75c5a9174c935897bb6ee1320fd6f724ee2086ccdc200b0ec6477bd78",
+              "evidence_paths": [
+                "evidence/g8/clean-delta-run-2-g7_accepted_projection_matrix-stderr.log.gz"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start_utc": "20261211T004942.716867Z",
+      "macos_idle_sleep_inhibited": true,
+      "cases": [
+        {
+          "id": "g7_accepted_projection_matrix",
+          "status": "PASS",
+          "exit": 0,
+          "input_hashes": {
+            "research/preprint-20261204/phase1/continuation/implementation/accepted_projection_matrix.py": "7c78bcf06f3a9636279e1e3d601d584dc6eef396749e525d0c25466e188c0a8a",
+            "research/preprint-20261204/phase1/continuation/implementation/pay_dependency_oracle.py": "19202bc52ae5890ea2a6cc9523d7d6765aa8926528cdcb48a1ba55602a73038c",
+            "research/preprint-20261204/phase1/continuation/implementation/scene_dependency_oracle.py": "1a73e972fcf3365add23ba03c0c8437265c777ca3fa5947a44b07a13fa07fe7e"
+          },
+          "logs": {
+            "stdout": {
+              "sha256": "d957f12907de8306dc320d1c8a520314df9ca3a01a037d2b49115c74fbdc9eaf"
+            },
+            "stderr": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start_utc": "20261211T004716.255876Z",
+      "macos_idle_sleep_inhibited": false,
+      "cases": [
+        {
+          "id": "tamarin_dependency_commitment_encodings",
+          "status": "PASS",
+          "exit": 0,
+          "input_hashes": {
+            "research/preprint-20261204/phase1/continuation/formal/tamarin/dependency_commitment_encodings.spthy": "0cfe596d0cfcd682ff9f55b46422d9158ebfd8eb886f8a2afeabec5ce748fdf8"
+          },
+          "logs": {
+            "stdout": {
+              "sha256": "59c83e4656fd8807db35d8b8ec7d7e7786e00884cab2d57d1268b31b057d1870"
+            },
+            "stderr": {
+              "sha256": "49e25019cb9b8f25a6b7bb701775b8f811da7fd90b960aba7c5a26a496531e88"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
