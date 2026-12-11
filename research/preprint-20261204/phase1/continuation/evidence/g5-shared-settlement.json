@@ -1,0 +1,89 @@
+{
+  "tlc_version": "2.19",
+  "tlc_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "configurations": {
+    "Safety": {
+      "argv": [
+        "java",
+        "-Xmx2g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Safety",
+        "-config",
+        "SharedSettlementLifecycleSafety.cfg",
+        "SharedSettlementLifecycle"
+      ],
+      "exit_code": 0,
+      "inputs": {
+        "formal/tla/DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "formal/tla/SharedReservationLifecycle.tla": "e77d6a920eb96feadb92e4e33ed1d9933f55d68042f51102d233d7ce1b8d0d20",
+        "formal/tla/SharedSettlementLifecycle.tla": "99b29588c4c039e43bf5fa1eaf4f66caaf32fb4aa81ad2dfb633f9d5ffadbbc8",
+        "formal/tla/SharedSettlementLifecycleSafety.cfg": "aee6d7b2ca85b08809f3cd9a78d1132c265013af4c5ea93576d2fd0a9beb126c"
+      },
+      "raw_sha256": "a1a5331add810f3b7b2b4e7b11fabd462ee91d8e82fac3c9ab3177492689b997",
+      "evidence_paths": [
+        "evidence/g5-shared-settlement-safety.raw.log.gz"
+      ],
+      "initial_parse_failure": {
+        "exit_code": 150,
+        "raw_sha256": "a43203bd85afdb7370b94ea110ac2c320986c2d37a363a88a3160bcc2b64070a",
+        "evidence_paths": [
+          "evidence/g5-shared-settlement-initial-draft.tla.gz",
+          "evidence/g5-shared-settlement-initial-safety.raw.log.gz"
+        ]
+      }
+    },
+    "Witness": {
+      "argv": [
+        "java",
+        "-Xmx2g",
+        "-XX:+UseParallelGC",
+        "-cp",
+        "@TLA_JAR@",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "1",
+        "-fp",
+        "0",
+        "-metadir",
+        "states-Witness",
+        "-config",
+        "SharedSettlementLifecycleWitness.cfg",
+        "SharedSettlementLifecycle"
+      ],
+      "exit_code": 12,
+      "inputs": {
+        "formal/tla/DependencyLifecycle.tla": "86e6adc3cb69ecb6e33a9e222364eb4aef60f684c1a9cbea19c1cca3fe533008",
+        "formal/tla/SharedReservationLifecycle.tla": "e77d6a920eb96feadb92e4e33ed1d9933f55d68042f51102d233d7ce1b8d0d20",
+        "formal/tla/SharedSettlementLifecycle.tla": "99b29588c4c039e43bf5fa1eaf4f66caaf32fb4aa81ad2dfb633f9d5ffadbbc8",
+        "formal/tla/SharedSettlementLifecycleWitness.cfg": "21fd9584e926b5a3fc0ac4ddbe2499cb16506ca205adec11d9972415f41384a2"
+      },
+      "raw_sha256": "070c6dc002c966ca78329bb29a0537f839993163f48985fcb6e76d5cdc964440",
+      "evidence_paths": [
+        "evidence/g5-shared-settlement-witness.raw.log.gz"
+      ],
+      "initial_parse_failure": {
+        "exit_code": 150,
+        "raw_sha256": "0e2d0d83d2daad69fb8249b848c3842b471b3966cecc0a2a5c00d657887b9007",
+        "evidence_paths": [
+          "evidence/g5-shared-settlement-initial-draft.tla.gz",
+          "evidence/g5-shared-settlement-initial-witness.raw.log.gz"
+        ]
+      }
+    }
+  },
+  "evidence_paths": [
+    "evidence/g7/shared-settlement-lifecycle.json"
+  ]
+}

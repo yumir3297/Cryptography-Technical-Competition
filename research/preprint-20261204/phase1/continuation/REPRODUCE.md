@@ -754,3 +754,13 @@ python scripts/run_checks.py --case tlc_shared_reservation_safety --case tlc_sha
 ```
 
 安全配置应穷尽状态，见证配置应退出 12 并命中事先指定的谓词。真实账本输出应与归档逐字节一致。
+
+## G5 共享容量结算与 G7 IND 对照
+
+```bash
+python scripts/run_checks.py --output /tmp/zjj-shared-settlement \
+  --case tlc_shared_settlement_safety --case tlc_shared_settlement_witness \
+  --case g7_shared_settlement_lifecycle
+```
+
+设置固定的 `TLA_JAR` 后执行。安全配置应退出 0，穷尽 1,293,933 个状态。见证配置应在第 11 个状态命中 `NoFailureThenSuccess`，退出 12。IND 输出应与规范化归档逐字节一致。
