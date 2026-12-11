@@ -1,0 +1,68 @@
+{
+  "status": "PROVED_SYMBOLIC",
+  "argv": [
+    "tamarin-prover",
+    "--quiet",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--stop-on-trace=DFS",
+    "--prove",
+    "+RTS",
+    "-N1",
+    "-RTS",
+    "dependency_commitment_encodings.spthy"
+  ],
+  "exit_code": 0,
+  "tamarin_version": "1.12.0",
+  "maude_version": "3.5.1",
+  "tamarin_sha256": "d6e6d38366501f51c2b417dab9fd1dbb1ac43f4b4dd701d9c152e3f7a2f1188f",
+  "maude_sha256": "266eed04679fde6029a18e5e2b1828223d4a7169ac55503aa15d67e126792fbf",
+  "model_path": "formal/tamarin/dependency_commitment_encodings.spthy",
+  "model_sha256": "0cfe596d0cfcd682ff9f55b46422d9158ebfd8eb886f8a2afeabec5ce748fdf8",
+  "lemmas": [
+    {
+      "name": "check_has_two_exact_commitments",
+      "kind": "all-traces",
+      "steps": 30
+    },
+    {
+      "name": "check_uses_current_set",
+      "kind": "all-traces",
+      "steps": 8
+    },
+    {
+      "name": "unavailable_root_excludes_root_check",
+      "kind": "all-traces",
+      "steps": 11
+    },
+    {
+      "name": "direct_checks_updated_set",
+      "kind": "exists-trace",
+      "steps": 14
+    },
+    {
+      "name": "root_checks_updated_set",
+      "kind": "exists-trace",
+      "steps": 16
+    },
+    {
+      "name": "direct_check_survives_root_outage",
+      "kind": "exists-trace",
+      "steps": 19
+    }
+  ],
+  "evidence_paths": [
+    "evidence/g6/dependency-commitment-encodings.raw.log.gz"
+  ],
+  "initial_search": {
+    "status": "INCONCLUSIVE",
+    "exit_code": 143,
+    "termination": "SIGTERM after source saturation and more than 150 seconds elapsed",
+    "model_sha256": "6385f044c9d17a439a3b51a06bd5ecea6ae39aa2d946571b15806336fd7aa431",
+    "evidence_paths": [
+      "evidence/g6/dependency-commitment-encodings-initial-combined.log.gz",
+      "evidence/g6/dependency-commitment-encodings-initial-dependency_commitment_encodings.spthy.gz"
+    ]
+  },
+  "raw_log_sha256": "cc201727babdef3a45a1eabe91636d59dbf037ab78dd594b7f89e93e7f5d1eb8"
+}

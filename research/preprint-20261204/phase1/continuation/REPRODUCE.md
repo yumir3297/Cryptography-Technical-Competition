@@ -764,3 +764,12 @@ python scripts/run_checks.py --output /tmp/zjj-shared-settlement \
 ```
 
 设置固定的 `TLA_JAR` 后执行。安全配置应退出 0，穷尽 1,293,933 个状态。见证配置应在第 11 个状态命中 `NoFailureThenSuccess`，退出 12。IND 输出应与规范化归档逐字节一致。
+
+## G6 双签发者的依赖编码
+
+```bash
+python scripts/run_checks.py --output /tmp/zjj-dependency-encodings \
+  --case tamarin_dependency_commitment_encodings
+```
+
+使用固定的 Tamarin 和 Maude 版本。严格模式应通过全部良构检查并报告六条引理 verified。

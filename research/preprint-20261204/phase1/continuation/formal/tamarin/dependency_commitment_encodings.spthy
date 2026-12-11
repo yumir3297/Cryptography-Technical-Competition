@@ -1,0 +1,109 @@
+theory DependencyCommitmentEncodings
+begin
+
+builtins: signing, hashing
+
+/*
+ * Research-only dependency projections. The ordered pair is a canonical set of
+ * two distinct coordinates. Each scope has two honest signing roles and
+ * its own authority row pair. Independent role rules sign a set observed at a publication using
+ * a scoped encoding, not permission to apply an external effect.
+ */
+rule Register:
+  let a = <'POLICY',~policyKey,~policyRef>
+      b = <'ROLE',~roleKey,~roleRef>
+  in [ Fr(~scope), Fr(~policyKey), Fr(~policyRef), Fr(~roleKey), Fr(~roleRef), Fr(~u), Fr(~g) ]
+  --[ Published(~scope,<a,b>) ]->
+  [ Current(~scope,a,b,'initial'), !PublishedSet(~scope,a,b), RootAccess(~scope,'available'),
+    !Registration(~scope,~u,~g), Out(<~scope,a,b,pk(~u),pk(~g)>) ]
+
+rule PublishRole:
+  let oldRow = <'ROLE',key,old>
+      newRow = <'ROLE',key,~new>
+  in [ Current(scope,a,oldRow,'initial'), Fr(~new) ]
+  --[ Published(scope,<a,newRow>), Replaced(scope,<a,oldRow>) ]->
+  [ Current(scope,a,newRow,'updated'), !PublishedSet(scope,a,newRow), Out(newRow) ]
+
+rule RootUnavailable:
+  [ RootAccess(scope,'available') ]
+  --[ RootDown(scope) ]->
+  [ RootAccess(scope,'unavailable') ]
+
+rule RoleU:
+  [ !Registration(scope,u,g) ] --> [ !Signer(scope,'U',u) ]
+
+rule RoleG:
+  [ !Registration(scope,u,g) ] --> [ !Signer(scope,'G',g) ]
+
+rule SignDirect:
+  let deps = <a,b>
+      body = <'direct',scope,role,deps>
+  in [ !PublishedSet(scope,a,b), !Signer(scope,role,sk) ]
+  --[ Signed(scope,role,'direct',deps) ]->
+  [ Out(<body,sign(body,sk)>) ]
+
+rule SignRoot:
+  let deps = <a,b>
+      root = h(<'dependency-set',scope,deps>)
+      body = <'root',scope,role,root>
+  in [ !PublishedSet(scope,a,b), !Signer(scope,role,sk) ]
+  --[ Signed(scope,role,'root',deps) ]->
+  [ Out(<body,sign(body,sk)>) ]
+
+rule CheckDirect:
+  let deps = <a,b>
+      uBody = <'direct',scope,'U',deps>
+      gBody = <'direct',scope,'G',deps>
+  in [ Current(scope,a,b,stage), !Registration(scope,u,g),
+       In(<uBody,uSig>), In(<gBody,gSig>) ]
+  --[ Eq(verify(uSig,uBody,pk(u)),true), Eq(verify(gSig,gBody,pk(g)),true),
+      Checked(scope,'direct',deps) ]->
+  [ ]
+
+rule CheckRoot:
+  let deps = <a,b>
+      root = h(<'dependency-set',scope,deps>)
+      uBody = <'root',scope,'U',root>
+      gBody = <'root',scope,'G',root>
+  in [ Current(scope,a,b,stage), !Registration(scope,u,g), RootAccess(scope,'available'),
+       In(<uBody,uSig>), In(<gBody,gSig>), In(deps) ]
+  --[ Eq(verify(uSig,uBody,pk(u)),true), Eq(verify(gSig,gBody,pk(g)),true),
+      Checked(scope,'root',deps) ]->
+  [ ]
+
+restriction Verify:
+  "All x y #i. Eq(x,y)@i ==> x = y"
+
+lemma check_has_two_exact_commitments:
+  "All scope encoding deps #i. Checked(scope,encoding,deps)@i ==>
+   (Ex #u #g. Signed(scope,'U',encoding,deps)@u &
+               Signed(scope,'G',encoding,deps)@g & #u < #i & #g < #i)"
+
+lemma check_uses_current_set:
+  "All scope encoding deps #i. Checked(scope,encoding,deps)@i ==>
+   (Ex #p. Published(scope,deps)@p & #p < #i &
+       not (Ex #r. Replaced(scope,deps)@r & #p < #r & #r < #i))"
+
+lemma unavailable_root_excludes_root_check:
+  "All scope deps #d #c. RootDown(scope)@d & Checked(scope,'root',deps)@c ==> #c < #d"
+
+lemma direct_checks_updated_set:
+  exists-trace
+  "Ex scope previous current #p #c.
+    Replaced(scope,previous)@p & Published(scope,current)@p &
+    Checked(scope,'direct',current)@c & #p < #c"
+
+lemma root_checks_updated_set:
+  exists-trace
+  "Ex scope previous current #p #c.
+    Replaced(scope,previous)@p & Published(scope,current)@p &
+    Checked(scope,'root',current)@c & #p < #c"
+
+lemma direct_check_survives_root_outage:
+  exists-trace
+  "Ex scope deps #u #g #d #c.
+    Signed(scope,'U','root',deps)@u & Signed(scope,'G','root',deps)@g &
+    RootDown(scope)@d & Checked(scope,'direct',deps)@c &
+    #u < #d & #g < #d & #d < #c"
+
+end
